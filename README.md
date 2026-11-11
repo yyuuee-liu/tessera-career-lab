@@ -2,7 +2,7 @@
 
 > Phase 2A — DeepSeek Live Agent 基础（Mock 默认）。  
 > Phase 1 的单一 Career Workspace + 四阶段工作流保留。  
-> 状态：Phase 2A 实现完成；**真实 Live 未验证（本机无 API Key）**；未进入 Phase 2B。
+> 状态：Phase 2A 实现完成；**真实 DeepSeek Live 已调用成功（本机 .env，未提交）**；未进入 Phase 2B。
 
 Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare → Decide → Prepare**。  
 四个阶段不是四个平级页面，而是同一个 Workspace 里的任务视图；用户可以跳步、回溯、修改，不会因为前一步没“完成”而被锁住。
@@ -45,7 +45,7 @@ pnpm test
 pnpm build
 pnpm e2e:phase0   # Phase 0 回归
 pnpm e2e:phase1   # Phase 1 回归（43 assertions）
-pnpm e2e:phase2a  # Phase 2A（20 assertions，无 Key 分支）
+pnpm e2e:phase2a  # Phase 2A（21 assertions，真实 Live 分支）
 pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 
@@ -93,9 +93,9 @@ Neo-Minimal Bento Dashboard：
 
 更多：`evidence/screenshots/phase1/`（含 390px 移动端）。
 
-Phase 2A Live 状态与 last-good：
+Phase 2A 真实 Live Surface：
 
-![Live not configured](evidence/screenshots/phase2a/03-live-not-configured.png)
+![Live Surface](evidence/screenshots/phase2a/03-live-surface.png)
 
 ## 文档
 
@@ -130,7 +130,7 @@ scripts/             Phase 0 / 1 / 2A E2E + Live smoke
 ## 范围声明
 
 - 职业内容是显式标注的 **Mock 示例**，不是真实职业研究结论；没有薪资数字。
-- **本机没有 `DEEPSEEK_API_KEY`，真实 Live 尚未验证**；只完成了 Stub/错误分支测试。
+- 真实 DeepSeek Live 已完成调用；Key 只在本地 Git 忽略的 `.env`，不进入仓库/构建/日志。
 - Intent Router 仍是确定性 Mock；Phase 2B 才做 Compare 动态布局深度。
 - 没有账号、云同步、招聘爬虫、语音面试。
 - 单轮模拟面试、真实来源、深度比较留到 Phase 2/3。

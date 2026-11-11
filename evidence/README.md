@@ -6,10 +6,11 @@
 |---|---|
 | `screenshots/phase2a/01-stub-surfacedraft-render.png` | Stub SurfaceDraft → 官方 Renderer |
 | `screenshots/phase2a/02-mock-default.png` | 默认 Mock |
-| `screenshots/phase2a/03-live-not-configured.png` | Live 无 Key + last-good |
-| `screenshots/phase2a/04-mock-restored.png` | 切回 Mock |
-| `phase2a-e2e.json` | Phase 2A E2E（20 assertions） |
-| `phase2a-live.json` | 真实 Live 状态（当前 skipped） |
+| `screenshots/phase2a/03-live-surface.png` | 真实 Live Surface |
+| `screenshots/phase2a/04-live-not-configured.png` | 无 Key + last-good（历史错误分支） |
+| `screenshots/phase2a/05-mock-restored.png` | 切回 Mock（历史错误分支） |
+| `phase2a-e2e.json` | Phase 2A E2E（21 assertions，真实 Live） |
+| `phase2a-live.json` | 真实 Live meta/usage/latency/draft（脱敏） |
 | `phase2a-stub-surface.json` | Stub Draft + A2UI 消息 |
 | `phase2a-agent-runs.json` | 结构化 run logs |
 | `logs/typecheck-phase2a.log` | 类型检查 |

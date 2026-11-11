@@ -1,7 +1,505 @@
 {
-  "status": "skipped",
-  "generatedAt": "2026-11-11T14:51:16.714Z",
-  "reason": "liveConfigured=false: server has no DEEPSEEK_API_KEY.",
-  "liveConfigured": false,
-  "model": "deepseek-flash"
+  "generatedAt": "2026-11-11T16:27:36.263Z",
+  "baseUrl": "http://127.0.0.1:8787",
+  "httpStatus": 200,
+  "wallMs": 8315,
+  "health": {
+    "liveConfigured": true,
+    "model": "deepseek-flash",
+    "fallbackModel": "deepseek-v4-pro"
+  },
+  "request": {
+    "mode": "live",
+    "stage": "explore",
+    "task": "我想了解技术美术这个职业，它主要做什么？",
+    "surfaceEpoch": 0
+  },
+  "response": {
+    "ok": true,
+    "mode": "live",
+    "error": null,
+    "meta": {
+      "runId": "657d49c6-8943-447a-ac9f-82dd0fc3fc18",
+      "mode": "live",
+      "model": "deepseek-flash",
+      "stage": "explore",
+      "viewType": "profile",
+      "latencyMs": 8298,
+      "usage": {
+        "promptTokens": 2059,
+        "completionTokens": 2631,
+        "totalTokens": 4690
+      },
+      "repaired": false,
+      "repairCount": 0,
+      "validationErrors": [],
+      "sourceIds": [
+        "src-mock-phase1"
+      ],
+      "liveConfigured": true
+    },
+    "componentCount": 50,
+    "messageTypes": [
+      "createSurface",
+      "updateComponents",
+      "updateDataModel"
+    ],
+    "draft": {
+      "viewType": "profile",
+      "title": "技术美术 · 职业概览",
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "header",
+            "mock-banner",
+            "summary-card",
+            "resp-card",
+            "skills-card",
+            "deliver-card",
+            "collab-card",
+            "growth-card",
+            "actions"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "header",
+          "component": "Row",
+          "children": [
+            "role-name",
+            "role-alias"
+          ],
+          "justify": "spaceBetween",
+          "align": "center"
+        },
+        {
+          "id": "role-name",
+          "component": "Text",
+          "text": {
+            "path": "/role/displayName"
+          },
+          "variant": "h2"
+        },
+        {
+          "id": "role-alias",
+          "component": "Text",
+          "text": {
+            "path": "/role/aliasText"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "mock-banner",
+          "component": "Row",
+          "children": [
+            "mock-text",
+            "mock-chip"
+          ],
+          "align": "center"
+        },
+        {
+          "id": "mock-text",
+          "component": "Text",
+          "text": {
+            "path": "/dataset/label"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "mock-chip",
+          "component": "EvidenceChip",
+          "label": "Mock 示例数据",
+          "sourceId": {
+            "path": "/role/sourceId"
+          },
+          "status": "unverified"
+        },
+        {
+          "id": "summary-card",
+          "component": "Card",
+          "child": "summary-col"
+        },
+        {
+          "id": "summary-col",
+          "component": "Column",
+          "children": [
+            "summary-title",
+            "summary-body"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "summary-title",
+          "component": "Text",
+          "text": "一句话概括",
+          "variant": "h4"
+        },
+        {
+          "id": "summary-body",
+          "component": "Text",
+          "text": {
+            "path": "/role/summary"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "resp-card",
+          "component": "Card",
+          "child": "resp-col"
+        },
+        {
+          "id": "resp-col",
+          "component": "Column",
+          "children": [
+            "resp-title",
+            "resp-1",
+            "resp-2",
+            "resp-3"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "resp-title",
+          "component": "Text",
+          "text": "主要做什么",
+          "variant": "h4"
+        },
+        {
+          "id": "resp-1",
+          "component": "Text",
+          "text": {
+            "path": "/role/responsibilities/0"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "resp-2",
+          "component": "Text",
+          "text": {
+            "path": "/role/responsibilities/1"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "resp-3",
+          "component": "Text",
+          "text": {
+            "path": "/role/responsibilities/2"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "skills-card",
+          "component": "Card",
+          "child": "skills-col"
+        },
+        {
+          "id": "skills-col",
+          "component": "Column",
+          "children": [
+            "skills-title",
+            "skills-row"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "skills-title",
+          "component": "Text",
+          "text": "相关技能",
+          "variant": "h4"
+        },
+        {
+          "id": "skills-row",
+          "component": "Row",
+          "children": [
+            "skill-1",
+            "skill-2",
+            "skill-3",
+            "skill-4",
+            "skill-5"
+          ],
+          "justify": "start"
+        },
+        {
+          "id": "skill-1",
+          "component": "Text",
+          "text": {
+            "path": "/role/skills/0"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "skill-2",
+          "component": "Text",
+          "text": {
+            "path": "/role/skills/1"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "skill-3",
+          "component": "Text",
+          "text": {
+            "path": "/role/skills/2"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "skill-4",
+          "component": "Text",
+          "text": {
+            "path": "/role/skills/3"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "skill-5",
+          "component": "Text",
+          "text": {
+            "path": "/role/skills/4"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "deliver-card",
+          "component": "Card",
+          "child": "deliver-col"
+        },
+        {
+          "id": "deliver-col",
+          "component": "Column",
+          "children": [
+            "deliver-title",
+            "deliver-1",
+            "deliver-2",
+            "deliver-3"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "deliver-title",
+          "component": "Text",
+          "text": "产出物",
+          "variant": "h4"
+        },
+        {
+          "id": "deliver-1",
+          "component": "Text",
+          "text": {
+            "path": "/role/deliverables/0"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "deliver-2",
+          "component": "Text",
+          "text": {
+            "path": "/role/deliverables/1"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "deliver-3",
+          "component": "Text",
+          "text": {
+            "path": "/role/deliverables/2"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "collab-card",
+          "component": "Card",
+          "child": "collab-col"
+        },
+        {
+          "id": "collab-col",
+          "component": "Column",
+          "children": [
+            "collab-title",
+            "collab-row"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "collab-title",
+          "component": "Text",
+          "text": "协作对象",
+          "variant": "h4"
+        },
+        {
+          "id": "collab-row",
+          "component": "Row",
+          "children": [
+            "collab-1",
+            "collab-2",
+            "collab-3"
+          ],
+          "justify": "start"
+        },
+        {
+          "id": "collab-1",
+          "component": "Text",
+          "text": {
+            "path": "/role/collaborators/0"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "collab-2",
+          "component": "Text",
+          "text": {
+            "path": "/role/collaborators/1"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "collab-3",
+          "component": "Text",
+          "text": {
+            "path": "/role/collaborators/2"
+          },
+          "variant": "caption"
+        },
+        {
+          "id": "growth-card",
+          "component": "Card",
+          "child": "growth-col"
+        },
+        {
+          "id": "growth-col",
+          "component": "Column",
+          "children": [
+            "growth-title",
+            "growth-1",
+            "growth-2",
+            "growth-3"
+          ],
+          "align": "stretch"
+        },
+        {
+          "id": "growth-title",
+          "component": "Text",
+          "text": "发展方向",
+          "variant": "h4"
+        },
+        {
+          "id": "growth-1",
+          "component": "Text",
+          "text": {
+            "path": "/role/growthPaths/0"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "growth-2",
+          "component": "Text",
+          "text": {
+            "path": "/role/growthPaths/1"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "growth-3",
+          "component": "Text",
+          "text": {
+            "path": "/role/growthPaths/2"
+          },
+          "variant": "body"
+        },
+        {
+          "id": "actions",
+          "component": "Row",
+          "children": [
+            "btn-compare",
+            "btn-target"
+          ],
+          "justify": "start"
+        },
+        {
+          "id": "btn-compare",
+          "component": "Button",
+          "child": "btn-compare-label",
+          "variant": "default",
+          "action": {
+            "event": {
+              "name": "add_to_compare",
+              "context": {
+                "roleId": "technical-artist"
+              }
+            }
+          }
+        },
+        {
+          "id": "btn-compare-label",
+          "component": "Text",
+          "text": "加入对比",
+          "variant": "body"
+        },
+        {
+          "id": "btn-target",
+          "component": "Button",
+          "child": "btn-target-label",
+          "variant": "primary",
+          "action": {
+            "event": {
+              "name": "set_target_role",
+              "context": {
+                "roleId": "technical-artist"
+              }
+            }
+          }
+        },
+        {
+          "id": "btn-target-label",
+          "component": "Text",
+          "text": "设为目标职业",
+          "variant": "body"
+        }
+      ],
+      "dataModel": {
+        "dataset": {
+          "label": "Phase 1 Mock 示例数据"
+        },
+        "role": {
+          "displayName": "技术美术",
+          "aliasText": "TA / Technical Artist",
+          "sourceId": "src-mock-phase1",
+          "summary": "在美术与工程之间工作，把视觉目标翻译成可落地的工具、管线与性能约束。",
+          "responsibilities": [
+            "与美术和工程一起定义内容生产管线与资产规范。",
+            "排查渲染、性能与工具链问题，提供可复用的解决方案。",
+            "把重复劳动沉淀为工具或自动化流程。"
+          ],
+          "skills": [
+            "着色器基础",
+            "DCC 工具链",
+            "性能分析",
+            "脚本与工具开发",
+            "跨团队沟通"
+          ],
+          "deliverables": [
+            "管线工具",
+            "性能分析报告",
+            "资产规范文档"
+          ],
+          "collaborators": [
+            "美术",
+            "客户端工程",
+            "TA 团队"
+          ],
+          "growthPaths": [
+            "资深 TA",
+            "技术美术负责人",
+            "图形/工具方向专家"
+          ]
+        }
+      },
+      "sourceIds": [
+        "src-mock-phase1"
+      ],
+      "notes": "单一职业理解任务，因此用纵向卡片式 profile 布局，按概括→职责→技能→产出→协作→发展展开，并在顶部保留 Mock 未核实标记。"
+    }
+  }
 }

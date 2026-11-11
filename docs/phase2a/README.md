@@ -1,6 +1,6 @@
 # Phase 2A · DeepSeek Live Agent 基础
 
-> 状态：**实现完成，真实 Live 未验证（本机没有 API Key）**。未进入 Phase 2B。  
+> 状态：**实现完成，真实 DeepSeek Live 已调用成功**。未进入 Phase 2B。  
 > 已确认保留 Phase 1 的单一 Career Workspace、四阶段流程和 Neo-Minimal Bento 视觉。
 
 ## 1. 已交付
@@ -18,7 +18,7 @@
 | Live 失败保留 last-good + 明确错误 + 重试/切 Mock | ✅ |
 | 结构化运行日志（模型、延迟、token、修复、错误） | ✅ |
 | Stub SurfaceDraft 渲染证据页 | ✅ |
-| 真实 Live 调用 | ⛔ 未执行：无 Key |
+| 真实 Live 调用 | ✅ 已完成（本机 .env，未提交） |
 
 ## 2. 数据流
 
@@ -33,6 +33,18 @@
   → MessageProcessor / 官方 A2uiSurface
   → A2UI action / 绑定 → Workspace State
 ```
+
+## 2.1 真实 Live 结果
+
+| 调用 | 模型 | 结果 | 延迟 | Token | 修复 |
+|---|---|---|---|---|---|
+| `pnpm phase2a:live`（Explore profile） | `deepseek-flash` | `ok` / `viewType=profile` / 50 components | 8298 ms | 2059 + 2631 = 4690 | 0 |
+| `e2e:phase2a` UI Live call | `deepseek-flash` | `ok` / `viewType=profile` | 16944 ms | 11098 | 1 |
+| `e2e:phase2a` direct Live | `deepseek-flash` | `ok` / `viewType=profile` | 11962 ms | 8703 | 1 |
+
+- 三个调用均由服务端发起，Key 只在本地 `.env`（Git 忽略），未出现在页面、日志、响应或 dist。
+- 有一次 Live 输出需要一次结构修复后通过；说明校验/修复链路生效，也说明 Prompt 还有收紧空间（Phase 2B）。
+- `evidence/phase2a-live.json` 保留脱敏 meta、usage、latency 和 `draft`，不含 Key。
 
 ## 3. 配置
 
@@ -57,7 +69,7 @@ pnpm dev:server   # 修改 .env 后需要重启
 pnpm phase2a:live
 ```
 
-无 Key 时退出码为 2，并写入 `evidence/phase2a-live.json` 的 `status: skipped`。有 Key 时写入真实 `meta`、usage、latency 和脱敏 `draft`。
+无 Key 时退出码为 2，并写入 `evidence/phase2a-live.json` 的 `status: skipped`。有 Key 时写入真实 `meta`、usage、latency 和脱敏 `draft`；本次已执行成功。
 
 ## 4. 关键文件
 
@@ -87,7 +99,7 @@ apps/web/src/product/
 | `pnpm typecheck` | 5 个包通过 |
 | `pnpm test` | **39 tests passed**（career-data 5 + workspace-state 17 + server 17） |
 | `pnpm build` | 成功；无 `DEEPSEEK_API_KEY` 进入 dist |
-| `pnpm e2e:phase2a` | **20 assertions passed**（无 Key 分支） |
+| `pnpm e2e:phase2a` | **21 assertions passed**（真实 Live 分支） |
 | `pnpm e2e:phase1` | Phase 1 回归通过（43 assertions） |
 | `pnpm e2e:phase0` | Phase 0 回归通过 |
 
@@ -110,25 +122,27 @@ Phase 2A 服务端测试覆盖：
 |---|---|
 | `evidence/screenshots/phase2a/01-stub-surfacedraft-render.png` | Stub Draft → 官方 Renderer 最小渲染 |
 | `evidence/screenshots/phase2a/02-mock-default.png` | 默认 Mock |
-| `evidence/screenshots/phase2a/03-live-not-configured.png` | Live 无 Key 错误 + last-good |
-| `evidence/screenshots/phase2a/04-mock-restored.png` | 切回 Mock |
-| `evidence/phase2a-e2e.json` | 20 条断言、运行日志 |
-| `evidence/phase2a-live.json` | `status: skipped`，无 Live 声明 |
+| `evidence/screenshots/phase2a/03-live-surface.png` | 真实 Live Surface 渲染 |
+| `evidence/screenshots/phase2a/04-live-not-configured.png` | 无 Key 错误 + last-good（无 Key 分支历史证据） |
+| `evidence/screenshots/phase2a/05-mock-restored.png` | 切回 Mock（无 Key 分支历史证据） |
+| `evidence/phase2a-e2e.json` | 21 条断言、运行日志 |
+| `evidence/phase2a-live.json` | 真实 Live meta/usage/latency/draft（脱敏） |
 | `evidence/phase2a-stub-surface.json` | Stub Draft + 3 条 A2UI 消息 |
 | `evidence/phase2a-agent-runs.json` | 结构化 run logs |
 | `evidence/logs/{typecheck,test,build,e2e}-phase2a.log` | 运行输出 |
 
 ## 7. 当前限制
 
-1. 本机无 `DEEPSEEK_API_KEY`，**真实 Live 尚未通过**；所有 Live 字样只代表“请求已发出/配置正确”，不代表真实模型成功。
-2. Live 失败时保留 last-good；若首次进入即 Live 且失败，显示安全 fallback。
+1. Live 已真实调用；但有一次输出需要一次修复，说明 Prompt/结构约束仍需在 2B 收紧。
+2. Live Surface 目前包含 50 个组件，阅读密度偏高；Phase 2B 的 Compare 视图需要更明确的结构约束。
 3. 一次修复只针对 JSON/Schema/结构错误；超时和网络错误不自动修复，由用户重试。
-4. 模型尚未真实生成动态 layout；Phase 2B 才做 Compare 深度与结构性差异。
-5. `preview` 使用 Stub Draft，只证明编译/渲染链路，不是模型输出。
+4. 模型尚未真实生成 Compare 结构性差异；Phase 2B 才做共同点/差异与 OverlapBoard。
+5. `preview` 使用 Stub Draft，只证明编译/渲染链路，不是 Live 模型输出。
+6. 本机 `.env` 保存了真实 Key，已 Git 忽略；不会进入提交、截图或日志。
 
 ## 8. 下一步（Phase 2B）
 
-1. 真实 Key 下跑 3–5 个开放式 prompt，审计模型结构差异与来源。
+1. 继续用真实 Key 跑开放式 prompt，审计结构差异与来源。
 2. Compare 共同点/差异视图、OverlapBoard。
 3. 修复循环的 prompt 质量与 token 预算调优。
 4. 若 Live 输出经常违反 Catalog，增加 few-shot 与更严格的结构约束。

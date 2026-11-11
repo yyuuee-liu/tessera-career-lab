@@ -48,10 +48,19 @@ Phase 2A 给定的配置与官方文档一致，**无需偏离**：
 }
 ```
 
-## 4. 尚未验证项
+## 4. 真实 Live 验证
 
-本机没有 `DEEPSEEK_API_KEY`（`liveConfigured=false`），因此：
+本机通过 Git 忽略的 `.env` 配置了真实 Key；`liveConfigured=true`。已验证：
 
-- **未执行真实 Live 调用，不声称 Live 已通过。**
-- 已用 Stub provider 验证：请求体、URL、鉴权头、JSON 解析、空 content、HTTP 500、网络错误、修复循环与响应元数据。
-- 提供 `scripts/phase2a-live-smoke.mjs`；配置 Key 并重启服务端后执行 `pnpm phase2a:live` 即可得到真实延迟/token/模型响应证据。
+| 项 | 结果 |
+|---|---|
+| 真实调用 | `2026-11-12`，`deepseek-flash`，HTTP 200 |
+| Smoke 延迟 | 8298 ms |
+| Smoke usage | prompt 2059 / completion 2631 / total 4690 |
+| Smoke 结构 | `viewType=profile`，50 components，`src-mock-phase1` |
+| E2E Live 延迟 | 16944 ms（UI）/ 11962 ms（direct） |
+| E2E Live usage | 11098 / 8703 tokens |
+| 修复 | 1 次（E2E 的两个 Live 调用）；Smoke 0 次 |
+| Key 边界 | 未进入响应、日志、截图或前端 build；`.env` 未 Git 跟踪 |
+
+参数与请求体已由测试断言（URL、Bearer、模型、`thinking=disabled`、`json_object`、`max_tokens`、`temperature`）。真实响应样例（脱敏）保存在 `evidence/phase2a-live.json` 的 `response.draft`，不含 Key。
