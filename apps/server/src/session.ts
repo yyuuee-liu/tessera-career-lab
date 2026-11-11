@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { WorkspaceState } from '@tessera/protocol';
+import type { A2uiActionResponse, WorkspaceState } from '@tessera/protocol';
 import { createInitialWorkspace } from '@tessera/protocol';
 import { DEMO_ROLE } from './data';
 import { EXPLORE_SURFACE_ID } from './surfaces';
@@ -10,6 +10,8 @@ export interface Session {
   surfaceId: string;
   workspace: WorkspaceState;
   createdAt: string;
+  serverRevision: number;
+  processedActions: Map<string, { response: A2uiActionResponse; at: number }>;
 }
 
 const sessions = new Map<string, Session>();
@@ -21,6 +23,8 @@ export function createSession(): Session {
     module: 'explore',
     intent: 'explore_role',
     surfaceId: EXPLORE_SURFACE_ID,
+    narrative: '探索一个职业，看看它是否值得继续了解。',
+    updatedAt: createdAt,
   };
 
   const session: Session = {
@@ -29,6 +33,8 @@ export function createSession(): Session {
     surfaceId: EXPLORE_SURFACE_ID,
     workspace,
     createdAt,
+    serverRevision: 0,
+    processedActions: new Map(),
   };
   sessions.set(session.id, session);
   return session;

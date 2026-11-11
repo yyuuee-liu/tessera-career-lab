@@ -1,6 +1,6 @@
 {
   "name": "@tessera/web",
-  "version": "0.0.0-phase0",
+  "version": "0.0.0-phase1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,6 +11,7 @@
   "dependencies": {
     "@a2ui/react": "0.15.0",
     "@a2ui/web_core": "0.15.0",
+    "@tessera/career-data": "workspace:*",
     "@tessera/protocol": "workspace:*",
     "@tessera/workspace-state": "workspace:*",
     "react": "19.3.1",

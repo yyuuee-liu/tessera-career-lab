@@ -1,0 +1,395 @@
+{
+  "request": {
+    "sessionId": "a95837ba-977a-4103-b043-c07a9130023f",
+    "surfaceId": "stage-compare-1rekjv6",
+    "name": "add_to_compare",
+    "sourceComponentId": "btn-add-compare",
+    "context": {
+      "roleId": "ux-designer"
+    },
+    "timestamp": "2026-11-11T12:59:36.538Z",
+    "actionId": "evidence-duplicate-action",
+    "baseRevision": 0,
+    "surfaceEpoch": 0,
+    "workspace": {
+      "schemaVersion": 2,
+      "selectedRoleIds": [
+        "technical-artist",
+        "game-designer"
+      ],
+      "comparisonRoleIds": [
+        "technical-artist",
+        "game-designer"
+      ],
+      "comparisonDimensions": [
+        "responsibilities",
+        "skills"
+      ],
+      "preferences": {
+        "region": "上海",
+        "workStyle": "",
+        "contentFocus": "工具",
+        "learningInvestment": "",
+        "incomeImportance": "",
+        "unknowns": []
+      },
+      "constraints": {
+        "mustHave": [],
+        "avoid": []
+      },
+      "savedFindings": [
+        {
+          "id": "finding-1",
+          "module": "decide",
+          "title": "当前选择依据与待调查问题",
+          "body": "我更看重能否参与工具链和创作流程。",
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "createdAt": "2026-11-11T12:59:36.526Z"
+        }
+      ],
+      "preparationItems": [
+        {
+          "id": "prep-technical-artist-skill-0",
+          "roleId": "technical-artist",
+          "label": "能力准备：着色器基础",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-skill-1",
+          "roleId": "technical-artist",
+          "label": "能力准备：DCC 工具链",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-skill-2",
+          "roleId": "technical-artist",
+          "label": "能力准备：性能分析",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-deliverable-0",
+          "roleId": "technical-artist",
+          "label": "产出准备：管线工具",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "deliverable"
+        },
+        {
+          "id": "prep-technical-artist-deliverable-1",
+          "roleId": "technical-artist",
+          "label": "产出准备：性能分析报告",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "deliverable"
+        }
+      ],
+      "interviewAttempts": [],
+      "activeTask": {
+        "module": "explore",
+        "intent": "explore_role",
+        "surfaceId": "explore-main",
+        "narrative": "探索一个职业，看看它是否值得继续了解。",
+        "updatedAt": "2026-11-11T12:59:36.522Z"
+      },
+      "activeStage": "explore",
+      "focusedRoleId": "technical-artist",
+      "targetRoleId": "technical-artist",
+      "stageMeta": {
+        "explore": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "compare": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "decide": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "prepare": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        }
+      },
+      "updatedAt": "2026-11-11T12:59:36.522Z"
+    }
+  },
+  "first": {
+    "ok": true,
+    "messages": [],
+    "workspace": {
+      "schemaVersion": 2,
+      "selectedRoleIds": [
+        "technical-artist",
+        "game-designer",
+        "ux-designer"
+      ],
+      "comparisonRoleIds": [
+        "technical-artist",
+        "game-designer",
+        "ux-designer"
+      ],
+      "comparisonDimensions": [
+        "responsibilities",
+        "skills"
+      ],
+      "preferences": {
+        "region": "上海",
+        "workStyle": "",
+        "contentFocus": "工具",
+        "learningInvestment": "",
+        "incomeImportance": "",
+        "unknowns": []
+      },
+      "constraints": {
+        "mustHave": [],
+        "avoid": []
+      },
+      "savedFindings": [
+        {
+          "id": "finding-1",
+          "module": "decide",
+          "title": "当前选择依据与待调查问题",
+          "body": "我更看重能否参与工具链和创作流程。",
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "createdAt": "2026-11-11T12:59:36.526Z"
+        }
+      ],
+      "preparationItems": [
+        {
+          "id": "prep-technical-artist-skill-0",
+          "roleId": "technical-artist",
+          "label": "能力准备：着色器基础",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-skill-1",
+          "roleId": "technical-artist",
+          "label": "能力准备：DCC 工具链",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-skill-2",
+          "roleId": "technical-artist",
+          "label": "能力准备：性能分析",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-deliverable-0",
+          "roleId": "technical-artist",
+          "label": "产出准备：管线工具",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "deliverable"
+        },
+        {
+          "id": "prep-technical-artist-deliverable-1",
+          "roleId": "technical-artist",
+          "label": "产出准备：性能分析报告",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "deliverable"
+        }
+      ],
+      "interviewAttempts": [],
+      "activeTask": {
+        "module": "explore",
+        "intent": "explore_role",
+        "surfaceId": "explore-main",
+        "narrative": "探索一个职业，看看它是否值得继续了解。",
+        "updatedAt": "2026-11-11T12:59:36.538Z"
+      },
+      "activeStage": "explore",
+      "focusedRoleId": "technical-artist",
+      "targetRoleId": "technical-artist",
+      "stageMeta": {
+        "explore": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "compare": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "decide": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "prepare": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        }
+      },
+      "updatedAt": "2026-11-11T12:59:36.538Z"
+    },
+    "serverRevision": 1,
+    "surfaceEpoch": 0
+  },
+  "second": {
+    "ok": true,
+    "messages": [],
+    "workspace": {
+      "schemaVersion": 2,
+      "selectedRoleIds": [
+        "technical-artist",
+        "game-designer",
+        "ux-designer"
+      ],
+      "comparisonRoleIds": [
+        "technical-artist",
+        "game-designer",
+        "ux-designer"
+      ],
+      "comparisonDimensions": [
+        "responsibilities",
+        "skills"
+      ],
+      "preferences": {
+        "region": "上海",
+        "workStyle": "",
+        "contentFocus": "工具",
+        "learningInvestment": "",
+        "incomeImportance": "",
+        "unknowns": []
+      },
+      "constraints": {
+        "mustHave": [],
+        "avoid": []
+      },
+      "savedFindings": [
+        {
+          "id": "finding-1",
+          "module": "decide",
+          "title": "当前选择依据与待调查问题",
+          "body": "我更看重能否参与工具链和创作流程。",
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "createdAt": "2026-11-11T12:59:36.526Z"
+        }
+      ],
+      "preparationItems": [
+        {
+          "id": "prep-technical-artist-skill-0",
+          "roleId": "technical-artist",
+          "label": "能力准备：着色器基础",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-skill-1",
+          "roleId": "technical-artist",
+          "label": "能力准备：DCC 工具链",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-skill-2",
+          "roleId": "technical-artist",
+          "label": "能力准备：性能分析",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "skill"
+        },
+        {
+          "id": "prep-technical-artist-deliverable-0",
+          "roleId": "technical-artist",
+          "label": "产出准备：管线工具",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "deliverable"
+        },
+        {
+          "id": "prep-technical-artist-deliverable-1",
+          "roleId": "technical-artist",
+          "label": "产出准备：性能分析报告",
+          "done": false,
+          "sourceIds": [
+            "src-mock-phase1"
+          ],
+          "group": "deliverable"
+        }
+      ],
+      "interviewAttempts": [],
+      "activeTask": {
+        "module": "explore",
+        "intent": "explore_role",
+        "surfaceId": "explore-main",
+        "narrative": "探索一个职业，看看它是否值得继续了解。",
+        "updatedAt": "2026-11-11T12:59:36.538Z"
+      },
+      "activeStage": "explore",
+      "focusedRoleId": "technical-artist",
+      "targetRoleId": "technical-artist",
+      "stageMeta": {
+        "explore": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "compare": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "decide": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        },
+        "prepare": {
+          "builtFrom": null,
+          "lastVisitedAt": null
+        }
+      },
+      "updatedAt": "2026-11-11T12:59:36.538Z"
+    },
+    "serverRevision": 1,
+    "surfaceEpoch": 0,
+    "deduplicated": true
+  }
+}

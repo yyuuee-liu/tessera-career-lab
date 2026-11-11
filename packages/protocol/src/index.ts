@@ -1,9 +1,9 @@
 /**
- * Shared, framework-free contracts for the Tessera Career Lab Phase 0 spike.
+ * Shared, framework-free contracts for Tessera Career Lab.
  *
- * Nothing in this package renders UI. It fixes the wire shapes that the mock
- * agent server emits and the browser renderer consumes, plus the Workspace
- * State vocabulary that both sides reason about.
+ * Phase 0 established the A2UI v0.9 wire contract and the Workspace State
+ * boundary. Phase 1 extends the same file with stage-aware state and intent
+ * routing. Nothing here renders UI.
  */
 
 /** A2UI wire version actually exercised by the React renderer in this repo. */
@@ -99,10 +99,58 @@ export function updateDataModel(
 }
 
 /* ------------------------------------------------------------------ */
-/* Workspace State                                                     */
+/* Stages, intents, Workspace State                                    */
 /* ------------------------------------------------------------------ */
 
-export type ModuleId = 'explore' | 'compare' | 'decide' | 'prepare';
+export const STAGE_ORDER = ['explore', 'compare', 'decide', 'prepare'] as const;
+
+export type StageId = (typeof STAGE_ORDER)[number];
+
+/** Kept as an alias so Phase 0 code and docs keep working. */
+export type ModuleId = StageId;
+
+export interface StageDefinition {
+  id: StageId;
+  index: number;
+  label: string;
+  shortLabel: string;
+  description: string;
+}
+
+export const STAGES: StageDefinition[] = [
+  {
+    id: 'explore',
+    index: 1,
+    label: '探索职业',
+    shortLabel: '探索',
+    description: '搜索职业、阅读画像，决定哪些职业值得继续看。',
+  },
+  {
+    id: 'compare',
+    index: 2,
+    label: '比较选择',
+    shortLabel: '比较',
+    description: '把 2–4 个职业放在一起，看职责、技能和交付物的差异。',
+  },
+  {
+    id: 'decide',
+    index: 3,
+    label: '梳理决策',
+    shortLabel: '决策',
+    description: '写下偏好与硬约束，区分满足、待确认和缺失信息。',
+  },
+  {
+    id: 'prepare',
+    index: 4,
+    label: '准备行动',
+    shortLabel: '准备',
+    description: '把目标职业拆成可执行的准备清单。',
+  },
+];
+
+export function isStageId(value: unknown): value is StageId {
+  return typeof value === 'string' && (STAGE_ORDER as readonly string[]).includes(value);
+}
 
 export type ComparisonDimension =
   | 'responsibilities'
@@ -111,15 +159,30 @@ export type ComparisonDimension =
   | 'growth'
   | 'evidence';
 
+export type TaskIntentKind = StageId | 'resume' | 'clarify';
+
+export interface RoutedIntent {
+  kind: TaskIntentKind;
+  stage: StageId;
+  roleIds?: string[];
+  targetRoleId?: string;
+  roleMode?: 'replace' | 'add';
+  narrative: string;
+  confidence: 'high' | 'low';
+  clarification?: string;
+}
+
 export interface ActiveTask {
-  module: ModuleId;
+  module: StageId;
   intent: string;
   surfaceId: string | null;
+  narrative: string;
+  updatedAt: string;
 }
 
 export interface SavedFinding {
   id: string;
-  module: ModuleId;
+  module: StageId;
   title: string;
   body: string;
   sourceIds: string[];
@@ -132,6 +195,7 @@ export interface PreparationItem {
   label: string;
   done: boolean;
   sourceIds: string[];
+  group?: 'skill' | 'deliverable';
 }
 
 export interface InterviewAttempt {
@@ -143,20 +207,33 @@ export interface InterviewAttempt {
   createdAt: string;
 }
 
+export interface WorkspacePreferences {
+  region: string;
+  workStyle: string;
+  contentFocus: string;
+  learningInvestment: string;
+  incomeImportance: string;
+  unknowns: string[];
+}
+
+export interface StageMeta {
+  /** Fingerprint of the inputs the last generated surface was built from. */
+  builtFrom: string | null;
+  lastVisitedAt: string | null;
+}
+
+export type StageMetaMap = Record<StageId, StageMeta>;
+
 /**
  * Single authoritative application state. It deliberately contains no A2UI
  * component payloads: surfaces are projections that can be regenerated.
  */
 export interface WorkspaceState {
-  schemaVersion: 1;
+  schemaVersion: 2;
   selectedRoleIds: string[];
   comparisonRoleIds: string[];
   comparisonDimensions: ComparisonDimension[];
-  preferences: {
-    region: string;
-    workStyle: string;
-    contentFocus: string;
-  };
+  preferences: WorkspacePreferences;
   constraints: {
     mustHave: string[];
     avoid: string[];
@@ -165,12 +242,26 @@ export interface WorkspaceState {
   preparationItems: PreparationItem[];
   interviewAttempts: InterviewAttempt[];
   activeTask: ActiveTask;
+  /** Phase 1 additions */
+  activeStage: StageId;
+  focusedRoleId: string | null;
+  targetRoleId: string | null;
+  stageMeta: StageMetaMap;
   updatedAt: string;
+}
+
+function initialStageMeta(): StageMetaMap {
+  return {
+    explore: { builtFrom: null, lastVisitedAt: null },
+    compare: { builtFrom: null, lastVisitedAt: null },
+    decide: { builtFrom: null, lastVisitedAt: null },
+    prepare: { builtFrom: null, lastVisitedAt: null },
+  };
 }
 
 export function createInitialWorkspace(now: string = new Date().toISOString()): WorkspaceState {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     selectedRoleIds: [],
     comparisonRoleIds: [],
     comparisonDimensions: ['responsibilities', 'skills'],
@@ -178,6 +269,9 @@ export function createInitialWorkspace(now: string = new Date().toISOString()): 
       region: '',
       workStyle: '',
       contentFocus: '',
+      learningInvestment: '',
+      incomeImportance: '',
+      unknowns: [],
     },
     constraints: {
       mustHave: [],
@@ -190,9 +284,191 @@ export function createInitialWorkspace(now: string = new Date().toISOString()): 
       module: 'explore',
       intent: 'explore_role',
       surfaceId: null,
+      narrative: '探索一个职业，看看它是否值得继续了解。',
+      updatedAt: now,
     },
+    activeStage: 'explore',
+    focusedRoleId: null,
+    targetRoleId: null,
+    stageMeta: initialStageMeta(),
     updatedAt: now,
   };
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+/**
+ * Migrate Phase 0 (schemaVersion 1) or partially persisted state to v2.
+ * Unknown/invalid values fall back to safe defaults; we never discard a valid
+ * role selection just because a new field is missing.
+ */
+export function migrateWorkspace(input: unknown, now: string = new Date().toISOString()): WorkspaceState {
+  const initial = createInitialWorkspace(now);
+  if (!input || typeof input !== 'object') return initial;
+
+  const raw = input as Record<string, unknown>;
+  const activeStage = isStageId(raw.activeStage)
+    ? raw.activeStage
+    : isStageId(raw.activeTask && (raw.activeTask as Record<string, unknown>).module)
+      ? ((raw.activeTask as Record<string, unknown>).module as StageId)
+      : 'explore';
+
+  const rawPreferences =
+    raw.preferences && typeof raw.preferences === 'object'
+      ? (raw.preferences as Record<string, unknown>)
+      : {};
+  const rawConstraints =
+    raw.constraints && typeof raw.constraints === 'object'
+      ? (raw.constraints as Record<string, unknown>)
+      : {};
+  const rawStageMeta =
+    raw.stageMeta && typeof raw.stageMeta === 'object'
+      ? (raw.stageMeta as Record<string, unknown>)
+      : {};
+
+  const stageMeta = initialStageMeta();
+  for (const stage of STAGE_ORDER) {
+    const entry = rawStageMeta[stage];
+    if (entry && typeof entry === 'object') {
+      const typed = entry as Record<string, unknown>;
+      stageMeta[stage] = {
+        builtFrom: typeof typed.builtFrom === 'string' ? typed.builtFrom : null,
+        lastVisitedAt: typeof typed.lastVisitedAt === 'string' ? typed.lastVisitedAt : null,
+      };
+    }
+  }
+
+  return {
+    ...initial,
+    selectedRoleIds: asStringArray(raw.selectedRoleIds),
+    comparisonRoleIds: asStringArray(raw.comparisonRoleIds).slice(0, 4),
+    comparisonDimensions:
+      asStringArray(raw.comparisonDimensions).length > 0
+        ? (asStringArray(raw.comparisonDimensions) as ComparisonDimension[])
+        : initial.comparisonDimensions,
+    preferences: {
+      region: typeof rawPreferences.region === 'string' ? rawPreferences.region : '',
+      workStyle: typeof rawPreferences.workStyle === 'string' ? rawPreferences.workStyle : '',
+      contentFocus:
+        typeof rawPreferences.contentFocus === 'string' ? rawPreferences.contentFocus : '',
+      learningInvestment:
+        typeof rawPreferences.learningInvestment === 'string'
+          ? rawPreferences.learningInvestment
+          : '',
+      incomeImportance:
+        typeof rawPreferences.incomeImportance === 'string'
+          ? rawPreferences.incomeImportance
+          : '',
+      unknowns: asStringArray(rawPreferences.unknowns),
+    },
+    constraints: {
+      mustHave: asStringArray(rawConstraints.mustHave),
+      avoid: asStringArray(rawConstraints.avoid),
+    },
+    savedFindings: Array.isArray(raw.savedFindings)
+      ? (raw.savedFindings as SavedFinding[])
+      : [],
+    preparationItems: Array.isArray(raw.preparationItems)
+      ? (raw.preparationItems as PreparationItem[])
+      : [],
+    interviewAttempts: Array.isArray(raw.interviewAttempts)
+      ? (raw.interviewAttempts as InterviewAttempt[])
+      : [],
+    activeStage,
+    focusedRoleId: typeof raw.focusedRoleId === 'string' ? raw.focusedRoleId : null,
+    targetRoleId: typeof raw.targetRoleId === 'string' ? raw.targetRoleId : null,
+    stageMeta,
+    activeTask: {
+      module: isStageId(raw.activeTask && (raw.activeTask as Record<string, unknown>).module)
+        ? ((raw.activeTask as Record<string, unknown>).module as StageId)
+        : activeStage,
+      intent:
+        raw.activeTask && typeof (raw.activeTask as Record<string, unknown>).intent === 'string'
+          ? ((raw.activeTask as Record<string, unknown>).intent as string)
+          : 'resume_workspace',
+      surfaceId:
+        raw.activeTask && typeof (raw.activeTask as Record<string, unknown>).surfaceId === 'string'
+          ? ((raw.activeTask as Record<string, unknown>).surfaceId as string)
+          : null,
+      narrative:
+        raw.activeTask && typeof (raw.activeTask as Record<string, unknown>).narrative === 'string'
+          ? ((raw.activeTask as Record<string, unknown>).narrative as string)
+          : initial.activeTask.narrative,
+      updatedAt:
+        raw.activeTask && typeof (raw.activeTask as Record<string, unknown>).updatedAt === 'string'
+          ? ((raw.activeTask as Record<string, unknown>).updatedAt as string)
+          : now,
+    },
+    updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : now,
+  };
+}
+
+export function isWorkspaceState(value: unknown): value is WorkspaceState {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Partial<WorkspaceState>;
+  return (
+    candidate.schemaVersion === 2 &&
+    Array.isArray(candidate.selectedRoleIds) &&
+    Array.isArray(candidate.comparisonRoleIds) &&
+    Array.isArray(candidate.comparisonDimensions) &&
+    Boolean(candidate.preferences) &&
+    typeof candidate.preferences === 'object' &&
+    Boolean(candidate.constraints) &&
+    typeof candidate.constraints === 'object' &&
+    Array.isArray(candidate.savedFindings) &&
+    Array.isArray(candidate.preparationItems) &&
+    Array.isArray(candidate.interviewAttempts) &&
+    Boolean(candidate.activeTask) &&
+    typeof candidate.activeTask === 'object' &&
+    isStageId(candidate.activeStage) &&
+    typeof candidate.updatedAt === 'string'
+  );
+}
+
+function hashString(input: string): string {
+  let hash = 5381;
+  for (let index = 0; index < input.length; index += 1) {
+    hash = (hash * 33) ^ input.charCodeAt(index);
+  }
+  return (hash >>> 0).toString(36);
+}
+
+/**
+ * Fingerprint of the inputs a stage surface is generated from. Used to show
+ * "待更新" without deleting any user output.
+ */
+export function stageFingerprint(workspace: WorkspaceState, stage: StageId): string {
+  switch (stage) {
+    case 'explore':
+      return hashString(
+        JSON.stringify({ focusedRoleId: workspace.focusedRoleId, selected: workspace.selectedRoleIds }),
+      );
+    case 'compare':
+      return hashString(
+        JSON.stringify({
+          roles: workspace.comparisonRoleIds,
+          dimensions: workspace.comparisonDimensions,
+        }),
+      );
+    case 'decide':
+      return hashString(
+        JSON.stringify({
+          roles: workspace.comparisonRoleIds,
+          preferences: workspace.preferences,
+          constraints: workspace.constraints,
+        }),
+      );
+    case 'prepare':
+      return hashString(
+        JSON.stringify({
+          targetRoleId: workspace.targetRoleId,
+          preferences: workspace.preferences,
+          items: workspace.preparationItems.map((item) => item.id),
+        }),
+      );
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -201,10 +477,18 @@ export function createInitialWorkspace(now: string = new Date().toISOString()): 
 
 export const ACTION_WHITELIST = [
   'select_role',
+  'focus_role',
   'add_to_compare',
   'remove_from_compare',
+  'set_comparison_roles',
   'change_dimension',
+  'set_stage',
+  'navigate_stage',
   'update_preference',
+  'update_constraints',
+  'set_target_role',
+  'save_decision_note',
+  'toggle_preparation_item',
   'generate_plan',
   'submit_interview_answer',
 ] as const;
@@ -212,18 +496,24 @@ export const ACTION_WHITELIST = [
 export type ActionName = (typeof ACTION_WHITELIST)[number];
 
 export interface ActionDefinition {
-  /** Context keys the mock agent requires before it will execute the action. */
   requiredContext: readonly string[];
-  /** Whether this Phase 0 spike implements the action. */
   implemented: boolean;
 }
 
 export const ACTION_DEFINITIONS: Record<ActionName, ActionDefinition> = {
   select_role: { requiredContext: ['roleId'], implemented: true },
+  focus_role: { requiredContext: ['roleId'], implemented: true },
   add_to_compare: { requiredContext: ['roleId'], implemented: true },
   remove_from_compare: { requiredContext: ['roleId'], implemented: true },
-  change_dimension: { requiredContext: ['dimension'], implemented: false },
+  set_comparison_roles: { requiredContext: ['roleIds'], implemented: true },
+  change_dimension: { requiredContext: ['dimension'], implemented: true },
+  set_stage: { requiredContext: ['stage'], implemented: true },
+  navigate_stage: { requiredContext: ['stage'], implemented: true },
   update_preference: { requiredContext: ['key', 'value'], implemented: true },
+  update_constraints: { requiredContext: ['key', 'value'], implemented: true },
+  set_target_role: { requiredContext: ['roleId'], implemented: true },
+  save_decision_note: { requiredContext: [], implemented: true },
+  toggle_preparation_item: { requiredContext: ['itemId'], implemented: true },
   generate_plan: { requiredContext: ['roleId'], implemented: false },
   submit_interview_answer: { requiredContext: ['roleId', 'answer'], implemented: false },
 };
@@ -243,42 +533,64 @@ export interface A2uiActionRequest {
   sourceComponentId: string;
   context: Record<string, unknown>;
   timestamp: string;
-  /**
-   * Snapshot of the authoritative client Workspace State. A2UI's v0.9
-   * ActionPayload does not carry the data model, so the app shell attaches it
-   * explicitly. The mock agent uses it to stay aligned; it never treats it as
-   * a replacement for server-side validation in later phases.
-   */
+  /** Idempotency key for retries and duplicate clicks. */
+  actionId?: string;
+  /** Workspace revision the action was derived from. */
+  baseRevision?: number;
+  /** Surface generation this action belongs to. */
+  surfaceEpoch?: number;
+  /** Snapshot the mock agent uses to stay aligned with the client. */
   workspace?: WorkspaceState;
-}
-
-export function isWorkspaceState(value: unknown): value is WorkspaceState {
-  if (!value || typeof value !== 'object') return false;
-  const candidate = value as Partial<WorkspaceState>;
-  return (
-    candidate.schemaVersion === 1 &&
-    Array.isArray(candidate.selectedRoleIds) &&
-    Array.isArray(candidate.comparisonRoleIds) &&
-    Array.isArray(candidate.comparisonDimensions) &&
-    Boolean(candidate.preferences) &&
-    typeof candidate.preferences === 'object' &&
-    Boolean(candidate.constraints) &&
-    typeof candidate.constraints === 'object' &&
-    Array.isArray(candidate.savedFindings) &&
-    Array.isArray(candidate.preparationItems) &&
-    Array.isArray(candidate.interviewAttempts) &&
-    Boolean(candidate.activeTask) &&
-    typeof candidate.activeTask === 'object' &&
-    typeof candidate.updatedAt === 'string'
-  );
 }
 
 export interface A2uiActionResponse {
   ok: boolean;
   messages: A2uiMessage[];
   workspace: WorkspaceState;
+  serverRevision?: number;
+  surfaceEpoch?: number;
+  deduplicated?: boolean;
   error?: {
     code: string;
     message: string;
   };
+}
+
+/* ------------------------------------------------------------------ */
+/* Stage surface transport                                             */
+/* ------------------------------------------------------------------ */
+
+export interface A2uiSurfaceRequest {
+  sessionId: string;
+  stage: StageId;
+  surfaceEpoch: number;
+  fingerprint: string;
+  workspace: WorkspaceState;
+}
+
+export interface A2uiSurfaceResponse {
+  ok: boolean;
+  sessionId: string;
+  stage: StageId;
+  surfaceId: string;
+  surfaceEpoch: number;
+  fingerprint: string;
+  messages: A2uiMessage[];
+  mode: 'mock' | 'live';
+  serverRevision?: number;
+  error?: {
+    code: string;
+    message: string;
+  };
+}
+
+export interface IntentRequest {
+  sessionId?: string;
+  text: string;
+  workspace: WorkspaceState;
+}
+
+export interface IntentResponse {
+  ok: boolean;
+  intent: RoutedIntent;
 }

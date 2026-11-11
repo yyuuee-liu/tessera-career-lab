@@ -17,3 +17,269 @@ $ vite --host 127.0.0.1 --port 5173
 4:12:52 PM [vite] (client) hmr update /src/probe-v1.tsx
 4:13:04 PM [vite] (client) page reload probe-v1.html
 4:13:13 PM [vite] (client) hmr update /src/probe-v1.tsx
+8:36:40 PM [vite] (client) hmr update /src/App.tsx, /src/a2ui/catalog.tsx
+8:36:40 PM [vite] (client) hmr invalidate /src/a2ui/catalog.tsx Could not Fast Refresh ("EvidenceChip" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:36:40 PM [vite] (client) hmr update /src/App.tsx
+8:36:48 PM [vite] (client) hmr update /src/App.tsx, /src/a2ui/catalog.tsx
+8:36:48 PM [vite] (client) hmr invalidate /src/a2ui/catalog.tsx Could not Fast Refresh ("EvidenceChip" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:36:48 PM [vite] (client) hmr update /src/App.tsx
+8:36:48 PM [vite] (client) hmr update /src/App.tsx
+8:36:48 PM [vite] http proxy error: /api/session?sessionId=da7b9ef2-91a3-4ec6-8a23-410cbed35f9f
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+8:37:01 PM [vite] (client) hmr update /src/App.tsx
+8:37:05 PM [vite] (client) hmr update /src/App.tsx
+8:37:13 PM [vite] (client) hmr update /src/App.tsx
+8:37:14 PM [vite] http proxy error: /api/session?sessionId=8444ae70-d94d-413c-b6cd-40ab1d6acb00
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+8:38:53 PM [vite] (client) hmr update /src/App.tsx
+8:38:53 PM [vite] http proxy error: /api/session?sessionId=8444ae70-d94d-413c-b6cd-40ab1d6acb00
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+8:39:20 PM [vite] (client) hmr update /src/App.tsx
+8:39:53 PM [vite] (client) page reload src/lib/api.ts
+8:39:53 PM [vite] (client) Pre-transform error: Failed to load url /src/App.tsx (resolved id: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/App.tsx) in /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/main.tsx. Does the file exist?
+8:42:03 PM [vite] (client) page reload src/main.tsx
+8:42:04 PM [vite] Internal server error: Failed to resolve import "@tessera/career-data" from "src/product/WorkspacePage.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkspacePage.tsx:3:37
+  2  |  var _s = $RefreshSig$();
+  3  |  import { useCallback, useEffect, useState } from "react";
+  4  |  import { buildPreparationSeed } from "@tessera/career-data";
+     |                                        ^
+  5  |  import { StageRail, TaskLine, ToastView, TopBar } from "./shell";
+  6  |  import { STAGE_COMPONENTS } from "./stages";
+      at TransformPluginContext._formatLog (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29250:43)
+      at TransformPluginContext.error (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29247:14)
+      at normalizeUrl (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27370:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27428:32
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27396:4)
+      at async EnvironmentPluginContainer.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29048:14)
+      at async loadAndTransform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22914:26)
+8:42:04 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/WorkspacePage.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkspacePage.tsx:3:37
+  2  |  var _s = $RefreshSig$();
+  3  |  import { useCallback, useEffect, useState } from "react";
+  4  |  import { buildPreparationSeed } from "@tessera/career-data";
+     |                                        ^
+  5  |  import { StageRail, TaskLine, ToastView, TopBar } from "./shell";
+  6  |  import { STAGE_COMPONENTS } from "./stages";
+8:42:04 PM [vite] Internal server error: Failed to resolve import "@tessera/career-data" from "src/product/shell.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/shell.tsx:4:24
+  3  |  import { STAGES } from "@tessera/protocol";
+  4  |  import { getStageView } from "@tessera/workspace-state";
+  5  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  6  |  import { useWorkspace } from "./workspace-context";
+  7  |  export function TopBar({ onOpenWorkbench }) {
+      at TransformPluginContext._formatLog (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29250:43)
+      at TransformPluginContext.error (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29247:14)
+      at normalizeUrl (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27370:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27428:32
+      at async Promise.all (index 3)
+      at async TransformPluginContext.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27396:4)
+      at async EnvironmentPluginContainer.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29048:14)
+      at async loadAndTransform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22914:26)
+8:42:04 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/shell.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/shell.tsx:4:24
+  3  |  import { STAGES } from "@tessera/protocol";
+  4  |  import { getStageView } from "@tessera/workspace-state";
+  5  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  6  |  import { useWorkspace } from "./workspace-context";
+  7  |  export function TopBar({ onOpenWorkbench }) {
+8:42:04 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/shell.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/shell.tsx:4:24
+  3  |  import { STAGES } from "@tessera/protocol";
+  4  |  import { getStageView } from "@tessera/workspace-state";
+  5  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  6  |  import { useWorkspace } from "./workspace-context";
+  7  |  export function TopBar({ onOpenWorkbench }) {
+8:42:04 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/WorkbenchDrawer.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx:2:24
+  2  |  var _s = $RefreshSig$();
+  3  |  import { useEffect, useState } from "react";
+  4  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  5  |  import { STAGES } from "@tessera/protocol";
+  6  |  import { getStageView } from "@tessera/workspace-state";
+8:42:04 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/stages.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/stages.tsx:3:90
+  2  |  var _s = $RefreshSig$(), _s2 = $RefreshSig$(), _s3 = $RefreshSig$(), _s4 = $RefreshSig$();
+  3  |  import { useMemo, useState } from "react";
+  4  |  import { CATEGORY_LABELS, ROLE_CATEGORIES, getRole, searchRoles } from "@tessera/career-data";
+     |                                                                          ^
+  5  |  import { STAGES } from "@tessera/protocol";
+  6  |  import { getStageView } from "@tessera/workspace-state";
+8:42:46 PM [vite] (client) page reload src/product/product.css
+8:42:46 PM [vite] (client) hmr update /src/product/ProductApp.tsx
+8:42:47 PM [vite] Internal server error: Failed to resolve import "@tessera/career-data" from "src/product/WorkspacePage.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkspacePage.tsx:3:37
+  2  |  var _s = $RefreshSig$();
+  3  |  import { useCallback, useEffect, useState } from "react";
+  4  |  import { buildPreparationSeed } from "@tessera/career-data";
+     |                                        ^
+  5  |  import { StageRail, TaskLine, ToastView, TopBar } from "./shell";
+  6  |  import { STAGE_COMPONENTS } from "./stages";
+      at TransformPluginContext._formatLog (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29250:43)
+      at TransformPluginContext.error (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29247:14)
+      at normalizeUrl (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27370:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27428:32
+      at async Promise.all (index 2)
+      at async TransformPluginContext.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27396:4)
+      at async EnvironmentPluginContainer.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29048:14)
+      at async loadAndTransform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22914:26)
+8:42:47 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/WorkspacePage.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkspacePage.tsx:3:37
+  2  |  var _s = $RefreshSig$();
+  3  |  import { useCallback, useEffect, useState } from "react";
+  4  |  import { buildPreparationSeed } from "@tessera/career-data";
+     |                                        ^
+  5  |  import { StageRail, TaskLine, ToastView, TopBar } from "./shell";
+  6  |  import { STAGE_COMPONENTS } from "./stages";
+8:42:47 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/shell.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/shell.tsx:4:24
+  3  |  import { STAGES } from "@tessera/protocol";
+  4  |  import { getStageView } from "@tessera/workspace-state";
+  5  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  6  |  import { useWorkspace } from "./workspace-context";
+  7  |  export function TopBar({ onOpenWorkbench }) {
+8:42:47 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/shell.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/shell.tsx:4:24
+  3  |  import { STAGES } from "@tessera/protocol";
+  4  |  import { getStageView } from "@tessera/workspace-state";
+  5  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  6  |  import { useWorkspace } from "./workspace-context";
+  7  |  export function TopBar({ onOpenWorkbench }) {
+8:42:47 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/WorkbenchDrawer.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx:2:24
+  2  |  var _s = $RefreshSig$();
+  3  |  import { useEffect, useState } from "react";
+  4  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  5  |  import { STAGES } from "@tessera/protocol";
+  6  |  import { getStageView } from "@tessera/workspace-state";
+8:42:47 PM [vite] (client) Pre-transform error: Failed to resolve import "@tessera/career-data" from "src/product/stages.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/stages.tsx:3:90
+  2  |  var _s = $RefreshSig$(), _s2 = $RefreshSig$(), _s3 = $RefreshSig$(), _s4 = $RefreshSig$();
+  3  |  import { useMemo, useState } from "react";
+  4  |  import { CATEGORY_LABELS, ROLE_CATEGORIES, getRole, searchRoles } from "@tessera/career-data";
+     |                                                                          ^
+  5  |  import { STAGES } from "@tessera/protocol";
+  6  |  import { getStageView } from "@tessera/workspace-state";
+8:42:47 PM [vite] Internal server error: Failed to resolve import "@tessera/career-data" from "src/product/shell.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/shell.tsx:4:24
+  3  |  import { STAGES } from "@tessera/protocol";
+  4  |  import { getStageView } from "@tessera/workspace-state";
+  5  |  import { getRole } from "@tessera/career-data";
+     |                           ^
+  6  |  import { useWorkspace } from "./workspace-context";
+  7  |  export function TopBar({ onOpenWorkbench }) {
+      at TransformPluginContext._formatLog (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29250:43)
+      at TransformPluginContext.error (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29247:14)
+      at normalizeUrl (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27370:18)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27428:32
+      at async Promise.all (index 3)
+      at async TransformPluginContext.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:27396:4)
+      at async EnvironmentPluginContainer.transform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:29048:14)
+      at async loadAndTransform (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:22914:26)
+      at async viteTransformMiddleware (file:///Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/vite@7.3.8_@types+node@24.19.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/config.js:24790:20)
+8:43:34 PM [vite] (client) hmr update /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx
+8:43:34 PM [vite] http proxy error: /api/session?sessionId=8444ae70-d94d-413c-b6cd-40ab1d6acb00
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+8:43:43 PM [vite] (client) hmr update /src/a2ui/catalog.tsx, /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:43:43 PM [vite] (client) hmr invalidate /src/a2ui/catalog.tsx Could not Fast Refresh ("EvidenceChip" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:43:43 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+8:43:43 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:43:43 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:43:43 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:43:43 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:43:43 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:43:43 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:44:51 PM [vite] (client) hmr update /src/product/shell.tsx
+8:44:51 PM [vite] (client) hmr update /src/product/product.css
+8:44:51 PM [vite] (client) hmr update /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:44:51 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:44:51 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:44:51 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:44:51 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:44:55 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+8:46:17 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+8:46:17 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:17 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:46:17 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:17 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:46:17 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:17 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:46:22 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+8:46:22 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:22 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:46:22 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:22 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:46:22 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:22 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:46:24 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+8:46:25 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:25 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:46:25 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:25 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:46:25 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:46:25 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:47:16 PM [vite] (client) hmr update /src/product/shell.tsx
+8:47:16 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+8:47:16 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:47:16 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:47:56 PM [vite] (client) hmr update /src/product/WorkbenchDrawer.tsx
+8:47:56 PM [vite] (client) hmr update /src/product/HomePage.tsx
+8:50:18 PM [vite] (client) hmr update /src/product/shell.tsx
+8:50:18 PM [vite] (client) hmr update /src/product/product.css
+8:50:18 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:50:18 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:51:03 PM [vite] (client) hmr update /src/product/shell.tsx
+8:51:03 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:51:03 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:52:34 PM [vite] (client) hmr update /src/product/stages.tsx
+8:52:34 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:52:34 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:53:53 PM [vite] (client) hmr update /src/product/stages.tsx
+8:53:53 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:53:53 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:54:19 PM [vite] (client) hmr update /src/product/product.css
+8:55:35 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+8:55:35 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+8:55:35 PM [vite] (client) hmr update /src/product/stages.tsx
+8:55:35 PM [vite] (client) hmr update /src/product/product.css
+8:55:35 PM [vite] (client) hmr update /src/styles.css
+8:55:35 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:55:35 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+8:55:35 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh ("stageLabel" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:55:35 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+8:55:35 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+8:55:35 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+8:56:46 PM [vite] (client) hmr update /src/product/stages.tsx
+8:56:46 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+8:56:46 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh (export removed)
+8:56:46 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx

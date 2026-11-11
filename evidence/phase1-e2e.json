@@ -1,0 +1,396 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-11T12:59:14.937Z",
+  "baseUrl": "http://127.0.0.1:5173",
+  "browser": "157.0.8103.40",
+  "screenshots": [
+    "evidence/screenshots/phase1/01-home.png",
+    "evidence/screenshots/phase1/02-explore.png",
+    "evidence/screenshots/phase1/03-compare.png",
+    "evidence/screenshots/phase1/04-decide.png",
+    "evidence/screenshots/phase1/05-prepare.png",
+    "evidence/screenshots/phase1/06-workbench.png",
+    "evidence/screenshots/phase1/07-after-reload.png",
+    "evidence/screenshots/phase1/08-backtrack.png",
+    "evidence/screenshots/phase1/09-mobile-home.png",
+    "evidence/screenshots/phase1/10-mobile-workspace.png"
+  ],
+  "assertions": [
+    {
+      "message": "home explains the product positioning",
+      "at": "2026-11-11T12:58:45.714Z"
+    },
+    {
+      "message": "home labels the dataset as mock",
+      "at": "2026-11-11T12:58:45.714Z"
+    },
+    {
+      "message": "home exposes all four workflow stages",
+      "at": "2026-11-11T12:58:45.716Z"
+    },
+    {
+      "message": "home has no four-page primary navigation",
+      "at": "2026-11-11T12:58:45.717Z"
+    },
+    {
+      "message": "home has a natural-language task input",
+      "at": "2026-11-11T12:58:45.719Z"
+    },
+    {
+      "message": "intent routing lands in Explore",
+      "at": "2026-11-11T12:58:47.100Z"
+    },
+    {
+      "message": "current task preserves the user narrative",
+      "at": "2026-11-11T12:58:47.102Z"
+    },
+    {
+      "message": "Explore A2UI profile rendered",
+      "at": "2026-11-11T12:58:47.104Z"
+    },
+    {
+      "message": "custom EvidenceChip rendered in A2UI surface",
+      "at": "2026-11-11T12:58:47.105Z"
+    },
+    {
+      "message": "Explore action added role to comparison",
+      "at": "2026-11-11T12:58:47.492Z"
+    },
+    {
+      "message": "Compare surface contains both selected roles",
+      "at": "2026-11-11T12:58:49.438Z"
+    },
+    {
+      "message": "Compare surface contains dimension rows",
+      "at": "2026-11-11T12:58:49.438Z"
+    },
+    {
+      "message": "Decide preferences render as A2UI TextFields",
+      "at": "2026-11-11T12:58:50.685Z"
+    },
+    {
+      "message": "changing preferences marks Decide analysis stale",
+      "at": "2026-11-11T12:58:51.198Z"
+    },
+    {
+      "message": "regenerated decision analysis uses the new preference",
+      "at": "2026-11-11T12:58:52.414Z"
+    },
+    {
+      "message": "decision analysis reports met / unknown explicitly",
+      "at": "2026-11-11T12:58:52.414Z"
+    },
+    {
+      "message": "decision note saved into Workspace State",
+      "at": "2026-11-11T12:58:52.467Z"
+    },
+    {
+      "message": "Prepare renders an A2UI checklist",
+      "at": "2026-11-11T12:58:54.456Z"
+    },
+    {
+      "message": "Prepare checklist has five items",
+      "at": "2026-11-11T12:58:54.457Z"
+    },
+    {
+      "message": "checklist completion writes back to Workspace State",
+      "at": "2026-11-11T12:58:54.479Z"
+    },
+    {
+      "message": "target role remains stable while checking items",
+      "at": "2026-11-11T12:58:54.479Z"
+    },
+    {
+      "message": "workbench drawer exposes retained information",
+      "at": "2026-11-11T12:58:54.852Z"
+    },
+    {
+      "message": "reload restores active stage",
+      "at": "2026-11-11T12:58:56.882Z"
+    },
+    {
+      "message": "reload restores saved decision note",
+      "at": "2026-11-11T12:58:56.882Z"
+    },
+    {
+      "message": "reload restores checklist progress",
+      "at": "2026-11-11T12:58:56.882Z"
+    },
+    {
+      "message": "reload restores checked A2UI checkbox",
+      "at": "2026-11-11T12:58:56.885Z"
+    },
+    {
+      "message": "reload keeps the stage in the URL",
+      "at": "2026-11-11T12:58:56.885Z"
+    },
+    {
+      "message": "both compared roles are available before backtracking",
+      "at": "2026-11-11T12:58:58.856Z"
+    },
+    {
+      "message": "workbench edit updates shared comparison state",
+      "at": "2026-11-11T12:58:59.970Z"
+    },
+    {
+      "message": "workbench edit does not delete saved decision note",
+      "at": "2026-11-11T12:58:59.970Z"
+    },
+    {
+      "message": "upstream edit marks Decide as stale",
+      "at": "2026-11-11T12:58:59.971Z"
+    },
+    {
+      "message": "comparison set can be emptied",
+      "at": "2026-11-11T12:59:03.583Z"
+    },
+    {
+      "message": "empty comparison keeps the saved decision note",
+      "at": "2026-11-11T12:59:03.583Z"
+    },
+    {
+      "message": "first action is applied",
+      "at": "2026-11-11T12:59:03.590Z"
+    },
+    {
+      "message": "duplicate action is deduplicated by the agent",
+      "at": "2026-11-11T12:59:03.590Z"
+    },
+    {
+      "message": "duplicate action does not bump server revision",
+      "at": "2026-11-11T12:59:03.590Z"
+    },
+    {
+      "message": "repeated client clicks do not duplicate a comparison role",
+      "at": "2026-11-11T12:59:07.129Z"
+    },
+    {
+      "message": "newer surface wins after out-of-order responses",
+      "at": "2026-11-11T12:59:11.279Z"
+    },
+    {
+      "message": "stale surface response is discarded",
+      "at": "2026-11-11T12:59:11.279Z"
+    },
+    {
+      "message": "mobile home has no horizontal overflow",
+      "at": "2026-11-11T12:59:12.586Z"
+    },
+    {
+      "message": "mobile workspace has no horizontal overflow",
+      "at": "2026-11-11T12:59:14.613Z"
+    },
+    {
+      "message": "no page errors",
+      "at": "2026-11-11T12:59:14.937Z"
+    },
+    {
+      "message": "no console errors",
+      "at": "2026-11-11T12:59:14.937Z"
+    }
+  ],
+  "interactions": [
+    {
+      "message": "backtracking",
+      "at": "2026-11-11T12:59:00.314Z",
+      "detail": {
+        "removedRoleName": "技术美术",
+        "comparisonRoleIds": [
+          "game-designer"
+        ]
+      }
+    },
+    {
+      "message": "out-of-order surface test",
+      "at": "2026-11-11T12:59:11.279Z",
+      "detail": {
+        "surfaceRequests": 2
+      }
+    }
+  ],
+  "duplicateAction": {
+    "firstDedup": false,
+    "secondDedup": true,
+    "firstRevision": 4,
+    "secondRevision": 4,
+    "firstCompare": [
+      "ux-designer"
+    ],
+    "secondCompare": [
+      "ux-designer"
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "finalWorkspace": {
+    "schemaVersion": 2,
+    "selectedRoleIds": [
+      "technical-artist",
+      "game-designer",
+      "ai-art-evaluator"
+    ],
+    "comparisonRoleIds": [
+      "ai-art-evaluator"
+    ],
+    "comparisonDimensions": [
+      "responsibilities",
+      "skills"
+    ],
+    "preferences": {
+      "region": "",
+      "workStyle": "",
+      "contentFocus": "工具",
+      "learningInvestment": "",
+      "incomeImportance": "",
+      "unknowns": []
+    },
+    "constraints": {
+      "mustHave": [],
+      "avoid": []
+    },
+    "savedFindings": [
+      {
+        "id": "finding-1-1794401932457",
+        "module": "decide",
+        "title": "当前选择依据与待调查问题",
+        "body": "我更看重能否参与工具链和创作流程。",
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "createdAt": "2026-11-11T12:58:52.457Z"
+      }
+    ],
+    "preparationItems": [
+      {
+        "id": "prep-technical-artist-skill-0",
+        "roleId": "technical-artist",
+        "label": "能力准备：着色器基础",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-technical-artist-skill-1",
+        "roleId": "technical-artist",
+        "label": "能力准备：DCC 工具链",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-technical-artist-skill-2",
+        "roleId": "technical-artist",
+        "label": "能力准备：性能分析",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-technical-artist-deliverable-0",
+        "roleId": "technical-artist",
+        "label": "产出准备：管线工具",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "deliverable"
+      },
+      {
+        "id": "prep-technical-artist-deliverable-1",
+        "roleId": "technical-artist",
+        "label": "产出准备：性能分析报告",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "deliverable"
+      },
+      {
+        "id": "prep-game-designer-skill-0",
+        "roleId": "game-designer",
+        "label": "能力准备：玩法拆解",
+        "done": true,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-game-designer-skill-1",
+        "roleId": "game-designer",
+        "label": "能力准备：系统设计",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-game-designer-skill-2",
+        "roleId": "game-designer",
+        "label": "能力准备：数值与节奏",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-game-designer-deliverable-0",
+        "roleId": "game-designer",
+        "label": "产出准备：玩法策划案",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "deliverable"
+      },
+      {
+        "id": "prep-game-designer-deliverable-1",
+        "roleId": "game-designer",
+        "label": "产出准备：系统配置表",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "deliverable"
+      }
+    ],
+    "interviewAttempts": [],
+    "activeTask": {
+      "module": "explore",
+      "intent": "explore",
+      "surfaceId": "explore-main",
+      "narrative": "了解AI 美术模型评测，判断是否值得继续。",
+      "updatedAt": "2026-11-11T12:59:06.188Z"
+    },
+    "activeStage": "explore",
+    "focusedRoleId": "ai-art-evaluator",
+    "targetRoleId": "game-designer",
+    "stageMeta": {
+      "explore": {
+        "builtFrom": "c71z5x",
+        "lastVisitedAt": "2026-11-11T12:59:05.290Z"
+      },
+      "compare": {
+        "builtFrom": "nd7s6n",
+        "lastVisitedAt": "2026-11-11T12:59:01.272Z"
+      },
+      "decide": {
+        "builtFrom": "1kdbt80",
+        "lastVisitedAt": "2026-11-11T12:59:01.989Z"
+      },
+      "prepare": {
+        "builtFrom": "h0oqmm",
+        "lastVisitedAt": "2026-11-11T12:58:52.856Z"
+      }
+    },
+    "updatedAt": "2026-11-11T12:59:06.188Z"
+  }
+}

@@ -20,8 +20,9 @@ import {
   type SurfaceBinding,
   type WorkspaceStore,
 } from '@tessera/workspace-state';
-import { fetchSession, sendAction, type SessionResponse } from './lib/api';
-import { tesseraCatalog } from './a2ui/catalog';
+import './phase0.css';
+import { fetchSession, sendAction, type SessionResponse } from '../lib/api';
+import { tesseraCatalog } from '../a2ui/catalog';
 
 const SESSION_STORAGE_KEY = 'tessera.career-lab.session.v1';
 

@@ -1,8 +1,8 @@
 {
   "name": "tessera-career-lab",
-  "version": "0.0.0-phase0",
+  "version": "0.0.0-phase1",
   "private": true,
-  "description": "Tessera Career Lab — Phase 0 A2UI protocol/documentation spike",
+  "description": "Tessera Career Lab — Phase 1 Career Workspace",
   "type": "module",
   "packageManager": "pnpm@11.28.5",
   "engines": {
@@ -15,7 +15,9 @@
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
-    "e2e": "node scripts/e2e-phase0.mjs"
+    "e2e": "node scripts/e2e-phase1.mjs",
+    "e2e:phase0": "node scripts/e2e-phase0.mjs",
+    "e2e:phase1": "node scripts/e2e-phase1.mjs"
   },
   "devDependencies": {
     "concurrently": "9.2.1",

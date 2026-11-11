@@ -1,5 +1,5 @@
-import type { WorkspaceState } from '@tessera/protocol';
-import { createInitialWorkspace } from '@tessera/protocol';
+import type { WorkspaceState, WorkspacePreferences } from '@tessera/protocol';
+import { migrateWorkspace } from '@tessera/protocol';
 
 export const WORKSPACE_STORAGE_KEY = 'tessera.career-lab.workspace.v1';
 
@@ -23,19 +23,12 @@ export function loadWorkspace(storage: ReadableStorage): WorkspaceState | null {
   if (!raw) return null;
 
   try {
-    const parsed = JSON.parse(raw) as Partial<WorkspaceState> | null;
-    if (!parsed || parsed.schemaVersion !== 1) return null;
+    const parsed = JSON.parse(raw) as (Omit<Partial<WorkspaceState>, 'schemaVersion' | 'preferences'> & { schemaVersion?: number; preferences?: Partial<WorkspacePreferences> }) | null;
+    if (!parsed || (parsed.schemaVersion !== 1 && parsed.schemaVersion !== 2)) return null;
     if (!Array.isArray(parsed.selectedRoleIds)) return null;
     if (!Array.isArray(parsed.comparisonRoleIds)) return null;
     if (!parsed.preferences || typeof parsed.preferences !== 'object') return null;
-
-    return {
-      ...createInitialWorkspace(),
-      ...parsed,
-      preferences: { ...createInitialWorkspace().preferences, ...parsed.preferences },
-      constraints: { ...createInitialWorkspace().constraints, ...parsed.constraints },
-      activeTask: { ...createInitialWorkspace().activeTask, ...parsed.activeTask },
-    } as WorkspaceState;
+    return migrateWorkspace(parsed);
   } catch {
     return null;
   }

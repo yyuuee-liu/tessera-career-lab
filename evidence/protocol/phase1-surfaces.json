@@ -1,0 +1,1566 @@
+{
+  "sessionId": "a95837ba-977a-4103-b043-c07a9130023f",
+  "stageCount": 4,
+  "surfaces": [
+    {
+      "stage": "explore",
+      "surfaceId": "stage-explore-3ffvdq",
+      "messageTypes": [
+        "createSurface",
+        "updateComponents",
+        "updateDataModel"
+      ],
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "stage-explore-3ffvdq",
+            "catalogId": "https://tessera.local/catalogs/career/v1.json",
+            "sendDataModel": true,
+            "theme": {
+              "primaryColor": "#171A17"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "stage-explore-3ffvdq",
+            "components": [
+              {
+                "id": "root",
+                "component": "Column",
+                "children": [
+                  "profile-hero",
+                  "meta-row",
+                  "details-row-1",
+                  "details-row-2",
+                  "evidence-card",
+                  "actions-row"
+                ]
+              },
+              {
+                "id": "profile-hero",
+                "component": "Card",
+                "child": "profile-hero-col",
+                "weight": 1
+              },
+              {
+                "id": "profile-hero-col",
+                "component": "Column",
+                "children": [
+                  "profile-eyebrow",
+                  "profile-title",
+                  "profile-summary",
+                  "profile-aliases"
+                ]
+              },
+              {
+                "id": "profile-eyebrow",
+                "component": "Text",
+                "text": "Explore · 职业画像",
+                "variant": "caption"
+              },
+              {
+                "id": "profile-title",
+                "component": "Text",
+                "text": {
+                  "path": "/role/displayName"
+                },
+                "variant": "h1"
+              },
+              {
+                "id": "profile-summary",
+                "component": "Text",
+                "text": {
+                  "path": "/role/summary"
+                },
+                "variant": "body"
+              },
+              {
+                "id": "profile-aliases",
+                "component": "Text",
+                "text": {
+                  "path": "/role/aliases"
+                },
+                "variant": "caption"
+              },
+              {
+                "id": "meta-row",
+                "component": "Row",
+                "children": [
+                  "meta-category",
+                  "meta-completeness",
+                  "meta-source"
+                ]
+              },
+              {
+                "id": "meta-category",
+                "component": "Card",
+                "child": "meta-category-col",
+                "weight": 1
+              },
+              {
+                "id": "meta-category-col",
+                "component": "Column",
+                "children": [
+                  "meta-category-label",
+                  "meta-category-value"
+                ]
+              },
+              {
+                "id": "meta-category-label",
+                "component": "Text",
+                "text": "分类",
+                "variant": "caption"
+              },
+              {
+                "id": "meta-category-value",
+                "component": "Text",
+                "text": {
+                  "path": "/role/categoryLabel"
+                },
+                "variant": "h4"
+              },
+              {
+                "id": "meta-completeness",
+                "component": "Card",
+                "child": "meta-completeness-col",
+                "weight": 1
+              },
+              {
+                "id": "meta-completeness-col",
+                "component": "Column",
+                "children": [
+                  "meta-completeness-label",
+                  "meta-completeness-value"
+                ]
+              },
+              {
+                "id": "meta-completeness-label",
+                "component": "Text",
+                "text": "资料状态",
+                "variant": "caption"
+              },
+              {
+                "id": "meta-completeness-value",
+                "component": "Text",
+                "text": {
+                  "path": "/role/completenessLabel"
+                },
+                "variant": "h4"
+              },
+              {
+                "id": "meta-source",
+                "component": "Card",
+                "child": "meta-source-col",
+                "weight": 1
+              },
+              {
+                "id": "meta-source-col",
+                "component": "Column",
+                "children": [
+                  "meta-source-label",
+                  "meta-source-value"
+                ]
+              },
+              {
+                "id": "meta-source-label",
+                "component": "Text",
+                "text": "来源",
+                "variant": "caption"
+              },
+              {
+                "id": "meta-source-value",
+                "component": "Text",
+                "text": "Mock 示例 · 未核实",
+                "variant": "h4"
+              },
+              {
+                "id": "details-row-1",
+                "component": "Row",
+                "children": [
+                  "responsibilities-card",
+                  "skills-card"
+                ]
+              },
+              {
+                "id": "responsibilities-card",
+                "component": "Card",
+                "child": "responsibilities-col",
+                "weight": 1.1
+              },
+              {
+                "id": "responsibilities-col",
+                "component": "Column",
+                "children": [
+                  "responsibilities-title",
+                  "responsibilities-0",
+                  "responsibilities-1",
+                  "responsibilities-2"
+                ]
+              },
+              {
+                "id": "responsibilities-title",
+                "component": "Text",
+                "text": "职责",
+                "variant": "h3"
+              },
+              {
+                "id": "responsibilities-0",
+                "component": "Text",
+                "text": "• 与美术和工程一起定义内容生产管线与资产规范。",
+                "variant": "body"
+              },
+              {
+                "id": "responsibilities-1",
+                "component": "Text",
+                "text": "• 排查渲染、性能与工具链问题，提供可复用的解决方案。",
+                "variant": "body"
+              },
+              {
+                "id": "responsibilities-2",
+                "component": "Text",
+                "text": "• 把重复劳动沉淀为工具或自动化流程。",
+                "variant": "body"
+              },
+              {
+                "id": "skills-card",
+                "component": "Card",
+                "child": "skills-col",
+                "weight": 0.9
+              },
+              {
+                "id": "skills-col",
+                "component": "Column",
+                "children": [
+                  "skills-title",
+                  "skills-0",
+                  "skills-1",
+                  "skills-2",
+                  "skills-3",
+                  "skills-4"
+                ]
+              },
+              {
+                "id": "skills-title",
+                "component": "Text",
+                "text": "技能",
+                "variant": "h3"
+              },
+              {
+                "id": "skills-0",
+                "component": "Text",
+                "text": "• 着色器基础",
+                "variant": "body"
+              },
+              {
+                "id": "skills-1",
+                "component": "Text",
+                "text": "• DCC 工具链",
+                "variant": "body"
+              },
+              {
+                "id": "skills-2",
+                "component": "Text",
+                "text": "• 性能分析",
+                "variant": "body"
+              },
+              {
+                "id": "skills-3",
+                "component": "Text",
+                "text": "• 脚本与工具开发",
+                "variant": "body"
+              },
+              {
+                "id": "skills-4",
+                "component": "Text",
+                "text": "• 跨团队沟通",
+                "variant": "body"
+              },
+              {
+                "id": "details-row-2",
+                "component": "Row",
+                "children": [
+                  "deliverables-card",
+                  "growth-card"
+                ]
+              },
+              {
+                "id": "deliverables-card",
+                "component": "Card",
+                "child": "deliverables-col",
+                "weight": 1
+              },
+              {
+                "id": "deliverables-col",
+                "component": "Column",
+                "children": [
+                  "deliverables-title",
+                  "deliverables-0",
+                  "deliverables-1",
+                  "deliverables-2"
+                ]
+              },
+              {
+                "id": "deliverables-title",
+                "component": "Text",
+                "text": "典型交付物",
+                "variant": "h3"
+              },
+              {
+                "id": "deliverables-0",
+                "component": "Text",
+                "text": "• 管线工具",
+                "variant": "body"
+              },
+              {
+                "id": "deliverables-1",
+                "component": "Text",
+                "text": "• 性能分析报告",
+                "variant": "body"
+              },
+              {
+                "id": "deliverables-2",
+                "component": "Text",
+                "text": "• 资产规范文档",
+                "variant": "body"
+              },
+              {
+                "id": "growth-card",
+                "component": "Card",
+                "child": "growth-col",
+                "weight": 1
+              },
+              {
+                "id": "growth-col",
+                "component": "Column",
+                "children": [
+                  "growth-title",
+                  "growth-0",
+                  "growth-1",
+                  "growth-2"
+                ]
+              },
+              {
+                "id": "growth-title",
+                "component": "Text",
+                "text": "发展路径",
+                "variant": "h3"
+              },
+              {
+                "id": "growth-0",
+                "component": "Text",
+                "text": "• 资深 TA",
+                "variant": "body"
+              },
+              {
+                "id": "growth-1",
+                "component": "Text",
+                "text": "• 技术美术负责人",
+                "variant": "body"
+              },
+              {
+                "id": "growth-2",
+                "component": "Text",
+                "text": "• 图形/工具方向专家",
+                "variant": "body"
+              },
+              {
+                "id": "evidence-card",
+                "component": "Card",
+                "child": "evidence-col"
+              },
+              {
+                "id": "evidence-col",
+                "component": "Column",
+                "children": [
+                  "evidence-title",
+                  "evidence-chip",
+                  "evidence-note"
+                ]
+              },
+              {
+                "id": "evidence-title",
+                "component": "Text",
+                "text": "来源与边界",
+                "variant": "h3"
+              },
+              {
+                "id": "evidence-chip",
+                "component": "EvidenceChip",
+                "label": "Tessera Phase 1 Mock Fixture · Mock 示例",
+                "sourceId": "src-mock-phase1",
+                "status": "unverified"
+              },
+              {
+                "id": "evidence-note",
+                "component": "Text",
+                "text": "Phase 1 的画像与来源均为 Mock 示例，用于验证流程，不代表真实职业研究结论；不包含薪资数字。",
+                "variant": "caption"
+              },
+              {
+                "id": "actions-row",
+                "component": "Row",
+                "children": [
+                  "btn-add-compare",
+                  "btn-target",
+                  "btn-open-compare",
+                  "btn-navigate-decide"
+                ]
+              },
+              {
+                "id": "btn-add-compare",
+                "component": "Button",
+                "variant": "primary",
+                "child": "btn-add-compare-label",
+                "action": {
+                  "event": {
+                    "name": "add_to_compare",
+                    "context": {
+                      "roleId": {
+                        "path": "/role/roleId"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-add-compare-label",
+                "component": "Text",
+                "text": "加入比较",
+                "variant": "body"
+              },
+              {
+                "id": "btn-target",
+                "component": "Button",
+                "variant": "default",
+                "child": "btn-target-label",
+                "action": {
+                  "event": {
+                    "name": "set_target_role",
+                    "context": {
+                      "roleId": {
+                        "path": "/role/roleId"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-target-label",
+                "component": "Text",
+                "text": "设为目标职业",
+                "variant": "body"
+              },
+              {
+                "id": "btn-open-compare",
+                "component": "Button",
+                "variant": "default",
+                "child": "btn-open-compare-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "compare"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-open-compare-label",
+                "component": "Text",
+                "text": "查看比较",
+                "variant": "body"
+              },
+              {
+                "id": "btn-navigate-decide",
+                "component": "Button",
+                "variant": "default",
+                "child": "btn-navigate-decide-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "decide"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "btn-navigate-decide-label",
+                "component": "Text",
+                "text": "进入决策",
+                "variant": "body"
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "stage-explore-3ffvdq",
+            "path": "/",
+            "value": {
+              "stage": "explore",
+              "role": {
+                "roleId": "technical-artist",
+                "displayName": "技术美术",
+                "summary": "在美术与工程之间工作，把视觉目标翻译成可落地的工具、管线与性能约束。",
+                "aliases": "技术美术 · TA · Technical Artist",
+                "categoryLabel": "设计 / 美术",
+                "completenessLabel": "完整画像",
+                "dataStatus": "mock",
+                "sourceId": "src-mock-phase1",
+                "sourceLabel": "Tessera Phase 1 Mock Fixture · Mock 示例"
+              },
+              "preferences": {
+                "region": "上海",
+                "workStyle": "",
+                "contentFocus": "工具",
+                "learningInvestment": "",
+                "incomeImportance": "",
+                "unknowns": []
+              },
+              "decision": {
+                "note": "我更看重能否参与工具链和创作流程。"
+              },
+              "checklist": {
+                "prep-technical-artist-skill-0": {
+                  "label": "能力准备：着色器基础",
+                  "done": false
+                },
+                "prep-technical-artist-skill-1": {
+                  "label": "能力准备：DCC 工具链",
+                  "done": false
+                },
+                "prep-technical-artist-skill-2": {
+                  "label": "能力准备：性能分析",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-0": {
+                  "label": "产出准备：管线工具",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-1": {
+                  "label": "产出准备：性能分析报告",
+                  "done": false
+                }
+              },
+              "meta": {
+                "selectedCount": 2,
+                "comparisonCount": 2,
+                "targetRoleId": "technical-artist"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "stage": "compare",
+      "surfaceId": "stage-compare-1rekjv6",
+      "messageTypes": [
+        "createSurface",
+        "updateComponents",
+        "updateDataModel"
+      ],
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "stage-compare-1rekjv6",
+            "catalogId": "https://tessera.local/catalogs/career/v1.json",
+            "sendDataModel": true,
+            "theme": {
+              "primaryColor": "#171A17"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "stage-compare-1rekjv6",
+            "components": [
+              {
+                "id": "root",
+                "component": "Column",
+                "children": [
+                  "role-header-row",
+                  "dimension-row-0",
+                  "dimension-row-1",
+                  "compare-missing-note",
+                  "compare-actions"
+                ]
+              },
+              {
+                "id": "role-header-row",
+                "component": "Row",
+                "children": [
+                  "dimension-header",
+                  "role-header-technical-artist",
+                  "role-header-game-designer"
+                ]
+              },
+              {
+                "id": "dimension-header",
+                "component": "Text",
+                "text": "维度",
+                "variant": "caption",
+                "weight": 0.35
+              },
+              {
+                "id": "role-header-technical-artist",
+                "component": "Column",
+                "children": [
+                  "role-header-technical-artist-name",
+                  "role-header-technical-artist-remove"
+                ],
+                "weight": 1
+              },
+              {
+                "id": "role-header-technical-artist-name",
+                "component": "Text",
+                "text": "技术美术",
+                "variant": "h4"
+              },
+              {
+                "id": "role-header-technical-artist-remove",
+                "component": "Button",
+                "variant": "borderless",
+                "child": "role-header-technical-artist-remove-label",
+                "action": {
+                  "event": {
+                    "name": "remove_from_compare",
+                    "context": {
+                      "roleId": "technical-artist"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "role-header-technical-artist-remove-label",
+                "component": "Text",
+                "text": "移除",
+                "variant": "body"
+              },
+              {
+                "id": "role-header-game-designer",
+                "component": "Column",
+                "children": [
+                  "role-header-game-designer-name",
+                  "role-header-game-designer-remove"
+                ],
+                "weight": 1
+              },
+              {
+                "id": "role-header-game-designer-name",
+                "component": "Text",
+                "text": "游戏策划",
+                "variant": "h4"
+              },
+              {
+                "id": "role-header-game-designer-remove",
+                "component": "Button",
+                "variant": "borderless",
+                "child": "role-header-game-designer-remove-label",
+                "action": {
+                  "event": {
+                    "name": "remove_from_compare",
+                    "context": {
+                      "roleId": "game-designer"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "role-header-game-designer-remove-label",
+                "component": "Text",
+                "text": "移除",
+                "variant": "body"
+              },
+              {
+                "id": "dimension-row-0",
+                "component": "Row",
+                "children": [
+                  "dimension-label-0",
+                  "cell-0-technical-artist",
+                  "cell-0-game-designer"
+                ]
+              },
+              {
+                "id": "dimension-label-0",
+                "component": "Text",
+                "text": "职责",
+                "variant": "body",
+                "weight": 0.35
+              },
+              {
+                "id": "cell-0-technical-artist",
+                "component": "Card",
+                "child": "cell-0-technical-artist-col",
+                "weight": 1
+              },
+              {
+                "id": "cell-0-technical-artist-col",
+                "component": "Column",
+                "children": [
+                  "cell-0-technical-artist-text"
+                ]
+              },
+              {
+                "id": "cell-0-technical-artist-text",
+                "component": "Text",
+                "text": "与美术和工程一起定义内容生产管线与资产规范。 · 排查渲染、性能与工具链问题，提供可复用的解决方案。 · 把重复劳动沉淀为工具或自动化流程。",
+                "variant": "body"
+              },
+              {
+                "id": "cell-0-game-designer",
+                "component": "Card",
+                "child": "cell-0-game-designer-col",
+                "weight": 1
+              },
+              {
+                "id": "cell-0-game-designer-col",
+                "component": "Column",
+                "children": [
+                  "cell-0-game-designer-text"
+                ]
+              },
+              {
+                "id": "cell-0-game-designer-text",
+                "component": "Text",
+                "text": "拆解目标体验，设计核心循环与系统规则。 · 编写可执行的策划案并与程序、美术对齐。 · 通过测试、数据和玩家反馈迭代体验。",
+                "variant": "body"
+              },
+              {
+                "id": "dimension-row-1",
+                "component": "Row",
+                "children": [
+                  "dimension-label-1",
+                  "cell-1-technical-artist",
+                  "cell-1-game-designer"
+                ]
+              },
+              {
+                "id": "dimension-label-1",
+                "component": "Text",
+                "text": "技能",
+                "variant": "body",
+                "weight": 0.35
+              },
+              {
+                "id": "cell-1-technical-artist",
+                "component": "Card",
+                "child": "cell-1-technical-artist-col",
+                "weight": 1
+              },
+              {
+                "id": "cell-1-technical-artist-col",
+                "component": "Column",
+                "children": [
+                  "cell-1-technical-artist-text"
+                ]
+              },
+              {
+                "id": "cell-1-technical-artist-text",
+                "component": "Text",
+                "text": "着色器基础 · DCC 工具链 · 性能分析 · 脚本与工具开发 · 跨团队沟通",
+                "variant": "body"
+              },
+              {
+                "id": "cell-1-game-designer",
+                "component": "Card",
+                "child": "cell-1-game-designer-col",
+                "weight": 1
+              },
+              {
+                "id": "cell-1-game-designer-col",
+                "component": "Column",
+                "children": [
+                  "cell-1-game-designer-text"
+                ]
+              },
+              {
+                "id": "cell-1-game-designer-text",
+                "component": "Text",
+                "text": "玩法拆解 · 系统设计 · 数值与节奏 · 文档表达 · 玩家研究",
+                "variant": "body"
+              },
+              {
+                "id": "compare-missing-note",
+                "component": "Text",
+                "text": "所有职业均有 Mock 示例画像；仍不代表真实研究结论。",
+                "variant": "caption"
+              },
+              {
+                "id": "compare-actions",
+                "component": "Row",
+                "children": [
+                  "compare-back",
+                  "compare-decide"
+                ]
+              },
+              {
+                "id": "compare-back",
+                "component": "Button",
+                "variant": "default",
+                "child": "compare-back-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "explore"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "compare-back-label",
+                "component": "Text",
+                "text": "返回探索",
+                "variant": "body"
+              },
+              {
+                "id": "compare-decide",
+                "component": "Button",
+                "variant": "primary",
+                "child": "compare-decide-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "decide"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "compare-decide-label",
+                "component": "Text",
+                "text": "进入决策",
+                "variant": "body"
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "stage-compare-1rekjv6",
+            "path": "/",
+            "value": {
+              "stage": "compare",
+              "role": {
+                "roleId": "technical-artist",
+                "displayName": "技术美术",
+                "summary": "在美术与工程之间工作，把视觉目标翻译成可落地的工具、管线与性能约束。",
+                "aliases": "技术美术 · TA · Technical Artist",
+                "categoryLabel": "设计 / 美术",
+                "completenessLabel": "完整画像",
+                "dataStatus": "mock",
+                "sourceId": "src-mock-phase1",
+                "sourceLabel": "Tessera Phase 1 Mock Fixture · Mock 示例"
+              },
+              "preferences": {
+                "region": "上海",
+                "workStyle": "",
+                "contentFocus": "工具",
+                "learningInvestment": "",
+                "incomeImportance": "",
+                "unknowns": []
+              },
+              "decision": {
+                "note": "我更看重能否参与工具链和创作流程。"
+              },
+              "checklist": {
+                "prep-technical-artist-skill-0": {
+                  "label": "能力准备：着色器基础",
+                  "done": false
+                },
+                "prep-technical-artist-skill-1": {
+                  "label": "能力准备：DCC 工具链",
+                  "done": false
+                },
+                "prep-technical-artist-skill-2": {
+                  "label": "能力准备：性能分析",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-0": {
+                  "label": "产出准备：管线工具",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-1": {
+                  "label": "产出准备：性能分析报告",
+                  "done": false
+                }
+              },
+              "meta": {
+                "selectedCount": 2,
+                "comparisonCount": 2,
+                "targetRoleId": "technical-artist"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "stage": "decide",
+      "surfaceId": "stage-decide-1s6ctrk",
+      "messageTypes": [
+        "createSurface",
+        "updateComponents",
+        "updateDataModel"
+      ],
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "stage-decide-1s6ctrk",
+            "catalogId": "https://tessera.local/catalogs/career/v1.json",
+            "sendDataModel": true,
+            "theme": {
+              "primaryColor": "#171A17"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "stage-decide-1s6ctrk",
+            "components": [
+              {
+                "id": "root",
+                "component": "Column",
+                "children": [
+                  "decide-main-row",
+                  "decide-note-card",
+                  "decide-actions"
+                ]
+              },
+              {
+                "id": "decide-main-row",
+                "component": "Row",
+                "children": [
+                  "preferences-card",
+                  "analysis-column"
+                ],
+                "align": "start"
+              },
+              {
+                "id": "preferences-card",
+                "component": "Card",
+                "child": "preferences-col",
+                "weight": 0.9
+              },
+              {
+                "id": "preferences-col",
+                "component": "Column",
+                "children": [
+                  "preferences-title",
+                  "preferences-subtitle",
+                  "pref-region",
+                  "pref-work-style",
+                  "pref-content-focus",
+                  "pref-learning",
+                  "pref-income",
+                  "pref-unknowns-note"
+                ]
+              },
+              {
+                "id": "preferences-title",
+                "component": "Text",
+                "text": "你的偏好",
+                "variant": "h3"
+              },
+              {
+                "id": "preferences-subtitle",
+                "component": "Text",
+                "text": "可以留空；不确定本身就是一种信息。",
+                "variant": "caption"
+              },
+              {
+                "id": "pref-region",
+                "component": "TextField",
+                "label": "希望工作的地区",
+                "value": {
+                  "path": "/preferences/region"
+                },
+                "variant": "shortText"
+              },
+              {
+                "id": "pref-work-style",
+                "component": "TextField",
+                "label": "偏好的工作方式（如独立 / 协作 / 远程）",
+                "value": {
+                  "path": "/preferences/workStyle"
+                },
+                "variant": "shortText"
+              },
+              {
+                "id": "pref-content-focus",
+                "component": "TextField",
+                "label": "最看重的工作内容",
+                "value": {
+                  "path": "/preferences/contentFocus"
+                },
+                "variant": "shortText"
+              },
+              {
+                "id": "pref-learning",
+                "component": "TextField",
+                "label": "可投入的学习时间 / 强度",
+                "value": {
+                  "path": "/preferences/learningInvestment"
+                },
+                "variant": "shortText"
+              },
+              {
+                "id": "pref-income",
+                "component": "TextField",
+                "label": "收入在你决策中的重要性",
+                "value": {
+                  "path": "/preferences/incomeImportance"
+                },
+                "variant": "shortText"
+              },
+              {
+                "id": "pref-unknowns-note",
+                "component": "Text",
+                "text": "没有可靠数据的维度会显示“待确认”，不会生成数字。",
+                "variant": "caption"
+              },
+              {
+                "id": "analysis-column",
+                "component": "Column",
+                "children": [
+                  "analysis-title",
+                  "analysis-technical-artist",
+                  "analysis-game-designer"
+                ],
+                "weight": 1.1
+              },
+              {
+                "id": "analysis-title",
+                "component": "Text",
+                "text": "当前分析",
+                "variant": "h3"
+              },
+              {
+                "id": "analysis-technical-artist",
+                "component": "Card",
+                "child": "analysis-technical-artist-col"
+              },
+              {
+                "id": "analysis-technical-artist-col",
+                "component": "Column",
+                "children": [
+                  "analysis-technical-artist-name",
+                  "analysis-technical-artist-counts",
+                  "analysis-technical-artist-item-0",
+                  "analysis-technical-artist-item-1",
+                  "analysis-technical-artist-note"
+                ]
+              },
+              {
+                "id": "analysis-technical-artist-name",
+                "component": "Text",
+                "text": "技术美术",
+                "variant": "h4"
+              },
+              {
+                "id": "analysis-technical-artist-counts",
+                "component": "Text",
+                "text": "满足 1 · 不满足 0 · 待确认 1",
+                "variant": "caption"
+              },
+              {
+                "id": "analysis-technical-artist-item-0",
+                "component": "Text",
+                "text": "满足 · 内容偏好：工具 — Mock 画像中出现相关技能或职责关键词。",
+                "variant": "body"
+              },
+              {
+                "id": "analysis-technical-artist-item-1",
+                "component": "Text",
+                "text": "待确认 · 地区：上海 — Phase 1 Mock 数据未包含地区分布或岗位地点信息。",
+                "variant": "body"
+              },
+              {
+                "id": "analysis-technical-artist-note",
+                "component": "Text",
+                "text": "Mock 示例分析，不构成职业建议。",
+                "variant": "caption"
+              },
+              {
+                "id": "analysis-game-designer",
+                "component": "Card",
+                "child": "analysis-game-designer-col"
+              },
+              {
+                "id": "analysis-game-designer-col",
+                "component": "Column",
+                "children": [
+                  "analysis-game-designer-name",
+                  "analysis-game-designer-counts",
+                  "analysis-game-designer-item-0",
+                  "analysis-game-designer-item-1",
+                  "analysis-game-designer-note"
+                ]
+              },
+              {
+                "id": "analysis-game-designer-name",
+                "component": "Text",
+                "text": "游戏策划",
+                "variant": "h4"
+              },
+              {
+                "id": "analysis-game-designer-counts",
+                "component": "Text",
+                "text": "满足 0 · 不满足 0 · 待确认 2",
+                "variant": "caption"
+              },
+              {
+                "id": "analysis-game-designer-item-0",
+                "component": "Text",
+                "text": "待确认 · 内容偏好：工具 — Mock 画像未给出足够信息，不能判断是否符合该偏好。",
+                "variant": "body"
+              },
+              {
+                "id": "analysis-game-designer-item-1",
+                "component": "Text",
+                "text": "待确认 · 地区：上海 — Phase 1 Mock 数据未包含地区分布或岗位地点信息。",
+                "variant": "body"
+              },
+              {
+                "id": "analysis-game-designer-note",
+                "component": "Text",
+                "text": "Mock 示例分析，不构成职业建议。",
+                "variant": "caption"
+              },
+              {
+                "id": "decide-note-card",
+                "component": "Card",
+                "child": "decide-note-col"
+              },
+              {
+                "id": "decide-note-col",
+                "component": "Column",
+                "children": [
+                  "decide-note-title",
+                  "decide-note-field",
+                  "decide-latest"
+                ]
+              },
+              {
+                "id": "decide-note-title",
+                "component": "Text",
+                "text": "保存你的判断",
+                "variant": "h3"
+              },
+              {
+                "id": "decide-note-field",
+                "component": "TextField",
+                "label": "当前选择依据与待调查问题",
+                "value": {
+                  "path": "/decision/note"
+                },
+                "variant": "longText"
+              },
+              {
+                "id": "decide-actions",
+                "component": "Row",
+                "children": [
+                  "save-decision",
+                  "go-prepare",
+                  "back-compare"
+                ]
+              },
+              {
+                "id": "save-decision",
+                "component": "Button",
+                "variant": "primary",
+                "child": "save-decision-label",
+                "action": {
+                  "event": {
+                    "name": "save_decision_note",
+                    "context": {
+                      "body": {
+                        "path": "/decision/note"
+                      },
+                      "title": "当前选择依据与待调查问题",
+                      "sourceIds": [
+                        "src-mock-phase1"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "id": "save-decision-label",
+                "component": "Text",
+                "text": "保存决策依据",
+                "variant": "body"
+              },
+              {
+                "id": "go-prepare",
+                "component": "Button",
+                "variant": "default",
+                "child": "go-prepare-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "prepare"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "go-prepare-label",
+                "component": "Text",
+                "text": "进入准备",
+                "variant": "body"
+              },
+              {
+                "id": "back-compare",
+                "component": "Button",
+                "variant": "default",
+                "child": "back-compare-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "compare"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "back-compare-label",
+                "component": "Text",
+                "text": "回比较",
+                "variant": "body"
+              },
+              {
+                "id": "decide-latest",
+                "component": "Text",
+                "text": "已保存：当前选择依据与待调查问题",
+                "variant": "caption"
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "stage-decide-1s6ctrk",
+            "path": "/",
+            "value": {
+              "stage": "decide",
+              "role": {
+                "roleId": "technical-artist",
+                "displayName": "技术美术",
+                "summary": "在美术与工程之间工作，把视觉目标翻译成可落地的工具、管线与性能约束。",
+                "aliases": "技术美术 · TA · Technical Artist",
+                "categoryLabel": "设计 / 美术",
+                "completenessLabel": "完整画像",
+                "dataStatus": "mock",
+                "sourceId": "src-mock-phase1",
+                "sourceLabel": "Tessera Phase 1 Mock Fixture · Mock 示例"
+              },
+              "preferences": {
+                "region": "上海",
+                "workStyle": "",
+                "contentFocus": "工具",
+                "learningInvestment": "",
+                "incomeImportance": "",
+                "unknowns": []
+              },
+              "decision": {
+                "note": "我更看重能否参与工具链和创作流程。"
+              },
+              "checklist": {
+                "prep-technical-artist-skill-0": {
+                  "label": "能力准备：着色器基础",
+                  "done": false
+                },
+                "prep-technical-artist-skill-1": {
+                  "label": "能力准备：DCC 工具链",
+                  "done": false
+                },
+                "prep-technical-artist-skill-2": {
+                  "label": "能力准备：性能分析",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-0": {
+                  "label": "产出准备：管线工具",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-1": {
+                  "label": "产出准备：性能分析报告",
+                  "done": false
+                }
+              },
+              "meta": {
+                "selectedCount": 2,
+                "comparisonCount": 2,
+                "targetRoleId": "technical-artist"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "stage": "prepare",
+      "surfaceId": "stage-prepare-wjsx1t",
+      "messageTypes": [
+        "createSurface",
+        "updateComponents",
+        "updateDataModel"
+      ],
+      "messages": [
+        {
+          "version": "v0.9",
+          "createSurface": {
+            "surfaceId": "stage-prepare-wjsx1t",
+            "catalogId": "https://tessera.local/catalogs/career/v1.json",
+            "sendDataModel": true,
+            "theme": {
+              "primaryColor": "#171A17"
+            }
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateComponents": {
+            "surfaceId": "stage-prepare-wjsx1t",
+            "components": [
+              {
+                "id": "root",
+                "component": "Column",
+                "children": [
+                  "prepare-summary-card",
+                  "checklist-card",
+                  "prepare-actions"
+                ]
+              },
+              {
+                "id": "prepare-summary-card",
+                "component": "Card",
+                "child": "prepare-summary-col"
+              },
+              {
+                "id": "prepare-summary-col",
+                "component": "Column",
+                "children": [
+                  "prepare-role-name",
+                  "prepare-role-summary",
+                  "prepare-source-chip"
+                ]
+              },
+              {
+                "id": "prepare-role-name",
+                "component": "Text",
+                "text": "技术美术",
+                "variant": "h2"
+              },
+              {
+                "id": "prepare-role-summary",
+                "component": "Text",
+                "text": "在美术与工程之间工作，把视觉目标翻译成可落地的工具、管线与性能约束。",
+                "variant": "body"
+              },
+              {
+                "id": "prepare-source-chip",
+                "component": "EvidenceChip",
+                "label": "Tessera Phase 1 Mock Fixture · Mock 示例",
+                "sourceId": "src-mock-phase1",
+                "status": "unverified"
+              },
+              {
+                "id": "checklist-card",
+                "component": "Card",
+                "child": "checklist-col"
+              },
+              {
+                "id": "checklist-col",
+                "component": "Column",
+                "children": [
+                  "checklist-title",
+                  "checklist-checkbox-0",
+                  "checklist-checkbox-1",
+                  "checklist-checkbox-2",
+                  "checklist-checkbox-3",
+                  "checklist-checkbox-4",
+                  "checklist-note"
+                ]
+              },
+              {
+                "id": "checklist-title",
+                "component": "Text",
+                "text": "准备清单",
+                "variant": "h3"
+              },
+              {
+                "id": "checklist-checkbox-0",
+                "component": "CheckBox",
+                "label": "能力准备：着色器基础",
+                "value": {
+                  "path": "/checklist/prep-technical-artist-skill-0/done"
+                }
+              },
+              {
+                "id": "checklist-checkbox-1",
+                "component": "CheckBox",
+                "label": "能力准备：DCC 工具链",
+                "value": {
+                  "path": "/checklist/prep-technical-artist-skill-1/done"
+                }
+              },
+              {
+                "id": "checklist-checkbox-2",
+                "component": "CheckBox",
+                "label": "能力准备：性能分析",
+                "value": {
+                  "path": "/checklist/prep-technical-artist-skill-2/done"
+                }
+              },
+              {
+                "id": "checklist-checkbox-3",
+                "component": "CheckBox",
+                "label": "产出准备：管线工具",
+                "value": {
+                  "path": "/checklist/prep-technical-artist-deliverable-0/done"
+                }
+              },
+              {
+                "id": "checklist-checkbox-4",
+                "component": "CheckBox",
+                "label": "产出准备：性能分析报告",
+                "value": {
+                  "path": "/checklist/prep-technical-artist-deliverable-1/done"
+                }
+              },
+              {
+                "id": "checklist-note",
+                "component": "Text",
+                "text": "清单来自 Mock 画像中的技能与交付物，用于练习与准备，不代表企业招聘要求。",
+                "variant": "caption"
+              },
+              {
+                "id": "prepare-actions",
+                "component": "Row",
+                "children": [
+                  "prepare-back-compare",
+                  "prepare-back-decide"
+                ]
+              },
+              {
+                "id": "prepare-back-compare",
+                "component": "Button",
+                "variant": "default",
+                "child": "prepare-back-compare-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "compare"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "prepare-back-compare-label",
+                "component": "Text",
+                "text": "回比较",
+                "variant": "body"
+              },
+              {
+                "id": "prepare-back-decide",
+                "component": "Button",
+                "variant": "default",
+                "child": "prepare-back-decide-label",
+                "action": {
+                  "event": {
+                    "name": "navigate_stage",
+                    "context": {
+                      "stage": "decide"
+                    }
+                  }
+                }
+              },
+              {
+                "id": "prepare-back-decide-label",
+                "component": "Text",
+                "text": "回决策",
+                "variant": "body"
+              }
+            ]
+          }
+        },
+        {
+          "version": "v0.9",
+          "updateDataModel": {
+            "surfaceId": "stage-prepare-wjsx1t",
+            "path": "/",
+            "value": {
+              "stage": "prepare",
+              "role": {
+                "roleId": "technical-artist",
+                "displayName": "技术美术",
+                "summary": "在美术与工程之间工作，把视觉目标翻译成可落地的工具、管线与性能约束。",
+                "aliases": "技术美术 · TA · Technical Artist",
+                "categoryLabel": "设计 / 美术",
+                "completenessLabel": "完整画像",
+                "dataStatus": "mock",
+                "sourceId": "src-mock-phase1",
+                "sourceLabel": "Tessera Phase 1 Mock Fixture · Mock 示例"
+              },
+              "preferences": {
+                "region": "上海",
+                "workStyle": "",
+                "contentFocus": "工具",
+                "learningInvestment": "",
+                "incomeImportance": "",
+                "unknowns": []
+              },
+              "decision": {
+                "note": "我更看重能否参与工具链和创作流程。"
+              },
+              "checklist": {
+                "prep-technical-artist-skill-0": {
+                  "label": "能力准备：着色器基础",
+                  "done": false
+                },
+                "prep-technical-artist-skill-1": {
+                  "label": "能力准备：DCC 工具链",
+                  "done": false
+                },
+                "prep-technical-artist-skill-2": {
+                  "label": "能力准备：性能分析",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-0": {
+                  "label": "产出准备：管线工具",
+                  "done": false
+                },
+                "prep-technical-artist-deliverable-1": {
+                  "label": "产出准备：性能分析报告",
+                  "done": false
+                }
+              },
+              "meta": {
+                "selectedCount": 2,
+                "comparisonCount": 2,
+                "targetRoleId": "technical-artist"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

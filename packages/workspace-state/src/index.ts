@@ -21,3 +21,13 @@ export type {
   SyncDirection,
   SyncEvent,
 } from './surface-sync';
+export {
+  getStageView,
+  getStageViews,
+  isCurrentSurfaceEpoch,
+  stageHasInput,
+  stageHint,
+} from './stage';
+export type { StageStatus, StageView } from './stage';
+export { ActionQueue } from './action-queue';
+export { applyRoutedIntent } from './intent';

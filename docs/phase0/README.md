@@ -57,7 +57,7 @@ pnpm build（@tessera/web）
   dist/assets/index-*.js  746.32 kB │ gzip: 216.40 kB
   ✓ built in 1.28s
 
-pnpm e2e
+pnpm e2e:phase0
   ✓ A2UI surface rendered
   ✓ Data model two-way binding
   ✓ Action round-trip

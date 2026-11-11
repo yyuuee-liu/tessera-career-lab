@@ -3,7 +3,7 @@ import type {
   A2uiActionResponse,
   A2uiMessage,
 } from '@tessera/protocol';
-import { ACTION_DEFINITIONS, isActionName, isWorkspaceState } from '@tessera/protocol';
+import { ACTION_DEFINITIONS, isActionName, migrateWorkspace } from '@tessera/protocol';
 import { applyWorkspaceAction } from '@tessera/workspace-state';
 import type { Session } from './session';
 import { buildActionMessages } from './surfaces';
@@ -37,10 +37,11 @@ export function executeAction(
   // The client is authoritative for Workspace State. Only accept a snapshot
   // that passes the shared structural guard.
   if (request.workspace !== undefined) {
-    if (!isWorkspaceState(request.workspace)) {
+    const migrated = migrateWorkspace(request.workspace);
+    if (!Array.isArray(migrated.selectedRoleIds)) {
       return fail(session, 'INVALID_WORKSPACE', 'The workspace snapshot is malformed.');
     }
-    session.workspace = request.workspace;
+    session.workspace = migrated;
   }
 
   if (!isActionName(request.name)) {

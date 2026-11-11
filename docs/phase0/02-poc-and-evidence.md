@@ -12,7 +12,7 @@
 | pnpm | `11.28.5` |
 | 浏览器 | Chrome `157.0.8103.40`（Playwright Core 驱动本机 Chrome，不下载 Chromium） |
 | 服务端 | Express `5.3.0`，`127.0.0.1:8787` |
-| 前端 | Vite `7.3.8`，`127.0.0.1:5173` |
+| 前端 | Vite `7.3.8`，`127.0.0.1:5173/phase0` |
 | A2UI | `@a2ui/react@0.15.0` + `@a2ui/web_core@0.15.0` |
 | 模式 | **Mock Agent**（显式徽标；无 LLM、无 API Key） |
 

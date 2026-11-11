@@ -20,6 +20,9 @@ importers:
 
   apps/server:
     dependencies:
+      '@tessera/career-data':
+        specifier: workspace:*
+        version: link:../../packages/career-data
       '@tessera/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
@@ -51,6 +54,9 @@ importers:
       '@a2ui/web_core':
         specifier: 0.15.0
         version: 0.15.0
+      '@tessera/career-data':
+        specifier: workspace:*
+        version: link:../../packages/career-data
       '@tessera/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
@@ -79,6 +85,16 @@ importers:
       vite:
         specifier: 7.3.8
         version: 7.3.8(@types/node@24.19.2)(tsx@4.23.15)
+
+  packages/career-data:
+    dependencies:
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      vitest:
+        specifier: 4.1.12
+        version: 4.1.12(@types/node@24.19.2)(vite@7.3.8(@types/node@24.19.2)(tsx@4.23.15))
 
   packages/protocol: {}
 

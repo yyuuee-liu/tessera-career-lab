@@ -1,6 +1,6 @@
 {
   "name": "@tessera/server",
-  "version": "0.0.0-phase0",
+  "version": "0.0.0-phase1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@tessera/career-data": "workspace:*",
     "@tessera/protocol": "workspace:*",
     "@tessera/workspace-state": "workspace:*",
     "express": "5.3.0",

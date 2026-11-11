@@ -156,7 +156,7 @@ pnpm dev:web
 open http://127.0.0.1:5173/probe-v1.html
 
 # 4. 或跑完整 E2E（含探针）
-pnpm e2e
+pnpm e2e:phase0
 ```
 
 ## 7. 残余不确定性

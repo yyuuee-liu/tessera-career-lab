@@ -89,7 +89,7 @@ allowBuilds:
 
 1. 不允许 `^`/`~` 漂移 A2UI 包；只能显式改版本并提交 lockfile。
 2. 升级 `@a2ui/react` / `@a2ui/web_core` 前：
-   - 重跑 `pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm e2e`；
+   - 重跑 `pnpm typecheck`、`pnpm test`、`pnpm build`、`pnpm e2e:phase0`；
    - 重跑 `/probe-v1.html`，记录 v1.0 行为是否变化；
    - 检查 `exports` 是否新增 `./v1_0`；
    - 检查 Basic Catalog `protocolVersion` 是否变化。
@@ -102,5 +102,5 @@ allowBuilds:
 - [ ] `pnpm install --frozen-lockfile` 成功
 - [ ] `pnpm list @a2ui/react @a2ui/web_core --depth 0` 显示 `0.15.0`
 - [ ] `pnpm why zod` 只解析到 `3.25.76`
-- [ ] `pnpm e2e` 输出 `E2E PASSED`
+- [ ] `pnpm e2e:phase0` 输出 `E2E PASSED`
 - [ ] `evidence/phase0-e2e.json` 的 `toolchain` 与上表一致

@@ -86,7 +86,14 @@ function createFixture(initial?: Partial<WorkspaceState>) {
 describe('Workspace State <-> A2UI surface sync', () => {
   it('seeds a bound surface path from the workspace', () => {
     const { dataModel, sync } = createFixture({
-      preferences: { region: '上海', workStyle: '', contentFocus: '' },
+      preferences: {
+        region: '上海',
+        workStyle: '',
+        contentFocus: '',
+        learningInvestment: '',
+        incomeImportance: '',
+        unknowns: [],
+      },
     });
     sync.start();
     expect(dataModel.get('/preferences/region')).toBe('上海');

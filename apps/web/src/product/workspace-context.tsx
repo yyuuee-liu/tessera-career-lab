@@ -1,0 +1,462 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
+import type { ActionPayload } from '@a2ui/web_core/v0_9';
+import {
+  isActionName,
+  isStageId,
+  migrateWorkspace,
+  type RoutedIntent,
+  type StageId,
+  type WorkspaceState,
+} from '@tessera/protocol';
+import {
+  ActionQueue,
+  applyRoutedIntent,
+  createWorkspaceStore,
+  loadWorkspace,
+  saveWorkspace,
+  WORKSPACE_STORAGE_KEY,
+  type WorkspaceStore,
+} from '@tessera/workspace-state';
+import { getRole } from '@tessera/career-data';
+import {
+  fetchSession,
+  requestIntent,
+  sendAction,
+  type DatasetMeta,
+  type SessionResponse,
+} from '../lib/api';
+
+const SESSION_STORAGE_KEY = 'tessera.career-lab.session.v1';
+
+interface Toast {
+  id: string;
+  tone: 'neutral' | 'success' | 'warning';
+  message: string;
+}
+
+export interface WorkspaceContextValue {
+  ready: boolean;
+  error: string | null;
+  dataset: DatasetMeta | null;
+  mode: 'mock' | 'live';
+  sessionId: string | null;
+  store: WorkspaceStore | null;
+  workspace: WorkspaceState | null;
+  revision: number;
+  pathname: string;
+  stage: StageId;
+  toast: Toast | null;
+  dismissToast(): void;
+  navigate(path: string, replace?: boolean): void;
+  navigateStage(stage: StageId, options?: { replace?: boolean; preserveNarrative?: boolean }): void;
+  navigateHome(): void;
+  focusRole(roleId: string): void;
+  addToCompare(roleId: string): void;
+  removeFromCompare(roleId: string): void;
+  setTargetRole(roleId: string): void;
+  setDimensions(dimensions: string[]): void;
+  updatePreference(key: string, value: string): void;
+  runIntent(text: string): Promise<RoutedIntent | null>;
+  dispatchA2uiAction(action: ActionPayload, surfaceEpoch: number): Promise<void>;
+  resetWorkspace(): void;
+}
+
+const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
+
+function now(): string {
+  return new Date().toISOString();
+}
+
+function toastId(): string {
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function stageNarrative(stage: StageId, workspace: WorkspaceState): string {
+  const firstRole = workspace.focusedRoleId
+    ? getRole(workspace.focusedRoleId)?.displayName
+    : workspace.comparisonRoleIds[0]
+      ? getRole(workspace.comparisonRoleIds[0])?.displayName
+      : null;
+
+  switch (stage) {
+    case 'explore':
+      return firstRole ? `了解${firstRole}，判断是否值得继续。` : '探索一个职业，看看它是否值得继续了解。';
+    case 'compare':
+      return workspace.comparisonRoleIds.length >= 2
+        ? `比较这 ${workspace.comparisonRoleIds.length} 个职业的职责、技能与交付物。`
+        : '选择 2–4 个职业，把它们放在同一张桌上。';
+    case 'decide':
+      return '梳理你的偏好和硬约束，看看哪些条件满足、哪些仍需确认。';
+    case 'prepare':
+      return workspace.targetRoleId
+        ? `为${getRole(workspace.targetRoleId)?.displayName ?? '目标职业'}准备下一步。`
+        : '为目标职业生成准备清单，并跟进完成进度。';
+  }
+}
+
+function withStageNarrative(
+  workspace: WorkspaceState,
+  stage: StageId,
+  at: string,
+): WorkspaceState {
+  const targetRoleId =
+    stage === 'prepare'
+      ? workspace.targetRoleId ?? workspace.focusedRoleId ?? workspace.comparisonRoleIds[0] ?? null
+      : workspace.targetRoleId;
+  const next: WorkspaceState = {
+    ...workspace,
+    activeStage: stage,
+    targetRoleId,
+    stageMeta: {
+      ...workspace.stageMeta,
+      [stage]: { ...workspace.stageMeta[stage], lastVisitedAt: at },
+    },
+    updatedAt: at,
+  };
+  return {
+    ...next,
+    activeTask: {
+      ...workspace.activeTask,
+      module: stage,
+      narrative: stageNarrative(stage, next),
+      updatedAt: at,
+    },
+  };
+}
+
+function routeStage(pathname: string): StageId | null {
+  if (pathname !== '/workspace') return null;
+  const stage = new URLSearchParams(window.location.search).get('stage');
+  return isStageId(stage) ? stage : null;
+}
+
+export function WorkspaceProvider({ children }: { children: ReactNode }) {
+  const [boot, setBoot] = useState<{
+    session: SessionResponse;
+    store: WorkspaceStore;
+    restored: boolean;
+  } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [workspace, setWorkspace] = useState<WorkspaceState | null>(null);
+  const [revision, setRevision] = useState(0);
+  const [pathname, setPathname] = useState(() => window.location.pathname);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const actionQueueRef = useRef(new ActionQueue());
+  const storeRef = useRef<WorkspaceStore | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      try {
+        const savedSessionId = localStorage.getItem(SESSION_STORAGE_KEY) ?? undefined;
+        const session = await fetchSession(savedSessionId);
+        if (cancelled) return;
+
+        localStorage.setItem(SESSION_STORAGE_KEY, session.sessionId);
+        const restored = loadWorkspace(localStorage);
+        const initial = restored ?? migrateWorkspace(session.workspace);
+        const store = createWorkspaceStore(initial);
+        storeRef.current = store;
+
+        const urlStage = routeStage(window.location.pathname);
+        if (urlStage && urlStage !== initial.activeStage) {
+          store.getState().mutate(
+            (current) => withStageNarrative(current, urlStage, now()),
+            { origin: 'app-shell', reason: 'url-stage' },
+          );
+        }
+
+        setWorkspace(store.getState().workspace);
+        setRevision(store.getState().revision);
+        setBoot({ session, store, restored: Boolean(restored) });
+      } catch (cause) {
+        if (!cancelled) {
+          setError(cause instanceof Error ? cause.message : String(cause));
+        }
+      }
+    }
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!boot) return;
+    const unsubscribe = boot.store.subscribe((state, previous) => {
+      if (state.revision === previous.revision) return;
+      setWorkspace(state.workspace);
+      setRevision(state.revision);
+      saveWorkspace(localStorage, state.workspace);
+    });
+    saveWorkspace(localStorage, boot.store.getState().workspace);
+    return unsubscribe;
+  }, [boot]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setPathname(window.location.pathname);
+      const stage = routeStage(window.location.pathname);
+      if (stage && storeRef.current) {
+        storeRef.current.getState().mutate(
+          (current) => withStageNarrative(current, stage, now()),
+          { origin: 'app-shell', reason: 'popstate' },
+        );
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = useCallback((path: string, replace = false) => {
+    if (`${window.location.pathname}${window.location.search}` === path) return;
+    if (replace) window.history.replaceState(null, '', path);
+    else window.history.pushState(null, '', path);
+    setPathname(window.location.pathname);
+  }, []);
+
+  const stage = workspace?.activeStage ?? 'explore';
+  const sessionId = boot?.session.sessionId ?? null;
+
+  const navigateStage = useCallback(
+    (nextStage: StageId, options: { replace?: boolean; preserveNarrative?: boolean } = {}) => {
+      const store = storeRef.current;
+      if (!store) return;
+      if (!options.preserveNarrative) {
+        store.getState().mutate(
+          (current) => withStageNarrative(current, nextStage, now()),
+          { origin: 'app-shell', reason: 'navigate-stage' },
+        );
+      }
+      navigate(`/workspace?stage=${nextStage}`, options.replace ?? false);
+    },
+    [navigate],
+  );
+
+  const navigateHome = useCallback(() => navigate('/'), [navigate]);
+
+  const showToast = useCallback((message: string, tone: Toast['tone'] = 'neutral') => {
+    setToast({ id: toastId(), tone, message });
+    window.setTimeout(() => {
+      setToast((current) => (current?.message === message ? null : current));
+    }, 4200);
+  }, []);
+
+  const focusRole = useCallback((roleId: string) => {
+    const store = storeRef.current;
+    if (!store) return;
+    const result = store.getState().applyAction(
+      { name: 'select_role', context: { roleId }, at: now() },
+      { origin: 'app-shell', reason: 'focus-role' },
+    );
+    if (result.changed) {
+      const name = getRole(roleId)?.displayName ?? roleId;
+      store.getState().mutate(
+        (current) => ({
+          ...current,
+          activeTask: {
+            ...current.activeTask,
+            narrative: `了解${name}，判断是否值得继续。`,
+            updatedAt: now(),
+          },
+          updatedAt: now(),
+        }),
+        { origin: 'app-shell', reason: 'focus-role-narrative' },
+      );
+    }
+  }, []);
+
+  const addToCompare = useCallback((roleId: string) => {
+    const store = storeRef.current;
+    if (!store) return;
+    const result = store.getState().applyAction(
+      { name: 'add_to_compare', context: { roleId }, at: now() },
+      { origin: 'app-shell', reason: 'add-to-compare' },
+    );
+    if (result.changed) showToast('已加入比较。', 'success');
+    else showToast('这个职业已经在比较集合中。', 'neutral');
+  }, [showToast]);
+
+  const removeFromCompare = useCallback((roleId: string) => {
+    storeRef.current?.getState().applyAction(
+      { name: 'remove_from_compare', context: { roleId }, at: now() },
+      { origin: 'app-shell', reason: 'remove-from-compare' },
+    );
+  }, []);
+
+  const setTargetRole = useCallback((roleId: string) => {
+    const store = storeRef.current;
+    if (!store) return;
+    const result = store.getState().applyAction(
+      { name: 'set_target_role', context: { roleId }, at: now() },
+      { origin: 'app-shell', reason: 'set-target-role' },
+    );
+    if (result.changed) showToast('已设为目标职业。', 'success');
+  }, [showToast]);
+
+  const setDimensions = useCallback((dimensions: string[]) => {
+    storeRef.current?.getState().applyAction(
+      { name: 'change_dimension', context: { dimensions }, at: now() },
+      { origin: 'app-shell', reason: 'dimensions' },
+    );
+  }, []);
+
+  const updatePreference = useCallback((key: string, value: string) => {
+    storeRef.current?.getState().applyAction(
+      { name: 'update_preference', context: { key, value }, at: now() },
+      { origin: 'app-shell', reason: 'preference' },
+    );
+  }, []);
+
+  const applyIntent = useCallback(
+    (intent: RoutedIntent) => {
+      const store = storeRef.current;
+      if (!store) return;
+      store.getState().mutate(
+        (current) => applyRoutedIntent(current, intent, now()),
+        { origin: 'app-shell', reason: `intent:${intent.kind}` },
+      );
+
+      if (intent.kind === 'clarify') {
+        showToast(intent.clarification ?? '我需要一点更多信息才能开始。', 'warning');
+        return;
+      }
+      navigateStage(intent.stage, { preserveNarrative: true });
+    },
+    [navigateStage, showToast],
+  );
+
+  const runIntent = useCallback(
+    async (text: string) => {
+      const store = storeRef.current;
+      if (!store || !sessionId) return null;
+      try {
+        const response = await requestIntent({
+          sessionId,
+          text,
+          workspace: store.getState().workspace,
+        });
+        const intent = response.intent;
+        applyIntent(intent);
+        return intent;
+      } catch (cause) {
+        showToast(cause instanceof Error ? cause.message : '没有理解这个任务。', 'warning');
+        return null;
+      }
+    },
+    [applyIntent, sessionId, showToast],
+  );
+
+  const dispatchA2uiAction = useCallback(
+    async (action: ActionPayload, surfaceEpoch: number) => {
+      const store = storeRef.current;
+      if (!store) return;
+      if (!isActionName(action.name)) {
+        showToast(`未知操作：${action.name}`, 'warning');
+        return;
+      }
+      const actionName = action.name;
+
+      const before = store.getState().workspace;
+      const baseRevision = store.getState().revision;
+      const actionId =
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random()}`;
+
+      if (action.name === 'navigate_stage') {
+        const nextStage = action.context.stage;
+        if (isStageId(nextStage)) navigateStage(nextStage);
+      } else {
+        const result = store.getState().applyAction(
+          { name: actionName, context: action.context, at: action.timestamp },
+          { origin: 'app-shell', reason: `a2ui:${action.name}` },
+        );
+        if (action.name === 'save_decision_note' && result.changed) {
+          showToast('决策依据已保存到工作台。', 'success');
+        }
+      }
+
+      await actionQueueRef.current.enqueue(async () => {
+        try {
+          const response = await sendAction({
+            sessionId: boot?.session.sessionId ?? '',
+            surfaceId: action.surfaceId,
+            name: actionName,
+            sourceComponentId: action.sourceComponentId,
+            context: action.context,
+            timestamp: action.timestamp,
+            actionId,
+            baseRevision,
+            surfaceEpoch,
+            workspace: before,
+          });
+          if (response.deduplicated) {
+            showToast('这个操作已经处理过，没有重复生效。', 'neutral');
+          }
+          if (response.error) {
+            showToast(response.error.message, 'warning');
+          }
+        } catch (cause) {
+          showToast(cause instanceof Error ? cause.message : '操作暂时没有同步到 Agent。', 'warning');
+        }
+      });
+    },
+    [boot?.session.sessionId, navigateStage, showToast],
+  );
+
+  const resetWorkspace = useCallback(() => {
+    localStorage.removeItem(WORKSPACE_STORAGE_KEY);
+    localStorage.removeItem(SESSION_STORAGE_KEY);
+    window.location.href = '/';
+  }, []);
+
+  return (
+    <WorkspaceContext.Provider
+      value={{
+        ready: Boolean(boot),
+        error,
+        dataset: boot?.session.dataset ?? null,
+        mode: boot?.session.mode ?? 'mock',
+        sessionId,
+        store: boot?.store ?? null,
+        workspace,
+        revision,
+        pathname,
+        stage,
+        toast,
+        dismissToast: () => setToast(null),
+        navigate,
+        navigateStage,
+        navigateHome,
+        focusRole,
+        addToCompare,
+        removeFromCompare,
+        setTargetRole,
+        setDimensions,
+        updatePreference,
+        runIntent,
+        dispatchA2uiAction,
+        resetWorkspace,
+      }}
+    >
+      {children}
+    </WorkspaceContext.Provider>
+  );
+}
+
+export function useWorkspace(): WorkspaceContextValue {
+  const value = useContext(WorkspaceContext);
+  if (!value) throw new Error('useWorkspace must be used inside WorkspaceProvider');
+  return value;
+}

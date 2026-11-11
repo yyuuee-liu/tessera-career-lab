@@ -1,0 +1,19 @@
+$ pnpm -r --if-present test
+Scope: 5 of 6 workspace projects
+packages/career-data test$ vitest run
+packages/workspace-state test$ vitest run
+packages/workspace-state test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/workspace-state
+packages/career-data test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/career-data
+packages/workspace-state test:  ✓ test/surface-sync.test.ts (9 tests) 6ms
+packages/career-data test:  ✓ test/repository.test.ts (5 tests) 15ms
+packages/career-data test:  Test Files  1 passed (1)
+packages/career-data test:       Tests  5 passed (5)
+packages/career-data test:    Start at  20:58:40
+packages/career-data test:    Duration  227ms (transform 67ms, setup 0ms, import 92ms, tests 15ms, environment 0ms)
+packages/workspace-state test:  ✓ test/phase1.test.ts (8 tests) 28ms
+packages/workspace-state test:  Test Files  2 passed (2)
+packages/workspace-state test:       Tests  17 passed (17)
+packages/workspace-state test:    Start at  20:58:40
+packages/workspace-state test:    Duration  241ms (transform 152ms, setup 0ms, import 190ms, tests 35ms, environment 0ms)
+packages/career-data test: Done
+packages/workspace-state test: Done

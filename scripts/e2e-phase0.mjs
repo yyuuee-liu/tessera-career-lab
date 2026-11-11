@@ -13,7 +13,7 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 
 const root = process.cwd();
-const baseUrl = process.env.BASE_URL ?? 'http://127.0.0.1:5173';
+const baseUrl = process.env.BASE_URL ?? 'http://127.0.0.1:5173/phase0';
 const chromePath =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const evidenceDir = path.join(root, 'evidence');
@@ -180,7 +180,7 @@ try {
   // ------------------------------------------------ 5. v1.0 compatibility probe
   const probe = await context.newPage();
   probe.on('pageerror', (error) => pageErrors.push(`probe: ${error.message}`));
-  await probe.goto(`${baseUrl}/probe-v1.html`, { waitUntil: 'networkidle' });
+  await probe.goto(new URL('/probe-v1.html', baseUrl).toString(), { waitUntil: 'networkidle' });
   await probe.waitForFunction(
     () => window.__PROBE_RESULT__?.status === 'rendered',
     undefined,
