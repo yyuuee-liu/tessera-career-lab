@@ -1,0 +1,375 @@
+{
+  "sessionId": "c854cfd5-646f-4430-9bc9-142ad72c94a3",
+  "mode": "mock",
+  "protocolVersion": "v0.9",
+  "catalogId": "https://tessera.local/catalogs/career/v1.json",
+  "surfaceId": "explore-main",
+  "role": {
+    "id": "role-technical-artist-demo",
+    "displayName": "技术美术（Phase 0 示例）"
+  },
+  "workspace": {
+    "schemaVersion": 1,
+    "selectedRoleIds": [],
+    "comparisonRoleIds": [],
+    "comparisonDimensions": [
+      "responsibilities",
+      "skills"
+    ],
+    "preferences": {
+      "region": "",
+      "workStyle": "",
+      "contentFocus": ""
+    },
+    "constraints": {
+      "mustHave": [],
+      "avoid": []
+    },
+    "savedFindings": [],
+    "preparationItems": [],
+    "interviewAttempts": [],
+    "activeTask": {
+      "module": "explore",
+      "intent": "explore_role",
+      "surfaceId": "explore-main"
+    },
+    "updatedAt": "2026-11-11T08:09:35.297Z"
+  },
+  "messages": [
+    {
+      "version": "v0.9",
+      "createSurface": {
+        "surfaceId": "explore-main",
+        "catalogId": "https://tessera.local/catalogs/career/v1.json",
+        "sendDataModel": true,
+        "theme": {
+          "primaryColor": "#0D5C4D"
+        }
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateComponents": {
+        "surfaceId": "explore-main",
+        "components": [
+          {
+            "id": "root",
+            "component": "Column",
+            "children": [
+              "banner",
+              "profile-card",
+              "responsibilities-card",
+              "skills-card",
+              "preferences-card",
+              "actions-row",
+              "status-text",
+              "evidence-row"
+            ]
+          },
+          {
+            "id": "banner",
+            "component": "Card",
+            "child": "banner-col"
+          },
+          {
+            "id": "banner-col",
+            "component": "Column",
+            "children": [
+              "banner-title",
+              "banner-body"
+            ]
+          },
+          {
+            "id": "banner-title",
+            "component": "Text",
+            "text": "Phase 0 · A2UI 链路验证",
+            "variant": "h4"
+          },
+          {
+            "id": "banner-body",
+            "component": "Text",
+            "text": "Mock Agent 输出官方 A2UI v0.9 消息。以下职业内容是占位 fixture，不是已核实数据；此页面只用于验证渲染、绑定与回传。",
+            "variant": "caption"
+          },
+          {
+            "id": "profile-card",
+            "component": "Card",
+            "child": "profile-col"
+          },
+          {
+            "id": "profile-col",
+            "component": "Column",
+            "children": [
+              "role-title",
+              "role-summary",
+              "role-aliases"
+            ]
+          },
+          {
+            "id": "role-title",
+            "component": "Text",
+            "text": {
+              "path": "/role/displayName"
+            },
+            "variant": "h2"
+          },
+          {
+            "id": "role-summary",
+            "component": "Text",
+            "text": {
+              "path": "/role/summary"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "role-aliases",
+            "component": "Text",
+            "text": {
+              "path": "/role/aliases"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "responsibilities-card",
+            "component": "Card",
+            "child": "responsibilities-col"
+          },
+          {
+            "id": "responsibilities-col",
+            "component": "Column",
+            "children": [
+              "responsibilities-title",
+              "responsibilities-text"
+            ]
+          },
+          {
+            "id": "responsibilities-title",
+            "component": "Text",
+            "text": "职责（示例）",
+            "variant": "h3"
+          },
+          {
+            "id": "responsibilities-text",
+            "component": "Text",
+            "text": {
+              "path": "/role/responsibilitiesText"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "skills-card",
+            "component": "Card",
+            "child": "skills-col"
+          },
+          {
+            "id": "skills-col",
+            "component": "Column",
+            "children": [
+              "skills-title",
+              "skills-text"
+            ]
+          },
+          {
+            "id": "skills-title",
+            "component": "Text",
+            "text": "技能（示例）",
+            "variant": "h3"
+          },
+          {
+            "id": "skills-text",
+            "component": "Text",
+            "text": {
+              "path": "/role/skillsText"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "preferences-card",
+            "component": "Card",
+            "child": "preferences-col"
+          },
+          {
+            "id": "preferences-col",
+            "component": "Column",
+            "children": [
+              "preferences-title",
+              "preferences-row",
+              "preferences-hint"
+            ]
+          },
+          {
+            "id": "preferences-title",
+            "component": "Text",
+            "text": "工作空间偏好",
+            "variant": "h3"
+          },
+          {
+            "id": "preferences-row",
+            "component": "Row",
+            "children": [
+              "pref-region-field",
+              "pref-mirror-col"
+            ],
+            "align": "center"
+          },
+          {
+            "id": "pref-region-field",
+            "component": "TextField",
+            "label": "关注地区",
+            "value": {
+              "path": "/preferences/region"
+            },
+            "variant": "shortText"
+          },
+          {
+            "id": "pref-mirror-col",
+            "component": "Column",
+            "children": [
+              "pref-mirror-label",
+              "pref-mirror-value"
+            ],
+            "justify": "start"
+          },
+          {
+            "id": "pref-mirror-label",
+            "component": "Text",
+            "text": "A2UI data model 当前值",
+            "variant": "caption"
+          },
+          {
+            "id": "pref-mirror-value",
+            "component": "Text",
+            "text": {
+              "path": "/preferences/region"
+            },
+            "variant": "body"
+          },
+          {
+            "id": "preferences-hint",
+            "component": "Text",
+            "text": "输入会先写入 surface data model，再由同步层写入 Workspace State；即使不点击按钮也会保留。",
+            "variant": "caption"
+          },
+          {
+            "id": "actions-row",
+            "component": "Row",
+            "children": [
+              "compare-button",
+              "save-button"
+            ],
+            "justify": "start"
+          },
+          {
+            "id": "compare-button",
+            "component": "Button",
+            "variant": "primary",
+            "child": "compare-button-label",
+            "action": {
+              "event": {
+                "name": "add_to_compare",
+                "context": {
+                  "roleId": {
+                    "path": "/role/id"
+                  },
+                  "roleName": {
+                    "path": "/role/displayName"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "compare-button-label",
+            "component": "Text",
+            "text": "加入比较"
+          },
+          {
+            "id": "save-button",
+            "component": "Button",
+            "variant": "default",
+            "child": "save-button-label",
+            "action": {
+              "event": {
+                "name": "select_role",
+                "context": {
+                  "roleId": {
+                    "path": "/role/id"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "save-button-label",
+            "component": "Text",
+            "text": "收藏职业"
+          },
+          {
+            "id": "status-text",
+            "component": "Text",
+            "text": {
+              "path": "/ui/status"
+            },
+            "variant": "caption"
+          },
+          {
+            "id": "evidence-row",
+            "component": "Row",
+            "children": [
+              "evidence-chip"
+            ],
+            "justify": "start",
+            "align": "center"
+          },
+          {
+            "id": "evidence-chip",
+            "component": "EvidenceChip",
+            "label": {
+              "path": "/role/sourceLabel"
+            },
+            "sourceId": {
+              "path": "/role/sourceId"
+            },
+            "status": "unverified"
+          }
+        ]
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "explore-main",
+        "path": "/",
+        "value": {
+          "role": {
+            "id": "role-technical-artist-demo",
+            "displayName": "技术美术（Phase 0 示例）",
+            "aliases": "TA / Technical Artist",
+            "summary": "占位档案：用于验证 A2UI surface 的组件渲染、数据绑定和 action 回传。这里的内容不是已核实的职业事实。",
+            "responsibilitiesText": "• 示例职责一：在美术与工程之间传递可执行的技术约束。\n\n• 示例职责二：搭建并维护内容生产管线。\n\n• 示例职责三：定位渲染与性能问题（占位描述）。",
+            "skillsText": "• 示例技能：着色器基础\n\n• 示例技能：DCC 工具链\n\n• 示例技能：性能分析",
+            "deliverablesText": "• 示例交付物：管线工具\n\n• 示例交付物：性能报告",
+            "sourceId": "src-phase0-demo",
+            "sourceLabel": "Tessera Phase 0 PoC fixture · 未核实",
+            "verification": "unverified",
+            "collectedAt": "2026-11-11T00:00:00.000Z"
+          },
+          "preferences": {
+            "region": "",
+            "workStyle": "",
+            "contentFocus": ""
+          },
+          "ui": {
+            "status": "准备就绪：修改「关注地区」，或点击「加入比较」验证 action 回传。",
+            "compareCount": 0
+          },
+          "workspace": {
+            "selectedRoleIds": [],
+            "comparisonRoleIds": []
+          }
+        }
+      }
+    }
+  ],
+  "serverTime": "2026-11-11T08:09:35.297Z"
+}

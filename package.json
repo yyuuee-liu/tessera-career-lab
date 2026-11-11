@@ -1,0 +1,25 @@
+{
+  "name": "tessera-career-lab",
+  "version": "0.0.0-phase0",
+  "private": true,
+  "description": "Tessera Career Lab — Phase 0 A2UI protocol/documentation spike",
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,green \"pnpm --filter @tessera/server dev\" \"pnpm --filter @tessera/web dev\"",
+    "dev:server": "pnpm --filter @tessera/server dev",
+    "dev:web": "pnpm --filter @tessera/web dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "e2e": "node scripts/e2e-phase0.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.1",
+    "playwright-core": "1.65.0",
+    "typescript": "5.9.3"
+  }
+}

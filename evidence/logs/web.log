@@ -1,0 +1,19 @@
+$ vite --host 127.0.0.1 --port 5173
+
+  VITE v7.3.8  ready in 165 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+4:07:04 PM [vite] (client) hmr update /src/App.tsx
+4:07:40 PM [vite] (client) page reload probe-v1.html
+4:07:44 PM [vite] (client) ✨ new dependencies optimized: @a2ui/web_core/catalogs/basic/v1
+4:07:44 PM [vite] (client) ✨ optimized dependencies changed. reloading
+4:07:51 PM [vite] (client) hmr update /src/probe-v1.tsx
+4:07:56 PM [vite] (client) hmr update /src/probe-v1.tsx
+4:08:08 PM [vite] (client) hmr update /src/probe-v1.tsx
+4:08:20 PM [vite] (client) hmr update /src/styles.css
+4:08:20 PM [vite] (client) page reload index.html
+4:08:32 PM [vite] (client) hmr update /src/probe-v1.tsx
+4:08:56 PM [vite] (client) page reload probe-v1.html
+4:12:52 PM [vite] (client) hmr update /src/probe-v1.tsx
+4:13:04 PM [vite] (client) page reload probe-v1.html
+4:13:13 PM [vite] (client) hmr update /src/probe-v1.tsx

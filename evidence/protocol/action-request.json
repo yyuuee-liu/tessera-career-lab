@@ -1,0 +1,38 @@
+{
+  "sessionId": "c854cfd5-646f-4430-9bc9-142ad72c94a3",
+  "surfaceId": "explore-main",
+  "name": "add_to_compare",
+  "sourceComponentId": "compare-button",
+  "context": {
+    "roleId": "role-technical-artist-demo",
+    "roleName": "技术美术（Phase 0 示例）"
+  },
+  "timestamp": "2026-11-11T08:09:35.303Z",
+  "workspace": {
+    "schemaVersion": 1,
+    "selectedRoleIds": [],
+    "comparisonRoleIds": [],
+    "comparisonDimensions": [
+      "responsibilities",
+      "skills"
+    ],
+    "preferences": {
+      "region": "上海",
+      "workStyle": "",
+      "contentFocus": ""
+    },
+    "constraints": {
+      "mustHave": [],
+      "avoid": []
+    },
+    "savedFindings": [],
+    "preparationItems": [],
+    "interviewAttempts": [],
+    "activeTask": {
+      "module": "explore",
+      "intent": "explore_role",
+      "surfaceId": "explore-main"
+    },
+    "updatedAt": "2026-11-11T08:09:35.297Z"
+  }
+}

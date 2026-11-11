@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+dist/
+.vite/
+*.log
+!evidence/logs/*.log
+.DS_Store
+.chrome-profile/
+evidence/screenshots/*.png.bak

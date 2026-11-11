@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "messages": [
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "explore-main",
+        "path": "/ui/status",
+        "value": "已加入比较：技术美术（Phase 0 示例）。比较集合现有 1 个职业。"
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "explore-main",
+        "path": "/ui/compareCount",
+        "value": 1
+      }
+    },
+    {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "explore-main",
+        "path": "/workspace/comparisonRoleIds",
+        "value": [
+          "role-technical-artist-demo"
+        ]
+      }
+    }
+  ],
+  "workspace": {
+    "schemaVersion": 1,
+    "selectedRoleIds": [
+      "role-technical-artist-demo"
+    ],
+    "comparisonRoleIds": [
+      "role-technical-artist-demo"
+    ],
+    "comparisonDimensions": [
+      "responsibilities",
+      "skills"
+    ],
+    "preferences": {
+      "region": "上海",
+      "workStyle": "",
+      "contentFocus": ""
+    },
+    "constraints": {
+      "mustHave": [],
+      "avoid": []
+    },
+    "savedFindings": [],
+    "preparationItems": [],
+    "interviewAttempts": [],
+    "activeTask": {
+      "module": "explore",
+      "intent": "explore_role",
+      "surfaceId": "explore-main"
+    },
+    "updatedAt": "2026-11-11T08:09:35.303Z"
+  }
+}

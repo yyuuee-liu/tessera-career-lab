@@ -1,0 +1,13 @@
+$ pnpm -r --if-present test
+Scope: 4 of 5 workspace projects
+$ vitest run
+
+ RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/workspace-state
+
+ ✓ test/surface-sync.test.ts (9 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  16:14:52
+   Duration  161ms (transform 49ms, setup 0ms, import 61ms, tests 5ms, environment 0ms)
+

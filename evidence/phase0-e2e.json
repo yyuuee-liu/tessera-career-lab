@@ -1,0 +1,164 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-11T08:15:36.441Z",
+  "baseUrl": "http://127.0.0.1:5173",
+  "browser": "157.0.8103.40",
+  "toolchain": {
+    "node": "v24.15.0",
+    "pnpm": "pnpm@11.28.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "react": "19.3.1",
+    "a2uiReact": "0.15.0",
+    "a2uiWebCore": "0.15.0",
+    "zod": "3.25.76"
+  },
+  "surfaceId": "explore-main",
+  "finalWorkspace": {
+    "schemaVersion": 1,
+    "selectedRoleIds": [
+      "role-technical-artist-demo"
+    ],
+    "comparisonRoleIds": [
+      "role-technical-artist-demo"
+    ],
+    "comparisonDimensions": [
+      "responsibilities",
+      "skills"
+    ],
+    "preferences": {
+      "region": "上海",
+      "workStyle": "",
+      "contentFocus": ""
+    },
+    "constraints": {
+      "mustHave": [],
+      "avoid": []
+    },
+    "savedFindings": [],
+    "preparationItems": [],
+    "interviewAttempts": [],
+    "activeTask": {
+      "module": "explore",
+      "intent": "explore_role",
+      "surfaceId": "explore-main"
+    },
+    "updatedAt": "2026-11-11T08:15:33.913Z"
+  },
+  "probe": {
+    "status": "rendered",
+    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+    "catalogVersion": "1.0",
+    "surfaceId": "probe-v1",
+    "surfaceProtocolVersion": "1.0",
+    "rootComponentId": "root",
+    "renderedText": "A2UI v1.0 basic surfaceIf this text is visible, the v0.9 React renderer mounted a v1.0 surface.",
+    "errors": [],
+    "compat": [
+      {
+        "label": "v0.9 hyphenated component id",
+        "rejected": true,
+        "errors": [
+          "Component id 'probe-title' must be a valid UAX #31 identifier"
+        ]
+      },
+      {
+        "label": "v0.9 Text variant h2",
+        "rejected": true,
+        "errors": [
+          "Validation failed for component 'Text' (probeTitle): variant: Invalid enum value. Expected caption | body, received 'h2'"
+        ]
+      }
+    ]
+  },
+  "screenshots": [
+    "evidence/screenshots/01-initial-render.png",
+    "evidence/screenshots/02-data-binding.png",
+    "evidence/screenshots/03-action-roundtrip.png",
+    "evidence/screenshots/04-after-reload.png",
+    "evidence/screenshots/05-v1-probe.png"
+  ],
+  "serverActions": [
+    "[a2ui] action inbound {\"sessionId\":\"a3e1ac49-b393-4aa7-8f54-0d2b7f7acaef\",\"surfaceId\":\"explore-main\",\"name\":\"add_to_compare\",\"sourceComponentId\":\"compare-button\",\"context\":{\"roleId\":\"role-technical-artist-demo\",\"roleName\":\"技术美术（Phase 0 示例）\"},\"timestamp\":\"2026-11-11T08:15:33.913Z\",\"workspace\":{\"schemaVersion\":1,\"selectedRoleIds\":[],\"comparisonRoleIds\":[],\"comparisonDimensions\":[\"responsibilities\",\"skills\"],\"preferences\":{\"region\":\"上海\",\"workStyle\":\"\",\"contentFocus\":\"\"},\"constraints\":{\"mustHave\":[],\"avoid\":[]},\"savedFindings\":[],\"preparationItems\":[],\"interviewAttempts\":[],\"activeTask\":{\"module\":\"explore\",\"intent\":\"explore_role\",\"surfaceId\":\"explore-main\"},\"updatedAt\":\"2026-11-11T08:15:33.781Z\"}}"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "steps": [
+    {
+      "name": "A2UI surface rendered",
+      "at": "2026-11-11T08:15:33.676Z",
+      "components": [
+        "Column",
+        "Row",
+        "Card",
+        "Text",
+        "TextField",
+        "Button",
+        "EvidenceChip"
+      ]
+    },
+    {
+      "name": "screenshot 01-initial-render.png",
+      "at": "2026-11-11T08:15:33.774Z"
+    },
+    {
+      "name": "Data model two-way binding",
+      "at": "2026-11-11T08:15:33.788Z",
+      "path": "/preferences/region",
+      "surfaceValue": "上海",
+      "workspaceValue": "上海",
+      "persisted": true
+    },
+    {
+      "name": "screenshot 02-data-binding.png",
+      "at": "2026-11-11T08:15:33.874Z"
+    },
+    {
+      "name": "Action round-trip",
+      "at": "2026-11-11T08:15:33.948Z",
+      "action": "add_to_compare",
+      "sessionId": "a3e1ac49-b393-4aa7-8f54-0d2b7f7acaef",
+      "serverLogged": 1,
+      "comparisonRoleIds": [
+        "role-technical-artist-demo"
+      ]
+    },
+    {
+      "name": "screenshot 03-action-roundtrip.png",
+      "at": "2026-11-11T08:15:34.048Z"
+    },
+    {
+      "name": "Reload restore",
+      "at": "2026-11-11T08:15:34.641Z",
+      "region": "上海",
+      "comparisonRoleIds": [
+        "role-technical-artist-demo"
+      ]
+    },
+    {
+      "name": "screenshot 04-after-reload.png",
+      "at": "2026-11-11T08:15:34.740Z"
+    },
+    {
+      "name": "v1.0 compatibility probe",
+      "at": "2026-11-11T08:15:36.369Z",
+      "status": "rendered",
+      "compat": [
+        {
+          "label": "v0.9 hyphenated component id",
+          "rejected": true,
+          "error": "Component id 'probe-title' must be a valid UAX #31 identifier"
+        },
+        {
+          "label": "v0.9 Text variant h2",
+          "rejected": true,
+          "error": "Validation failed for component 'Text' (probeTitle): variant: Invalid enum value. Expected caption | body, received 'h2'"
+        }
+      ]
+    },
+    {
+      "name": "screenshot 05-v1-probe.png",
+      "at": "2026-11-11T08:15:36.441Z"
+    }
+  ]
+}
