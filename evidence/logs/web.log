@@ -283,3 +283,4 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 8:56:46 PM [vite] (client) hmr update /src/product/StageSurface.tsx
 8:56:46 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh (export removed)
 8:56:46 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+9:00:46 PM [vite] (client) hmr update /src/product/product.css
