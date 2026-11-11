@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-11T12:59:19.361Z",
+  "generatedAt": "2026-11-11T14:50:11.135Z",
   "baseUrl": "http://127.0.0.1:5173/phase0",
   "browser": "157.0.8103.40",
   "toolchain": {
@@ -46,7 +46,7 @@
       "intent": "explore_role",
       "surfaceId": "explore-main",
       "narrative": "探索一个职业，看看它是否值得继续了解。",
-      "updatedAt": "2026-11-11T12:59:16.802Z"
+      "updatedAt": "2026-11-11T14:50:08.605Z"
     },
     "activeStage": "explore",
     "focusedRoleId": "role-technical-artist-demo",
@@ -69,7 +69,7 @@
         "lastVisitedAt": null
       }
     },
-    "updatedAt": "2026-11-11T12:59:16.802Z"
+    "updatedAt": "2026-11-11T14:50:08.605Z"
   },
   "probe": {
     "status": "rendered",
@@ -105,14 +105,14 @@
     "evidence/screenshots/05-v1-probe.png"
   ],
   "serverActions": [
-    "[a2ui] action inbound {\"sessionId\":\"0afda1d7-0082-4419-9110-604d0125ecf7\",\"surfaceId\":\"explore-main\",\"name\":\"add_to_compare\",\"sourceComponentId\":\"compare-button\",\"context\":{\"roleId\":\"role-technical-artist-demo\",\"roleName\":\"技术美术（Phase 0 示例）\"},\"timestamp\":\"2026-11-11T12:59:16.802Z\",\"workspace\":{\"schemaVersion\":2,\"selectedRoleIds\":[],\"comparisonRoleIds\":[],\"comparisonDimensions\":[\"responsibilities\",\"skills\"],\"preferences\":{\"region\":\"上海\",\"workStyle\":\"\",\"contentFocus\":\"\",\"learningInvestment\":\"\",\"incomeImportance\":\"\",\"unknowns\":[]},\"constraints\":{\"mustHave\":[],\"avoid\":[]},\"savedFindings\":[],\"preparationItems\":[],\"interviewAttempts\":[],\"activeTask\":{\"module\":\"explore\",\"intent\":\"explore_role\",\"surfaceId\":\"explore-main\",\"narrative\":\"探索一个职业，看看它是否值得继续了解。\",\"updatedAt\":\"2026-11-11T12:59:15.987Z\"},\"activeStage\":\"explore\",\"focusedRoleId\":null,\"targetRoleId\":null,\"stageMeta\":{\"explore\":{\"builtFrom\":null,\"lastVisitedAt\":null},\"compare\":{\"builtFrom\":null,\"lastVisitedAt\":null},\"decide\":{\"builtFrom\":null,\"lastVisitedAt\":null},\"prepare\":{\"builtFrom\":null,\"lastVisitedAt\":null}},\"updatedAt\":\"2026-11-11T12:59:16.658Z\"}}"
+    "[a2ui] action inbound {\"sessionId\":\"bc1019a6-2a62-4b5d-8d92-83199b3bcdca\",\"surfaceId\":\"explore-main\",\"name\":\"add_to_compare\",\"sourceComponentId\":\"compare-button\",\"context\":{\"roleId\":\"role-technical-artist-demo\",\"roleName\":\"技术美术（Phase 0 示例）\"},\"timestamp\":\"2026-11-11T14:50:08.605Z\",\"workspace\":{\"schemaVersion\":2,\"selectedRoleIds\":[],\"comparisonRoleIds\":[],\"comparisonDimensions\":[\"responsibilities\",\"skills\"],\"preferences\":{\"region\":\"上海\",\"workStyle\":\"\",\"contentFocus\":\"\",\"learningInvestment\":\"\",\"incomeImportance\":\"\",\"unknowns\":[]},\"constraints\":{\"mustHave\":[],\"avoid\":[]},\"savedFindings\":[],\"preparationItems\":[],\"interviewAttempts\":[],\"activeTask\":{\"module\":\"explore\",\"intent\":\"explore_role\",\"surfaceId\":\"explore-main\",\"narrative\":\"探索一个职业，看看它是否值得继续了解。\",\"updatedAt\":\"2026-11-11T14:50:07.777Z\"},\"activeStage\":\"explore\",\"focusedRoleId\":null,\"targetRoleId\":null,\"stageMeta\":{\"explore\":{\"builtFrom\":null,\"lastVisitedAt\":null},\"compare\":{\"builtFrom\":null,\"lastVisitedAt\":null},\"decide\":{\"builtFrom\":null,\"lastVisitedAt\":null},\"prepare\":{\"builtFrom\":null,\"lastVisitedAt\":null}},\"updatedAt\":\"2026-11-11T14:50:08.443Z\"}}"
   ],
   "consoleErrors": [],
   "pageErrors": [],
   "steps": [
     {
       "name": "A2UI surface rendered",
-      "at": "2026-11-11T12:59:16.529Z",
+      "at": "2026-11-11T14:50:08.322Z",
       "components": [
         "Column",
         "Row",
@@ -125,11 +125,11 @@
     },
     {
       "name": "screenshot 01-initial-render.png",
-      "at": "2026-11-11T12:59:16.650Z"
+      "at": "2026-11-11T14:50:08.435Z"
     },
     {
       "name": "Data model two-way binding",
-      "at": "2026-11-11T12:59:16.669Z",
+      "at": "2026-11-11T14:50:08.453Z",
       "path": "/preferences/region",
       "surfaceValue": "上海",
       "workspaceValue": "上海",
@@ -137,13 +137,13 @@
     },
     {
       "name": "screenshot 02-data-binding.png",
-      "at": "2026-11-11T12:59:16.767Z"
+      "at": "2026-11-11T14:50:08.570Z"
     },
     {
       "name": "Action round-trip",
-      "at": "2026-11-11T12:59:16.845Z",
+      "at": "2026-11-11T14:50:08.647Z",
       "action": "add_to_compare",
-      "sessionId": "0afda1d7-0082-4419-9110-604d0125ecf7",
+      "sessionId": "bc1019a6-2a62-4b5d-8d92-83199b3bcdca",
       "serverLogged": 1,
       "comparisonRoleIds": [
         "role-technical-artist-demo"
@@ -151,11 +151,11 @@
     },
     {
       "name": "screenshot 03-action-roundtrip.png",
-      "at": "2026-11-11T12:59:16.959Z"
+      "at": "2026-11-11T14:50:08.760Z"
     },
     {
       "name": "Reload restore",
-      "at": "2026-11-11T12:59:17.546Z",
+      "at": "2026-11-11T14:50:09.344Z",
       "region": "上海",
       "comparisonRoleIds": [
         "role-technical-artist-demo"
@@ -163,11 +163,11 @@
     },
     {
       "name": "screenshot 04-after-reload.png",
-      "at": "2026-11-11T12:59:17.668Z"
+      "at": "2026-11-11T14:50:09.451Z"
     },
     {
       "name": "v1.0 compatibility probe",
-      "at": "2026-11-11T12:59:19.301Z",
+      "at": "2026-11-11T14:50:11.086Z",
       "status": "rendered",
       "compat": [
         {
@@ -184,7 +184,7 @@
     },
     {
       "name": "screenshot 05-v1-probe.png",
-      "at": "2026-11-11T12:59:19.361Z"
+      "at": "2026-11-11T14:50:11.135Z"
     }
   ]
 }

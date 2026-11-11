@@ -1,4 +1,7 @@
 import type {
+  AgentTaskError,
+  AgentTaskRequest,
+  AgentTaskResponse,
   A2uiActionRequest,
   A2uiActionResponse,
   A2uiMessage,
@@ -33,6 +36,15 @@ export interface SessionResponse {
   messages: A2uiMessage[];
   dataset: DatasetMeta;
   datasetCounts: { roles: number; profiles: number };
+  liveConfigured: boolean;
+  agent: {
+    configured: boolean;
+    baseUrl: string;
+    model: string;
+    fallbackModel: string;
+    timeoutMs: number;
+    maxTokens: number;
+  };
   serverTime: string;
 }
 
@@ -75,6 +87,48 @@ export async function requestSurface(request: A2uiSurfaceRequest): Promise<A2uiS
   const body = (await response.json()) as A2uiSurfaceResponse & { message?: string };
   if (!response.ok) {
     throw new Error(body.message ?? `HTTP ${response.status}`);
+  }
+  return body;
+}
+
+export class AgentRequestError extends Error {
+  readonly code: AgentTaskError['code'];
+  readonly retryable: boolean;
+  readonly status: number;
+  readonly meta: AgentTaskResponse['meta'] | null;
+
+  constructor(
+    message: string,
+    options: { code: AgentTaskError['code']; retryable: boolean; status: number; meta?: AgentTaskResponse['meta'] },
+  ) {
+    super(message);
+    this.name = 'AgentRequestError';
+    this.code = options.code;
+    this.retryable = options.retryable;
+    this.status = options.status;
+    this.meta = options.meta ?? null;
+  }
+}
+
+export async function requestAgentTask(request: AgentTaskRequest): Promise<AgentTaskResponse> {
+  const response = await fetch('/api/agent/task', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(request),
+  });
+  const body = (await response.json()) as AgentTaskResponse & { message?: string };
+  if (!response.ok || !body.ok) {
+    const error = body.error ?? {
+      code: 'INTERNAL_ERROR' as const,
+      message: body.message ?? `HTTP ${response.status}`,
+      retryable: response.status >= 500,
+    };
+    throw new AgentRequestError(error.message, {
+      code: error.code,
+      retryable: error.retryable,
+      status: response.status,
+      meta: body.meta,
+    });
   }
   return body;
 }

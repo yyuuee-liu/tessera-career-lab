@@ -1,0 +1,12 @@
+$ pnpm -r --if-present typecheck
+Scope: 5 of 6 workspace projects
+packages/protocol typecheck$ tsc -p tsconfig.json
+packages/career-data typecheck$ tsc -p tsconfig.json
+packages/protocol typecheck: Done
+packages/workspace-state typecheck$ tsc -p tsconfig.json
+packages/career-data typecheck: Done
+packages/workspace-state typecheck: Done
+apps/server typecheck$ tsc -p tsconfig.json
+apps/web typecheck$ tsc -p tsconfig.json
+apps/server typecheck: Done
+apps/web typecheck: Done

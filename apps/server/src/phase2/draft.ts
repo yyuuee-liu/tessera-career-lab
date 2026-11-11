@@ -1,0 +1,279 @@
+import { z } from 'zod';
+import {
+  ACTION_WHITELIST,
+  isActionName,
+  type A2uiComponent,
+  type SurfaceDraft,
+  type SurfaceDraftViewType,
+} from '@tessera/protocol';
+import { getSource } from '@tessera/career-data';
+import { AGENT_COMPONENT_NAMES } from './catalog';
+
+export const DRAFT_VIEW_TYPES = [
+  'profile',
+  'skill_comparison',
+  'overlap',
+  'condition_decision',
+  'agent_summary',
+  'custom',
+] as const satisfies readonly SurfaceDraftViewType[];
+
+const idPattern = /^[a-z0-9][a-z0-9-]*$/;
+
+const draftComponentSchema = z
+  .object({
+    id: z.string().min(1).max(64),
+    component: z.string().min(1).max(64),
+  })
+  .passthrough();
+
+export const surfaceDraftSchema = z
+  .object({
+    viewType: z.enum(DRAFT_VIEW_TYPES),
+    title: z.string().min(1).max(160),
+    components: z.array(draftComponentSchema).min(1).max(200),
+    dataModel: z.record(z.unknown()),
+    sourceIds: z.array(z.string().min(1)).default([]),
+    notes: z.string().max(1000).optional(),
+  })
+  .strict();
+
+export type DraftValidationCode =
+  | 'INVALID_JSON'
+  | 'INVALID_DRAFT'
+  | 'INVALID_A2UI'
+  | 'UNKNOWN_SOURCE'
+  | 'INVALID_ACTION'
+  | 'INVALID_BINDING'
+  | 'UNSAFE_CONTENT';
+
+export class DraftError extends Error {
+  readonly code: DraftValidationCode;
+  readonly issues: string[];
+
+  constructor(code: DraftValidationCode, issues: string[]) {
+    super(issues.join('; '));
+    this.name = 'DraftError';
+    this.code = code;
+    this.issues = issues;
+  }
+}
+
+export interface DraftLimits {
+  maxComponents: number;
+  maxDepth: number;
+}
+
+function stripFence(content: string): string {
+  const trimmed = content.trim();
+  if (!trimmed.startsWith('```')) return trimmed;
+  return trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+}
+
+export function parseDraftJson(content: string): unknown {
+  const text = stripFence(content);
+  if (!text) throw new DraftError('INVALID_JSON', ['Model returned empty JSON.']);
+  try {
+    return JSON.parse(text);
+  } catch {
+    const start = text.indexOf('{');
+    const end = text.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(text.slice(start, end + 1));
+      } catch {
+        // fall through
+      }
+    }
+    throw new DraftError('INVALID_JSON', ['Model output is not valid JSON.']);
+  }
+}
+
+function walk(value: unknown, visit: (value: unknown) => void): void {
+  visit(value);
+  if (Array.isArray(value)) {
+    for (const item of value) walk(item, visit);
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const item of Object.values(value as Record<string, unknown>)) walk(item, visit);
+  }
+}
+
+function resolvePointer(root: unknown, pointer: string): { exists: boolean; value?: unknown } {
+  if (pointer === '' || pointer === '/') return { exists: true, value: root };
+  if (!pointer.startsWith('/')) return { exists: false };
+  let current: unknown = root;
+  for (const rawSegment of pointer.slice(1).split('/')) {
+    const segment = rawSegment.replace(/~1/g, '/').replace(/~0/g, '~');
+    if (Array.isArray(current)) {
+      const index = Number(segment);
+      if (!Number.isInteger(index) || index < 0 || index >= current.length) {
+        return { exists: false };
+      }
+      current = current[index];
+    } else if (current && typeof current === 'object' && segment in current) {
+      current = (current as Record<string, unknown>)[segment];
+    } else {
+      return { exists: false };
+    }
+  }
+  return { exists: true, value: current };
+}
+
+function collectSourceIds(draft: SurfaceDraft): string[] {
+  const ids = new Set<string>(draft.sourceIds);
+  walk(draft.components, (value) => {
+    if (!value || typeof value !== 'object') return;
+    const record = value as Record<string, unknown>;
+    if (typeof record.sourceId === 'string') ids.add(record.sourceId);
+    if (Array.isArray(record.sourceIds)) {
+      for (const id of record.sourceIds) if (typeof id === 'string') ids.add(id);
+    }
+  });
+  walk(draft.dataModel, (value) => {
+    if (!value || typeof value !== 'object') return;
+    const record = value as Record<string, unknown>;
+    if (typeof record.sourceId === 'string') ids.add(record.sourceId);
+    if (Array.isArray(record.sourceIds)) {
+      for (const id of record.sourceIds) if (typeof id === 'string') ids.add(id);
+    }
+  });
+  return [...ids];
+}
+
+function validateUnsafeStrings(draft: SurfaceDraft, issues: string[]): void {
+  const unsafe = /<script\b|javascript:|data:text\/html|\bon[a-z]+\s*=/i;
+  const salaryClaim = /(薪资|工资|年薪|月薪|薪酬|salary|compensation)[^。.;]{0,60}(\d|万|k|K)/i;
+  walk(draft, (value) => {
+    if (typeof value !== 'string') return;
+    if (unsafe.test(value)) {
+      issues.push(`Unsafe string content detected: ${value.slice(0, 80)}`);
+    }
+    if (salaryClaim.test(value)) {
+      issues.push(`Salary claim is not allowed without a SalaryObservation: ${value.slice(0, 80)}`);
+    }
+  });
+}
+
+function validateAction(action: unknown, issues: string[]): void {
+  if (!action || typeof action !== 'object') {
+    issues.push('action must be an object');
+    return;
+  }
+  const record = action as Record<string, unknown>;
+  if (record.functionCall) {
+    issues.push('functionCall actions are not allowed in Phase 2A');
+    return;
+  }
+  const event = record.event;
+  if (!event || typeof event !== 'object') {
+    issues.push('action must contain event');
+    return;
+  }
+  const name = (event as Record<string, unknown>).name;
+  if (!isActionName(name)) {
+    issues.push(`Action "${String(name)}" is not in the server whitelist (${ACTION_WHITELIST.join(', ')})`);
+  }
+}
+
+function validateBindings(draft: SurfaceDraft, issues: string[]): void {
+  walk(draft.components, (value) => {
+    if (!value || typeof value !== 'object') return;
+    const path = (value as Record<string, unknown>).path;
+    if (typeof path === 'string' && !resolvePointer(draft.dataModel, path).exists) {
+      issues.push(`Data binding path does not exist in dataModel: ${path}`);
+    }
+  });
+}
+
+function validateTree(draft: SurfaceDraft, limits: DraftLimits, issues: string[]): void {
+  const components = draft.components as A2uiComponent[];
+  const byId = new Map<string, A2uiComponent>();
+  for (const component of components) {
+    if (!idPattern.test(component.id)) {
+      issues.push(`Component id must match ${idPattern}: ${component.id}`);
+    }
+    if (byId.has(component.id)) issues.push(`Duplicate component id: ${component.id}`);
+    byId.set(component.id, component);
+    if (!AGENT_COMPONENT_NAMES.includes(component.component)) {
+      issues.push(`Component "${component.component}" is not in the agent catalog`);
+    }
+    if (component.action) validateAction(component.action, issues);
+  }
+
+  if (!byId.has('root')) issues.push('Draft must contain a root component with id "root"');
+  if (components.length > limits.maxComponents) {
+    issues.push(`Too many components: ${components.length} > ${limits.maxComponents}`);
+  }
+
+  const visited = new Set<string>();
+  function visit(id: string, depth: number): void {
+    if (depth > limits.maxDepth) {
+      issues.push(`Component tree too deep at ${id}: ${depth} > ${limits.maxDepth}`);
+      return;
+    }
+    const component = byId.get(id);
+    if (!component) {
+      issues.push(`Referenced component does not exist: ${id}`);
+      return;
+    }
+    if (visited.has(id)) return;
+    visited.add(id);
+
+    const childRefs: string[] = [];
+    if (typeof component.child === 'string') childRefs.push(component.child);
+    if (Array.isArray(component.children)) {
+      for (const child of component.children) {
+        if (typeof child === 'string') childRefs.push(child);
+        else if (child && typeof child === 'object' && typeof (child as Record<string, unknown>).componentId === 'string') {
+          // Dynamic list template; validation of the template's component happens separately.
+          break;
+        }
+      }
+    }
+    for (const child of childRefs) visit(child, depth + 1);
+  }
+  visit('root', 0);
+}
+
+export function validateDraft(
+  input: unknown,
+  limits: DraftLimits,
+): SurfaceDraft {
+  const parsed = surfaceDraftSchema.safeParse(input);
+  if (!parsed.success) {
+    throw new DraftError(
+      'INVALID_DRAFT',
+      parsed.error.issues.map((issue) => `${issue.path.join('.') || 'draft'}: ${issue.message}`),
+    );
+  }
+
+  const draft = parsed.data as SurfaceDraft;
+  const issues: string[] = [];
+  validateUnsafeStrings(draft, issues);
+  validateTree(draft, limits, issues);
+  validateBindings(draft, issues);
+
+  for (const sourceId of collectSourceIds(draft)) {
+    if (!getSource(sourceId)) issues.push(`Unknown sourceId: ${sourceId}`);
+  }
+
+  if (JSON.stringify(draft.dataModel).length > 100_000) {
+    issues.push('dataModel is too large (max 100 KB)');
+  }
+
+  if (issues.length > 0) {
+    throw new DraftError(
+      issues.some((issue) => issue.startsWith('Unknown sourceId')) ? 'UNKNOWN_SOURCE' : 'INVALID_DRAFT',
+      issues,
+    );
+  }
+
+  return draft;
+}
+
+export function formatDraftIssues(error: unknown): string[] {
+  if (error instanceof DraftError) return error.issues;
+  return [error instanceof Error ? error.message : String(error)];
+}

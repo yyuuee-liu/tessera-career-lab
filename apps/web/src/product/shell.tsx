@@ -5,7 +5,7 @@ import { getRole } from '@tessera/career-data';
 import { useWorkspace } from './workspace-context';
 
 export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
-  const { pathname, workspace, dataset, mode, navigateHome, navigateStage, navigate } = useWorkspace();
+  const { pathname, workspace, dataset, mode, setMode, liveConfigured, navigateHome, navigateStage, navigate } = useWorkspace();
   const hasWorkspace = Boolean(
     workspace &&
       (workspace.selectedRoleIds.length > 0 ||
@@ -29,7 +29,8 @@ export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
             </button>
             <span className="tl-breadcrumb-sep">/</span>
             <span className="tl-workspace-label">Career Workspace</span>
-            <span className="tl-badge tl-badge--mock">{mode === 'mock' ? 'Mock 示例数据' : 'Live'}</span>
+            <ModeSwitch mode={mode} setMode={setMode} liveConfigured={liveConfigured} />
+            <span className="tl-mode-caption">{mode === 'mock' ? 'Mock 示例数据' : 'Live 生成'}</span>
             {dataset ? (
               <span className="tl-dataset-note">
                 {dataset.roleCount} 个职业 · {dataset.profileCount} 个画像
@@ -38,7 +39,8 @@ export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
           </>
         ) : (
           <>
-            <span className="tl-badge tl-badge--mock">Mock 示例数据</span>
+            <ModeSwitch mode={mode} setMode={setMode} liveConfigured={liveConfigured} />
+            <span className="tl-mode-caption">{mode === 'mock' ? 'Mock 示例数据' : 'Live 生成'}</span>
             <span className="tl-topbar-home-note">从探索到准备，一条可以回溯的职业工作流</span>
           </>
         )}
@@ -62,6 +64,38 @@ export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
         ) : null}
       </div>
     </header>
+  );
+}
+
+function ModeSwitch({
+  mode,
+  setMode,
+  liveConfigured,
+}: {
+  mode: 'mock' | 'live';
+  setMode(mode: 'mock' | 'live'): void;
+  liveConfigured: boolean;
+}) {
+  return (
+    <div className="tl-mode-switch" role="group" aria-label="Agent 模式">
+      <button
+        type="button"
+        className={mode === 'mock' ? 'is-active' : ''}
+        onClick={() => setMode('mock')}
+        title="确定性 Mock 数据，不调用真实模型"
+      >
+        Mock
+      </button>
+      <button
+        type="button"
+        className={`${mode === 'live' ? 'is-active' : ''} ${liveConfigured ? '' : 'is-unconfigured'}`}
+        onClick={() => setMode('live')}
+        title={liveConfigured ? '调用 DeepSeek 实时生成' : 'Live 未配置：服务端没有可用密钥'}
+      >
+        Live
+        {!liveConfigured ? <span className="tl-mode-warning" aria-label="未配置" /> : null}
+      </button>
+    </div>
   );
 }
 

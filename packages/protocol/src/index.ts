@@ -594,3 +594,94 @@ export interface IntentResponse {
   ok: boolean;
   intent: RoutedIntent;
 }
+
+/* ------------------------------------------------------------------ */
+/* Phase 2 agent transport                                             */
+/* ------------------------------------------------------------------ */
+
+export type AgentMode = 'mock' | 'live';
+
+export type SurfaceDraftViewType =
+  | 'profile'
+  | 'skill_comparison'
+  | 'overlap'
+  | 'condition_decision'
+  | 'agent_summary'
+  | 'custom';
+
+/**
+ * Structured output requested from the model. The model never emits wire
+ * messages directly; the server validates this draft and compiles it to A2UI.
+ */
+export interface SurfaceDraft {
+  viewType: SurfaceDraftViewType;
+  title: string;
+  components: A2uiComponent[];
+  dataModel: Record<string, unknown>;
+  /** All fact-bearing source IDs referenced by the draft. */
+  sourceIds: string[];
+  notes?: string;
+}
+
+export interface AgentUsage {
+  promptTokens: number;
+  completionTokens: number;
+  totalTokens: number;
+}
+
+export interface AgentRunMeta {
+  runId: string;
+  mode: AgentMode;
+  model: string;
+  stage: StageId;
+  viewType: SurfaceDraftViewType | null;
+  latencyMs: number;
+  usage: AgentUsage;
+  repaired: boolean;
+  repairCount: number;
+  validationErrors: string[];
+  sourceIds: string[];
+  liveConfigured: boolean;
+}
+
+export interface AgentTaskRequest {
+  sessionId: string;
+  mode: AgentMode;
+  stage: StageId;
+  task: string;
+  workspace: WorkspaceState;
+  surfaceEpoch: number;
+  /** Optional client-side context; server also keeps recent actions in session. */
+  recentActions?: Array<{ name: string; at: string; context: Record<string, unknown> }>;
+}
+
+export interface AgentTaskError {
+  code:
+    | 'LIVE_NOT_CONFIGURED'
+    | 'LLM_HTTP_ERROR'
+    | 'LLM_NETWORK_ERROR'
+    | 'LLM_TIMEOUT'
+    | 'LLM_EMPTY_CONTENT'
+    | 'INVALID_JSON'
+    | 'INVALID_DRAFT'
+    | 'INVALID_A2UI'
+    | 'UNKNOWN_SOURCE'
+    | 'INVALID_ACTION'
+    | 'REPAIR_FAILED'
+    | 'INTERNAL_ERROR';
+  message: string;
+  retryable: boolean;
+}
+
+export interface AgentTaskResponse {
+  ok: boolean;
+  mode: AgentMode;
+  stage: StageId;
+  surfaceId: string;
+  surfaceEpoch: number;
+  messages: A2uiMessage[];
+  meta: AgentRunMeta;
+  /** Validated draft is included for local evidence/audit; never includes prompts or keys. */
+  draft?: SurfaceDraft;
+  error?: AgentTaskError;
+}

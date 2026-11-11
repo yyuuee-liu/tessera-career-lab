@@ -12,6 +12,7 @@ import {
   isActionName,
   isStageId,
   migrateWorkspace,
+  type AgentMode,
   type RoutedIntent,
   type StageId,
   type WorkspaceState,
@@ -35,6 +36,7 @@ import {
 } from '../lib/api';
 
 const SESSION_STORAGE_KEY = 'tessera.career-lab.session.v1';
+const MODE_STORAGE_KEY = 'tessera.career-lab.mode.v1';
 
 interface Toast {
   id: string;
@@ -46,7 +48,10 @@ export interface WorkspaceContextValue {
   ready: boolean;
   error: string | null;
   dataset: DatasetMeta | null;
-  mode: 'mock' | 'live';
+  mode: AgentMode;
+  setMode(mode: AgentMode): void;
+  liveConfigured: boolean;
+  agentConfig: SessionResponse['agent'] | null;
   sessionId: string | null;
   store: WorkspaceStore | null;
   workspace: WorkspaceState | null;
@@ -149,6 +154,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0);
   const [pathname, setPathname] = useState(() => window.location.pathname);
   const [toast, setToast] = useState<Toast | null>(null);
+  const [mode, setModeState] = useState<AgentMode>(() =>
+    localStorage.getItem(MODE_STORAGE_KEY) === 'live' ? 'live' : 'mock',
+  );
   const actionQueueRef = useRef(new ActionQueue());
   const storeRef = useRef<WorkspaceStore | null>(null);
 
@@ -190,6 +198,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem(MODE_STORAGE_KEY, mode);
+  }, [mode]);
+
+  useEffect(() => {
+    if (boot && !boot.session.liveConfigured) {
+      setModeState('mock');
+    }
+    // Only on boot: a user can still switch to Live afterwards to see the
+    // explicit configuration error.
+  }, [boot]);
 
   useEffect(() => {
     if (!boot) return;
@@ -244,6 +264,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   );
 
   const navigateHome = useCallback(() => navigate('/'), [navigate]);
+
+  const setMode = useCallback((nextMode: AgentMode) => {
+    setModeState(nextMode);
+  }, []);
 
   const showToast = useCallback((message: string, tone: Toast['tone'] = 'neutral') => {
     setToast({ id: toastId(), tone, message });
@@ -427,7 +451,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         ready: Boolean(boot),
         error,
         dataset: boot?.session.dataset ?? null,
-        mode: boot?.session.mode ?? 'mock',
+        mode,
+        setMode,
+        liveConfigured: boot?.session.liveConfigured ?? false,
+        agentConfig: boot?.session.agent ?? null,
         sessionId,
         store: boot?.store ?? null,
         workspace,

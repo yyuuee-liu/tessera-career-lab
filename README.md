@@ -1,7 +1,8 @@
 # Tessera Career Lab
 
-> Phase 1 — 单一 Career Workspace + 四阶段引导式工作流。  
-> 状态：实现完成，等待人工验收；**未进入 Phase 2**。
+> Phase 2A — DeepSeek Live Agent 基础（Mock 默认）。  
+> Phase 1 的单一 Career Workspace + 四阶段工作流保留。  
+> 状态：Phase 2A 实现完成；**真实 Live 未验证（本机无 API Key）**；未进入 Phase 2B。
 
 Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare → Decide → Prepare**。  
 四个阶段不是四个平级页面，而是同一个 Workspace 里的任务视图；用户可以跳步、回溯、修改，不会因为前一步没“完成”而被锁住。
@@ -11,6 +12,7 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 - App Shell：确定性 React，负责顶栏、阶段进度、任务行、工作台摘要。
 - A2UI：负责职业档案、比较矩阵、偏好/决策分析、准备清单。
 - Phase 0 的 A2UI v0.9 链路、同步桥、测试与 `/phase0` 证据页保留。
+- Phase 2A：DeepSeek Provider、`/api/agent/task`、SurfaceDraft 校验/编译/一次修复、Mock/Live 切换与 last-good。
 
 ## 快速启动
 
@@ -19,12 +21,17 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 ```bash
 pnpm install --frozen-lockfile
 
-# 终端 A：Mock Agent
+# 可选 Live：复制配置并在服务端填入 DEEPSEEK_API_KEY
+cp .env.example .env
+
+# 终端 A：Agent server
 pnpm dev:server
 
 # 终端 B：Vite
 pnpm dev:web
 ```
+
+默认 Mock；页面顶栏切换 Live。无 Key 时 Live 会显示明确配置错误，并保留上一版 Mock 界面。
 
 - 产品：<http://127.0.0.1:5173>
 - Phase 0 回归：<http://127.0.0.1:5173/phase0>
@@ -37,7 +44,9 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm e2e:phase0   # Phase 0 回归
-pnpm e2e:phase1   # Phase 1 验收（43 assertions）
+pnpm e2e:phase1   # Phase 1 回归（43 assertions）
+pnpm e2e:phase2a  # Phase 2A（20 assertions，无 Key 分支）
+pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 
 ## 页面与交互
@@ -84,8 +93,13 @@ Neo-Minimal Bento Dashboard：
 
 更多：`evidence/screenshots/phase1/`（含 390px 移动端）。
 
+Phase 2A Live 状态与 last-good：
+
+![Live not configured](evidence/screenshots/phase2a/03-live-not-configured.png)
+
 ## 文档
 
+- [Phase 2A 交付说明](docs/phase2a/README.md) · [DeepSeek API 核验](docs/phase2a/01-deepseek-api-verification.md)
 - [Phase 1 交付说明](docs/phase1/README.md)
 - [信息架构与用户旅程](docs/phase1/01-ia-and-journeys.md)
 - [Workspace State、A2UI 与一致性](docs/phase1/02-state-and-a2ui.md)
@@ -98,7 +112,7 @@ Neo-Minimal Bento Dashboard：
 
 ```text
 apps/
-  server/       Express mock agent：intent / surface / action / session
+  server/       Express agent：intent / surface / action / session / DeepSeek provider
   web/          React + Vite + 官方 A2UI Renderer
     src/
       product/  Home、Workspace、StageRail、StageSurface、stages、drawer
@@ -108,15 +122,16 @@ packages/
   protocol/          A2UI 消息、Workspace v2、Intent、Action 合同
   workspace-state/   store、reducer、surface sync、stage、ActionQueue、测试
   career-data/       Mock 职业目录 / 画像 / 来源 / repository
-docs/                Phase 0 与 Phase 1 设计与验收
+docs/                Phase 0 / 1 / 2A 设计与验收
 evidence/            截图、日志、原始 A2UI JSON
-scripts/             Phase 0 / Phase 1 E2E
+scripts/             Phase 0 / 1 / 2A E2E + Live smoke
 ```
 
 ## 范围声明
 
-- 职业内容是显式标注的 **Phase 1 Mock 示例**，不是真实职业研究结论；没有薪资数字。
-- 没有真实 LLM / Live 模式；Intent Router 是确定性 Mock。
+- 职业内容是显式标注的 **Mock 示例**，不是真实职业研究结论；没有薪资数字。
+- **本机没有 `DEEPSEEK_API_KEY`，真实 Live 尚未验证**；只完成了 Stub/错误分支测试。
+- Intent Router 仍是确定性 Mock；Phase 2B 才做 Compare 动态布局深度。
 - 没有账号、云同步、招聘爬虫、语音面试。
 - 单轮模拟面试、真实来源、深度比较留到 Phase 2/3。
 - 当前会话未提供可读取的 TaskLab 参考图文件；视觉按明确色板与 Bento 约束实现，详见 [视觉规范](docs/phase1/03-visual-system.md#7-参考图说明)。

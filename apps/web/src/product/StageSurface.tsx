@@ -4,8 +4,12 @@ import {
   type ActionPayload,
   type SurfaceModel,
 } from '@a2ui/web_core/v0_9';
-import { A2uiSurface, MarkdownComponentContext, type ReactCatalogComponent } from '@a2ui/react/v0_9';
-import type { StageId } from '@tessera/protocol';
+import {
+  A2uiSurface,
+  MarkdownComponentContext,
+  type ReactCatalogComponent,
+} from '@a2ui/react/v0_9';
+import type { AgentRunMeta, A2uiMessage, StageId } from '@tessera/protocol';
 import { stageFingerprint } from '@tessera/protocol';
 import {
   startSurfaceSync,
@@ -14,7 +18,7 @@ import {
   type WorkspaceStore,
 } from '@tessera/workspace-state';
 import { tesseraCatalog } from '../a2ui/catalog';
-import { requestSurface } from '../lib/api';
+import { AgentRequestError, requestAgentTask } from '../lib/api';
 import { useWorkspace } from './workspace-context';
 
 interface StageSurfaceProps {
@@ -23,6 +27,25 @@ interface StageSurfaceProps {
   surfaceKey: string;
   onAction(action: ActionPayload, surfaceEpoch: number): void;
   onBuilt?(stage: StageId, fingerprint: string): void;
+}
+
+interface SurfaceRuntime {
+  processor: MessageProcessor<ReactCatalogComponent>;
+  surface: SurfaceModel<ReactCatalogComponent>;
+  stage: StageId;
+  meta: AgentRunMeta;
+}
+
+interface LastGood {
+  stage: StageId;
+  messages: A2uiMessage[];
+  meta: AgentRunMeta;
+}
+
+interface SurfaceError {
+  message: string;
+  code: string;
+  retryable: boolean;
 }
 
 const now = () => new Date().toISOString();
@@ -72,21 +95,62 @@ function PlainMarkdown({ markdown }: { markdown: string }) {
   return <span style={{ whiteSpace: 'pre-line' }}>{markdown}</span>;
 }
 
+function AgentMeta({ meta }: { meta: AgentRunMeta }) {
+  const tokens = meta.usage.totalTokens;
+  return (
+    <div className="tl-agent-meta" data-testid="agent-meta">
+      <span className={`tl-agent-mode tl-agent-mode--${meta.mode}`}>{meta.mode === 'mock' ? 'MOCK' : 'LIVE'}</span>
+      <span>{meta.model}</span>
+      <span>{meta.latencyMs} ms</span>
+      {meta.mode === 'live' ? <span>{tokens} tokens</span> : null}
+      {meta.repaired ? <span className="tl-agent-repaired">repaired ×{meta.repairCount}</span> : null}
+      {meta.viewType ? <span>view: {meta.viewType}</span> : null}
+    </div>
+  );
+}
+
 export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuilt }: StageSurfaceProps) {
-  const { sessionId, store, workspace } = useWorkspace();
-  const [runtime, setRuntime] = useState<{
-    processor: MessageProcessor<ReactCatalogComponent>;
-    surface: SurfaceModel<ReactCatalogComponent>;
-  } | null>(null);
+  const { sessionId, store, workspace, mode, setMode, liveConfigured } = useWorkspace();
+  const [runtime, setRuntime] = useState<SurfaceRuntime | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<SurfaceError | null>(null);
   const [retry, setRetry] = useState(0);
   const actionRef = useRef(onAction);
   const builtRef = useRef(onBuilt);
+  const lastGoodRef = useRef<LastGood | null>(null);
   const syncRef = useRef<SurfaceSyncHandle | null>(null);
 
   actionRef.current = onAction;
   builtRef.current = onBuilt;
+
+  const makeProcessor = useCallback(
+    (messages: A2uiMessage[], epoch: number, errors: unknown[]) => {
+      const processor = new MessageProcessor<ReactCatalogComponent>(
+        [tesseraCatalog],
+        (action) => actionRef.current(action, epoch),
+        {
+          version: 'v0.9',
+          reportErrorsOnly: true,
+          errorHandler: (processingError) => {
+            errors.push(processingError);
+            console.error('[a2ui] stage processing error', processingError);
+          },
+        },
+      );
+      processor.processMessages(messages);
+      if (errors.length > 0) {
+        processor.dispose();
+        throw new Error('A2UI 消息未通过 renderer 校验，已保留安全回退。');
+      }
+      const surface = [...processor.model.surfacesMap.values()][0];
+      if (!surface) {
+        processor.dispose();
+        throw new Error('Agent 没有创建可渲染的 surface。');
+      }
+      return { processor, surface };
+    },
+    [],
+  );
 
   useEffect(() => {
     if (!sessionId || !store || !workspace) return;
@@ -100,46 +164,64 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     const snapshot = store.getState().workspace;
     const fingerprint = stageFingerprint(snapshot, stage);
     const epoch = surfaceEpoch;
-    const processingErrors: unknown[] = [];
+    const prior = lastGoodRef.current?.stage === stage ? lastGoodRef.current : null;
 
-    requestSurface({
+    requestAgentTask({
       sessionId,
+      mode,
       stage,
-      surfaceEpoch: epoch,
-      fingerprint,
+      task: snapshot.activeTask.narrative,
       workspace: snapshot,
+      surfaceEpoch: epoch,
     })
       .then((response) => {
         if (cancelled) return;
         if (response.surfaceEpoch !== epoch) return;
-
-        processor = new MessageProcessor<ReactCatalogComponent>(
-          [tesseraCatalog],
-          (action) => actionRef.current(action, epoch),
-          {
-            version: 'v0.9',
-            reportErrorsOnly: true,
-            errorHandler: (processingError) => {
-              processingErrors.push(processingError);
-              console.error('[a2ui] stage processing error', processingError);
-            },
-          },
-        );
-        processor.processMessages(response.messages);
-        if (processingErrors.length > 0) {
-          throw new Error('A2UI 消息未通过 renderer 校验，已保留安全回退。');
+        if (response.mode !== mode) {
+          throw new Error(`Agent mode mismatch: requested ${mode}, received ${response.mode}.`);
         }
-        const surface = [...processor.model.surfacesMap.values()][0];
-        if (!surface) throw new Error('Agent 没有创建可渲染的 surface。');
-        setRuntime({ processor, surface });
+
+        const created = makeProcessor(response.messages, epoch, []);
+        processor = created.processor;
+        setRuntime({
+          processor: created.processor,
+          surface: created.surface,
+          stage,
+          meta: response.meta,
+        });
+        lastGoodRef.current = {
+          stage,
+          messages: response.messages,
+          meta: response.meta,
+        };
         setLoading(false);
-        builtRef.current?.(stage, response.fingerprint);
+        builtRef.current?.(stage, fingerprint);
       })
       .catch((cause: unknown) => {
         if (cancelled) return;
         processor?.dispose();
         setLoading(false);
-        setError(cause instanceof Error ? cause.message : String(cause));
+        const requestError = cause instanceof AgentRequestError ? cause : null;
+        setError({
+          message: cause instanceof Error ? cause.message : String(cause),
+          code: requestError?.code ?? 'GENERATION_FAILED',
+          retryable: requestError?.retryable ?? true,
+        });
+
+        if (prior) {
+          try {
+            const restored = makeProcessor(prior.messages, epoch, []);
+            processor = restored.processor;
+            setRuntime({
+              processor: restored.processor,
+              surface: restored.surface,
+              stage,
+              meta: prior.meta,
+            });
+          } catch {
+            setRuntime(null);
+          }
+        }
       });
 
     return () => {
@@ -148,7 +230,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
       syncRef.current = null;
       processor?.dispose();
     };
-  }, [sessionId, stage, surfaceEpoch, surfaceKey, store, retry, workspace === null]);
+  }, [sessionId, stage, surfaceEpoch, surfaceKey, mode, store, retry, workspace === null, makeProcessor]);
 
   useEffect(() => {
     if (!runtime || !store) return;
@@ -174,7 +256,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     };
   }, [runtime, stage, store]);
 
-  if (loading) {
+  if (loading && !runtime) {
     return (
       <div className="tl-surface-card tl-surface-skeleton" aria-busy="true">
         <div className="tl-skeleton-line tl-skeleton-line--lg" />
@@ -184,22 +266,26 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
           <div className="tl-skeleton-block" />
           <div className="tl-skeleton-block" />
         </div>
+        <p className="tl-agent-loading-text">{mode === 'live' ? 'Live Agent 正在生成界面…' : '正在加载界面…'}</p>
       </div>
     );
   }
 
-  if (error) {
+  if (!runtime && error) {
     return (
       <div className="tl-surface-card tl-fallback">
-        <p className="tl-kicker">A2UI surface 暂时不可用</p>
-        <h3>Agent 没有生成这一阶段的界面</h3>
-        <p>{error}</p>
+        <p className="tl-kicker">Agent 生成失败</p>
+        <h3>{error.code === 'LIVE_NOT_CONFIGURED' ? 'Live 尚未配置' : '这一版界面没有生成成功'}</h3>
+        <p>{error.message}</p>
         <div className="tl-inline-actions">
           <button type="button" className="tl-button tl-button--dark" onClick={() => setRetry((value) => value + 1)}>
-            重试生成
+            重试
+          </button>
+          <button type="button" className="tl-button tl-button--quiet" onClick={() => setMode('mock')}>
+            切换 Mock
           </button>
         </div>
-        <p className="tl-meta-note">你仍然可以通过阶段条切换，工作台里的选择不会丢失。</p>
+        <p className="tl-meta-note">Workspace 中的职业、偏好和已保存依据不会丢失。</p>
       </div>
     );
   }
@@ -207,10 +293,29 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
   if (!runtime) return null;
 
   return (
-    <div className="tl-surface-card tl-a2ui-surface" data-testid="a2ui-surface">
-      <MarkdownComponentContext.Provider value={PlainMarkdown}>
-        <A2uiSurface surface={runtime.surface} />
-      </MarkdownComponentContext.Provider>
+    <div className="tl-surface-card">
+      {error ? (
+        <div className="tl-agent-error" role="alert">
+          <div>
+            <strong>{error.code === 'LIVE_NOT_CONFIGURED' ? 'Live 未配置，已保留上一版界面' : 'Live 生成失败，已保留上一版界面'}</strong>
+            <p>{error.message}</p>
+          </div>
+          <div className="tl-agent-error-actions">
+            <button type="button" onClick={() => setRetry((value) => value + 1)}>重试</button>
+            <button type="button" onClick={() => setMode('mock')}>切换到 Mock</button>
+          </div>
+        </div>
+      ) : null}
+      {loading ? <div className="tl-agent-loading">正在请求 Agent…</div> : null}
+      <div className="tl-a2ui-surface" data-testid="a2ui-surface">
+        <MarkdownComponentContext.Provider value={PlainMarkdown}>
+          <A2uiSurface surface={runtime.surface} />
+        </MarkdownComponentContext.Provider>
+      </div>
+      <AgentMeta meta={runtime.meta} />
+      {!liveConfigured && mode === 'live' ? (
+        <p className="tl-meta-note">Live 未配置：服务端没有可用密钥。当前显示上一版安全界面。</p>
+      ) : null}
     </div>
   );
 }

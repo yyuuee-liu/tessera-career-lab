@@ -15,9 +15,11 @@
     "build": "pnpm -r --if-present build",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
-    "e2e": "node scripts/e2e-phase1.mjs",
+    "e2e": "node scripts/e2e-phase2a.mjs",
     "e2e:phase0": "node scripts/e2e-phase0.mjs",
-    "e2e:phase1": "node scripts/e2e-phase1.mjs"
+    "e2e:phase1": "node scripts/e2e-phase1.mjs",
+    "phase2a:live": "node scripts/phase2a-live-smoke.mjs",
+    "e2e:phase2a": "node scripts/e2e-phase2a.mjs"
   },
   "devDependencies": {
     "concurrently": "9.2.1",

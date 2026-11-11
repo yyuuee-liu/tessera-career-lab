@@ -17,6 +17,11 @@ import { buildInitialMessages, EXPLORE_SURFACE_ID } from './surfaces';
 import { executePhase1Action } from './phase1/actions';
 import { routeIntent } from './phase1/intent';
 import { buildStageSurface, stageSurfaceId } from './phase1/surfaces';
+import { getDeepSeekConfig, describeConfig } from './phase2/env';
+import { runAgentTask } from './phase2/agent';
+import { buildStubDraft } from './phase2/preview';
+import { compileDraft } from './phase2/compiler';
+import { getRecentAgentRuns } from './phase2/logger';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = process.env.HOST ?? '127.0.0.1';
@@ -50,6 +55,24 @@ const intentRequestSchema = z.object({
   workspace: z.unknown().optional(),
 });
 
+const agentTaskSchema = z.object({
+  sessionId: z.string().min(1),
+  mode: z.enum(['mock', 'live']),
+  stage: stageSchema,
+  task: z.string().min(1).max(2000),
+  workspace: z.unknown(),
+  surfaceEpoch: z.number().int().nonnegative(),
+  recentActions: z
+    .array(
+      z.object({
+        name: z.string(),
+        at: z.string(),
+        context: z.record(z.unknown()).default({}),
+      }),
+    )
+    .optional(),
+});
+
 const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '512kb' }));
@@ -68,6 +91,8 @@ app.get('/api/health', (_req, res) => {
     catalogId: TESSERA_CATALOG_ID,
     sessions: listSessionCount(),
     dataset: DATASET_META,
+    liveConfigured: getDeepSeekConfig().configured,
+    agent: describeConfig(),
   });
 });
 
@@ -102,6 +127,8 @@ app.get('/api/session', (req, res) => {
       roles: listRoles().length,
       profiles: listProfiles().length,
     },
+    liveConfigured: getDeepSeekConfig().configured,
+    agent: describeConfig(),
     serverTime: new Date().toISOString(),
   });
 });
@@ -165,6 +192,89 @@ app.post('/api/surface', (req, res) => {
     mode: 'mock',
     serverRevision: session.serverRevision,
   });
+});
+
+app.post('/api/agent/task', async (req, res) => {
+  const parsed = agentTaskSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({
+      ok: false,
+      code: 'INVALID_AGENT_ENVELOPE',
+      message: 'The agent task envelope does not match the protocol contract.',
+      issues: parsed.error.issues,
+    });
+    return;
+  }
+
+  const session = getSession(parsed.data.sessionId);
+  if (!session) {
+    res.status(404).json({ ok: false, code: 'SESSION_NOT_FOUND' });
+    return;
+  }
+
+  const workspace = migrateWorkspace(parsed.data.workspace);
+  session.workspace = workspace;
+  const request = {
+    ...parsed.data,
+    stage: parsed.data.stage as StageId,
+    workspace,
+  };
+
+  console.log(
+    `[agent] task inbound session=${session.id} mode=${request.mode} stage=${request.stage} task=${request.task.slice(0, 120)}`,
+  );
+
+  const response = await runAgentTask(request, {
+    recentActions: session.recentActions,
+  });
+
+  const status = response.ok
+    ? 200
+    : response.error?.code === 'LIVE_NOT_CONFIGURED'
+      ? 503
+      : response.error?.code === 'LLM_TIMEOUT'
+        ? 504
+        : response.error?.code === 'LLM_NETWORK_ERROR' || response.error?.code === 'LLM_HTTP_ERROR'
+          ? 502
+          : 422;
+
+  console.log(
+    `[agent] task result status=${response.ok ? 'ok' : 'error'} mode=${response.mode} surface=${response.surfaceId} error=${response.error?.code ?? 'none'} latency=${response.meta.latencyMs}ms`,
+  );
+  res.status(status).json(response);
+});
+
+app.get('/api/agent/preview', (_req, res) => {
+  if (process.env.NODE_ENV === 'production') {
+    res.status(404).json({ ok: false, code: 'NOT_FOUND' });
+    return;
+  }
+  try {
+    const draft = buildStubDraft();
+    const messages = compileDraft(draft, 'phase2a-stub-surface');
+    res.json({
+      ok: true,
+      mode: 'stub',
+      note: 'Stub SurfaceDraft compiled through the production validator/compiler; not a Live model call.',
+      draft: {
+        viewType: draft.viewType,
+        title: draft.title,
+        componentCount: draft.components.length,
+        sourceIds: draft.sourceIds,
+      },
+      messages,
+    });
+  } catch (error) {
+    res.status(500).json({
+      ok: false,
+      code: 'PREVIEW_FAILED',
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
+});
+
+app.get('/api/agent/runs', (_req, res) => {
+  res.json({ runs: getRecentAgentRuns() });
 });
 
 app.post('/api/action', (req, res) => {

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23171A17%22/%3E%3C/svg%3E" />
+    <title>Phase 2A · SurfaceDraft render check</title>
+    <style>
+      body { margin: 0; background: #f2f3f0; }
+      .preview-wrap { max-width: 960px; margin: 0 auto; padding: 28px; }
+      .preview-head { margin-bottom: 18px; }
+      .preview-head h1 { margin: 0 0 6px; font-family: 'Helvetica Neue', 'PingFang SC', sans-serif; font-size: 30px; letter-spacing: -0.04em; }
+      .preview-head p { margin: 0; color: #6c756b; font-size: 13px; }
+      .preview-note { border: 1px solid #dfe3da; background: #fff; border-radius: 16px; padding: 12px 14px; font-size: 12px; color: #6c756b; margin-bottom: 16px; }
+      .preview-surface { background: #fff; border: 1px solid #dfe3da; border-radius: 24px; padding: 18px; }
+      .preview-meta { margin-top: 14px; font-family: monospace; font-size: 11px; color: #6c756b; }
+      .preview-error { border: 1px solid #a1281c; background: #f7dfda; color: #5c1711; border-radius: 14px; padding: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="agent-preview-root"></div>
+    <script type="module" src="/src/agent-preview.tsx"></script>
+  </body>
+</html>

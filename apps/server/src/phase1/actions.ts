@@ -100,6 +100,13 @@ export function executePhase1Action(
     session.serverRevision += 1;
   }
 
+  session.recentActions.push({
+    name: request.name,
+    at: request.timestamp,
+    context: request.context,
+  });
+  if (session.recentActions.length > 12) session.recentActions.shift();
+
   const response: A2uiActionResponse = {
     ok: true,
     messages: [],

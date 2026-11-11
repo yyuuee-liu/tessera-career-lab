@@ -20,6 +20,9 @@ importers:
 
   apps/server:
     dependencies:
+      '@a2ui/web_core':
+        specifier: 0.15.0
+        version: 0.15.0
       '@tessera/career-data':
         specifier: workspace:*
         version: link:../../packages/career-data
@@ -45,6 +48,9 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+      vitest:
+        specifier: 4.1.12
+        version: 4.1.12(@types/node@24.19.2)(vite@7.3.8(@types/node@24.19.2)(tsx@4.23.15))
 
   apps/web:
     dependencies:

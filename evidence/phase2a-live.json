@@ -1,0 +1,7 @@
+{
+  "status": "skipped",
+  "generatedAt": "2026-11-11T14:51:16.714Z",
+  "reason": "liveConfigured=false: server has no DEEPSEEK_API_KEY.",
+  "liveConfigured": false,
+  "model": "deepseek-flash"
+}

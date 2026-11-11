@@ -12,6 +12,7 @@ export interface Session {
   createdAt: string;
   serverRevision: number;
   processedActions: Map<string, { response: A2uiActionResponse; at: number }>;
+  recentActions: Array<{ name: string; at: string; context: Record<string, unknown> }>;
 }
 
 const sessions = new Map<string, Session>();
@@ -35,6 +36,7 @@ export function createSession(): Session {
     createdAt,
     serverRevision: 0,
     processedActions: new Map(),
+    recentActions: [],
   };
   sessions.set(session.id, session);
   return session;

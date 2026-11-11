@@ -1,0 +1,37 @@
+· liveConfigured=false
+✓ stub SurfaceDraft passed validation and rendered
+✓ preview draft keeps its declared viewType
+✓ preview renders the role title
+✓ preview renders an A2UI action button
+✓ preview renders the custom EvidenceChip
+✓ screenshot 01-stub-surfacedraft-render.png
+✓ Mock mode is explicit in the UI
+✓ Mock A2UI surface renders
+✓ screenshot 02-mock-default.png
+✓ Live without key shows explicit configuration error
+✓ Live failure keeps last-good Mock surface
+✓ last-good surface still reports MOCK metadata
+✓ screenshot 03-live-not-configured.png
+✓ switching back to Mock clears Live error
+✓ Mock mode restored explicitly
+✓ screenshot 04-mock-restored.png
+✓ agent run log is present
+✓ agent run log does not include env key names/values
+✓ agent run log does not include test secrets
+✓ direct Live endpoint returns 503 when unconfigured
+✓ direct Live error is LIVE_NOT_CONFIGURED
+✓ browser page does not contain a key assignment
+✓ no page errors
+✓ no unexpected console errors
+
+PHASE 2A E2E PASSED
+{
+  "assertions": 20,
+  "liveConfigured": false,
+  "screenshots": [
+    "evidence/screenshots/phase2a/01-stub-surfacedraft-render.png",
+    "evidence/screenshots/phase2a/02-mock-default.png",
+    "evidence/screenshots/phase2a/03-live-not-configured.png",
+    "evidence/screenshots/phase2a/04-mock-restored.png"
+  ]
+}

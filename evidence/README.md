@@ -1,5 +1,24 @@
 # 运行证据
 
+## Phase 2A（DeepSeek Live 基础）
+
+| 路径 | 内容 |
+|---|---|
+| `screenshots/phase2a/01-stub-surfacedraft-render.png` | Stub SurfaceDraft → 官方 Renderer |
+| `screenshots/phase2a/02-mock-default.png` | 默认 Mock |
+| `screenshots/phase2a/03-live-not-configured.png` | Live 无 Key + last-good |
+| `screenshots/phase2a/04-mock-restored.png` | 切回 Mock |
+| `phase2a-e2e.json` | Phase 2A E2E（20 assertions） |
+| `phase2a-live.json` | 真实 Live 状态（当前 skipped） |
+| `phase2a-stub-surface.json` | Stub Draft + A2UI 消息 |
+| `phase2a-agent-runs.json` | 结构化 run logs |
+| `logs/typecheck-phase2a.log` | 类型检查 |
+| `logs/test-phase2a.log` | 39 个单测输出 |
+| `logs/build-phase2a.log` | 构建输出 |
+| `logs/e2e-phase2a.log` | Phase 2A E2E 输出 |
+| `logs/e2e-phase1-phase2a.log` | Phase 1 回归 |
+| `logs/e2e-phase0-phase2a.log` | Phase 0 回归 |
+
 ## Phase 1（Career Workspace）
 
 | 路径 | 内容 |

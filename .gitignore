@@ -7,3 +7,8 @@ dist/
 .DS_Store
 .chrome-profile/
 evidence/screenshots/*.png.bak
+
+# Local secrets
+.env
+.env.*
+!.env.example

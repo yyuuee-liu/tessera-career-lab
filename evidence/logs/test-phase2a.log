@@ -1,0 +1,47 @@
+$ pnpm -r --if-present test
+Scope: 5 of 6 workspace projects
+packages/career-data test$ vitest run
+packages/workspace-state test$ vitest run
+packages/career-data test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/career-data
+packages/workspace-state test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/workspace-state
+packages/workspace-state test:  ✓ test/surface-sync.test.ts (9 tests) 7ms
+packages/career-data test:  ✓ test/repository.test.ts (5 tests) 14ms
+packages/career-data test:  Test Files  1 passed (1)
+packages/career-data test:       Tests  5 passed (5)
+packages/career-data test:    Start at  22:51:01
+packages/career-data test:    Duration  232ms (transform 70ms, setup 0ms, import 94ms, tests 14ms, environment 0ms)
+packages/workspace-state test:  ✓ test/phase1.test.ts (8 tests) 29ms
+packages/workspace-state test:  Test Files  2 passed (2)
+packages/workspace-state test:       Tests  17 passed (17)
+packages/workspace-state test:    Start at  22:51:01
+packages/workspace-state test:    Duration  252ms (transform 159ms, setup 0ms, import 199ms, tests 36ms, environment 0ms)
+packages/career-data test: Done
+packages/workspace-state test: Done
+apps/server test$ vitest run
+apps/server test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/server
+apps/server test: stderr | test/phase2a.test.ts
+apps/server test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > returns mock without calling a provider
+apps/server test: [agent] {"runId":"15178971-0df3-4a6b-a780-b96628bcfdcf","mode":"mock","model":"mock-deterministic","stage":"explore","status":"success","latencyMs":3,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":"custom","componentCount":62}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > runs a live request and reports usage/latency/repair metadata
+apps/server test: [agent] {"runId":"1b0835a5-cd47-4a1a-b400-3bbf2bfe1192","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":100,"completionTokens":50,"totalTokens":150},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":"profile","componentCount":4,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > repairs invalid JSON once and succeeds
+apps/server test: [agent] {"runId":"5cbbf35c-5fd0-4ea5-bf4d-7400b5ea19a6","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":[],"viewType":"profile","componentCount":4,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > repairs an invalid component structure once
+apps/server test: [agent] {"runId":"c52c0557-a2bc-44c7-8047-750d738bf71d","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":[],"viewType":"profile","componentCount":4,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > does not leak the API key into the response
+apps/server test: [agent] {"runId":"7972c541-8f3d-4de0-8491-b09ac573a860","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":100,"completionTokens":50,"totalTokens":150},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":"profile","componentCount":4,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > fails explicitly after a failed repair
+apps/server test: [agent] {"runId":"1458ec08-8d85-49db-bea5-489fb7e92c14","mode":"live","model":"stub-model","stage":"explore","status":"error","errorCode":"REPAIR_FAILED","latencyMs":0,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":["title: Required","components: Required","dataModel: Required"],"viewType":null,"componentCount":0}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > maps timeout and network errors without pretending success
+apps/server test: [agent] {"runId":"27e70fdc-c945-4409-ad25-d7f969ac0aac","mode":"live","model":"stub-model","stage":"explore","status":"error","errorCode":"LLM_TIMEOUT","latencyMs":0,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > maps timeout and network errors without pretending success
+apps/server test: [agent] {"runId":"44ee71a9-bfdc-4fd2-bf13-3f0e19d7b078","mode":"live","model":"stub-model","stage":"explore","status":"error","errorCode":"LLM_NETWORK_ERROR","latencyMs":0,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > returns LIVE_NOT_CONFIGURED when no key or provider is available
+apps/server test: [agent] {"runId":"df190626-663c-4d16-bd1f-958d63abbac3","mode":"live","model":"deepseek-flash","stage":"explore","status":"error","errorCode":"LIVE_NOT_CONFIGURED","latencyMs":0,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0}
+apps/server test:  ✓ test/phase2a.test.ts (17 tests) 34ms
+apps/server test:  Test Files  1 passed (1)
+apps/server test:       Tests  17 passed (17)
+apps/server test:    Start at  22:51:02
+apps/server test:    Duration  456ms (transform 134ms, setup 0ms, import 315ms, tests 34ms, environment 0ms)
+apps/server test: Done
