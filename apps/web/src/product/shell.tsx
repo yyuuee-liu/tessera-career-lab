@@ -24,6 +24,10 @@ export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
       <div className="tl-topbar-center">
         {pathname === '/workspace' ? (
           <>
+            <button type="button" className="tl-breadcrumb-home" onClick={navigateHome}>
+              首页
+            </button>
+            <span className="tl-breadcrumb-sep">/</span>
             <span className="tl-workspace-label">Career Workspace</span>
             <span className="tl-badge tl-badge--mock">{mode === 'mock' ? 'Mock 示例数据' : 'Live'}</span>
             {dataset ? (

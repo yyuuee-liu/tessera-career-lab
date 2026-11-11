@@ -284,3 +284,7 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 8:56:46 PM [vite] (client) hmr invalidate /src/product/stages.tsx Could not Fast Refresh (export removed)
 8:56:46 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
 9:00:46 PM [vite] (client) hmr update /src/product/product.css
+9:01:47 PM [vite] (client) hmr update /src/product/shell.tsx
+9:01:47 PM [vite] (client) hmr update /src/product/product.css
+9:01:47 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+9:01:47 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx

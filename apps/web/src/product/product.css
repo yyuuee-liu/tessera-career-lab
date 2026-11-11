@@ -170,6 +170,24 @@ a {
   font-weight: 700;
 }
 
+.tl-breadcrumb-home {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--tl-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.tl-breadcrumb-home:hover {
+  color: var(--tl-ink);
+}
+
+.tl-breadcrumb-sep {
+  color: var(--tl-line-strong);
+  font-size: 0.7rem;
+}
+
 .tl-dataset-note {
   color: var(--tl-muted);
   font-size: 0.72rem;
@@ -1815,7 +1833,8 @@ a {
     display: none;
   }
 
-  .tl-workspace-label {
+  .tl-workspace-label,
+  .tl-breadcrumb-sep {
     display: none;
   }
 
