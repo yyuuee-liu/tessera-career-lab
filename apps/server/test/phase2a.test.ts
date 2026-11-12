@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialWorkspace, type AgentTaskRequest, type SurfaceDraft } from '@tessera/protocol';
+import { createEmptyProfile, mergeProfile } from '@tessera/user-profile';
+import { buildAgentContext } from '../src/phase2/context';
 import {
   ChatProvider,
   DeepSeekProvider,
@@ -244,6 +246,69 @@ describe('SurfaceDraft validation and A2UI compilation', () => {
   it('parses fenced JSON but rejects empty output', () => {
     expect(parseDraftJson('```json\n{"a":1}\n```')).toEqual({ a: 1 });
     expect(() => parseDraftJson('   ')).toThrow(/empty JSON/);
+  });
+});
+
+describe('R1 understanding context', () => {
+  it('excludes rejected hypotheses and carries clarified answers and feedback', () => {
+    const profile = mergeProfile(createEmptyProfile(), {
+      currentStage: 'career-changer',
+      background: { currentRole: '品牌设计师', experienceAreas: ['品牌设计'], skills: ['Figma'] },
+      goals: { directions: ['AI 产品经理'], targetRoleIds: [], uncertain: false },
+      location: { cities: ['上海'], remote: false },
+    });
+    const understanding = {
+      schemaVersion: 1 as const,
+      updatedAt: '2026-11-12T00:00:00.000Z',
+      items: [
+        {
+          id: 'u-old',
+          dimension: 'values' as const,
+          statement: '更偏好 UX 设计',
+          status: 'rejected' as const,
+          source: 'ai_inference' as const,
+          sourceRefs: ['turn-1'],
+          impact: 'high' as const,
+          createdAt: '2026-11-12T00:00:00.000Z',
+          updatedAt: '2026-11-12T00:00:00.000Z',
+        },
+        {
+          id: 'u-new',
+          dimension: 'goals' as const,
+          statement: '希望转 AI 产品经理',
+          status: 'confirmed' as const,
+          source: 'user' as const,
+          sourceRefs: [],
+          impact: 'high' as const,
+          createdAt: '2026-11-12T00:00:00.000Z',
+          updatedAt: '2026-11-12T00:00:00.000Z',
+        },
+      ],
+    };
+    const context = buildAgentContext({
+      stage: 'explore',
+      task: '结合最新目标判断',
+      workspace: createInitialWorkspace('2026-11-12T00:00:00.000Z'),
+      profile,
+      understanding,
+      clarifications: [
+        {
+          questionId: 'goal-direction',
+          question: '方向？',
+          dimension: 'goals',
+          type: 'single',
+          value: 'ai-pm',
+          skipped: false,
+          why: '目标影响判断',
+          impact: '影响候选',
+        },
+      ],
+      feedback: [{ verdict: 'disagree', reason: '不是 UX', at: '2026-11-12T00:00:00.000Z' }],
+    });
+    expect(context.understanding.map((item) => item.id)).toEqual(['u-new']);
+    expect(context.profile?.goals.directions).toEqual(['AI 产品经理']);
+    expect(context.clarifications[0].value).toBe('ai-pm');
+    expect(context.feedback[0].verdict).toBe('disagree');
   });
 });
 

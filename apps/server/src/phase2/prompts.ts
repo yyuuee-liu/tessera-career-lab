@@ -31,7 +31,19 @@ Return exactly one JSON object (valid JSON, no markdown fences) with this shape:
   ],
   "dataModel": { "...": "all values used by {path} bindings" },
   "sourceIds": ["sourceId from CONTEXT"],
-  "notes": "one sentence explaining the chosen structure"
+  "notes": "one sentence explaining the chosen structure",
+  "understandingSuggestions": [
+    {"dimension":"goals|values|skills|workStyle|constraints|risk|background|decisionCriteria",
+     "statement":"a tentative preference or constraint extracted from the user's current message",
+     "impact":"high|medium|low"}
+  ],
+  "basis": {
+    "usedProfile": ["which profile facts were used"],
+    "usedUnderstanding": ["which confirmed or tentative understanding items shaped the view"],
+    "assumptions": ["assumptions made"],
+    "unknowns": ["information still missing"],
+    "sensitivity": ["what would change the conclusion"]
+  }
 }
 
 Hard rules:
@@ -44,6 +56,13 @@ Hard rules:
 7. Do not output salary numbers. salaryObservations may be 0; never infer a salary from it.
 8. Keep the surface small: max 80 components, max depth 8.
 9. Choose the structure from the task, not from a fixed template. A profile, a comparison, an overlap/difference view, and a condition decision should not share the same layout by default.
+10. CONTEXT.understanding is a belief model, not facts. "confirmed" items are user-confirmed; "hypothesis" items are tentative; "open" items are still unknown. Never present a hypothesis as a confirmed personal fact.
+11. Rejected understanding items are already filtered out. Do not reintroduce them.
+12. CONTEXT.clarifications are the user's answers for this task. Apply them to the current analysis. If skipped=true, state the assumption instead of asking again.
+13. CONTEXT.feedback contains recent user verdicts on earlier conclusions. A disagreement or partial agreement must change the next analysis; never merely say "feedback noted".
+14. understandingSuggestions is optional, max 3. Only include tentative preferences or constraints supported by the user's current message. Never put background facts or profile facts there.
+15. basis must be concise, verifiable and tied to the provided context. Do not reveal hidden chain-of-thought.
+16. sourceIds may contain ONLY source IDs from CONTEXT.sources (they start with "src-"). Never put an understanding item ID, clarification ID, run ID or profile field into sourceIds; those are not career evidence.
 `;
 
 export function buildSystemPrompt(): string {
@@ -54,6 +73,7 @@ export function buildSystemPrompt(): string {
     'CONTEXT.profile is long-term user background; CONTEXT.workspace is the current task state. Keep them separate.',
     'Use profile background and goals to personalize wording, but never silently set the task target role or overwrite task preferences.',
     'If the profile is empty/partial, do not block the task; offer a neutral surface and note what is unknown.',
+    'Use CONTEXT.clarifications as task-specific answers and CONTEXT.feedback as explicit corrections. They override older hypotheses, but not confirmed profile facts unless the user explicitly changed them.',
     CATALOG_MANIFEST,
     OUTPUT_CONTRACT,
     'The word "json" describes the required output format.',
@@ -72,6 +92,16 @@ export function buildSystemPrompt(): string {
         },
         sourceIds: ['src-mock-phase1'],
         notes: 'Profile layout chosen because the task asks to understand one role.',
+        understandingSuggestions: [
+          { dimension: 'values', statement: '可能更看重创作空间', impact: 'medium' },
+        ],
+        basis: {
+          usedProfile: ['专业背景'],
+          usedUnderstanding: ['可能更看重创作空间'],
+          assumptions: ['用户尚未确认收入权重'],
+          unknowns: ['真实薪资样本'],
+          sensitivity: ['若收入权重提高，结论可能转向稳定型岗位'],
+        },
       },
       null,
       2,

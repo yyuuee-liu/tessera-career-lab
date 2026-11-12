@@ -32,6 +32,9 @@ importers:
       '@tessera/user-profile':
         specifier: workspace:*
         version: link:../../packages/user-profile
+      '@tessera/user-understanding':
+        specifier: workspace:*
+        version: link:../../packages/user-understanding
       '@tessera/workspace-state':
         specifier: workspace:*
         version: link:../../packages/workspace-state
@@ -72,6 +75,9 @@ importers:
       '@tessera/user-profile':
         specifier: workspace:*
         version: link:../../packages/user-profile
+      '@tessera/user-understanding':
+        specifier: workspace:*
+        version: link:../../packages/user-understanding
       '@tessera/workspace-state':
         specifier: workspace:*
         version: link:../../packages/workspace-state
@@ -113,8 +119,21 @@ importers:
       '@tessera/user-profile':
         specifier: workspace:*
         version: link:../user-profile
+      '@tessera/user-understanding':
+        specifier: workspace:*
+        version: link:../user-understanding
 
   packages/user-profile:
+    dependencies:
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      vitest:
+        specifier: 4.1.12
+        version: 4.1.12(@types/node@24.19.2)(vite@7.3.8(@types/node@24.19.2)(tsx@4.23.15))
+
+  packages/user-understanding:
     dependencies:
       zod:
         specifier: 3.25.76

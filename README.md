@@ -1,8 +1,8 @@
 # Tessera Career Lab
 
-> Phase 2B-UX U1–U4 — 用户档案、首页首次体验、Agent 主入口、任务上下文。  
-> Phase 1 的单一 Career Workspace + 四阶段工作流保留；Phase 2A 的真实 Live 基础保留。  
-> 状态：U1–U4 完成，等待确认；**U5/U6 未开始**。
+> R1 — 用户理解、主动澄清、可解释反馈。  
+> U1–U4、Phase 1/2A 的真实 Live 与 A2UI 架构保留。  
+> 状态：R1 完成，等待确认；**R2 未开始**。
 
 Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare → Decide → Prepare**。  
 四个阶段不是四个平级页面，而是同一个 Workspace 里的任务视图；用户可以跳步、回溯、修改，不会因为前一步没“完成”而被锁住。
@@ -14,6 +14,7 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 - Phase 0 的 A2UI v0.9 链路、同步桥、测试与 `/phase0` 证据页保留。
 - Phase 2A：DeepSeek Provider、`/api/agent/task`、SurfaceDraft 校验/编译/一次修复、Mock/Live 切换与 last-good。
 - Phase 2B-UX U1–U4：独立 UserProfile、5 步可跳过建档、首页首次/历史状态、Workspace 主 Agent 输入、意图预览、TaskConversation 与生成依据。
+- R1：独立 UserUnderstanding（Confirmed / Hypothesis / Open / Rejected）、Clarify Gate、Why 依据面板、结论反馈与纠正再分析。
 
 ## 快速启动
 
@@ -49,6 +50,7 @@ pnpm e2e:phase1   # Phase 1 回归（43 assertions）
 pnpm e2e:phase2a  # Phase 2A（21 assertions，真实 Live 分支）
 pnpm e2e:phase2bux # U1–U4（47 assertions，含真实 Live）
 pnpm e2e:phase2bux:recovery # 首页历史 + 刷新恢复（12 assertions）
+pnpm e2e:r1 # R1 理解/澄清/反馈（37 assertions，含真实 Live）
 pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 
@@ -99,12 +101,15 @@ Neo-Minimal Bento Dashboard：
 
 Phase 2B-UX：
 
+![R1 understanding](evidence/screenshots/r1/07-understanding-corrected.png)
+
 ![Home first visit](evidence/screenshots/phase2bux/01-home-first-visit.png)
 
 ![Agent context](evidence/screenshots/phase2bux/08-task-context.png)
 
 ## 文档
 
+- [R1 交付说明](docs/r1/README.md)
 - [Phase 2B-UX U1–U4 交付说明](docs/phase2bux/README.md)
 - [Phase 2A 交付说明](docs/phase2a/README.md) · [DeepSeek API 核验](docs/phase2a/01-deepseek-api-verification.md)
 - [Phase 1 交付说明](docs/phase1/README.md)
@@ -139,7 +144,8 @@ scripts/             Phase 0 / 1 / 2A / 2B-UX E2E + Live smoke
 
 - 职业内容是显式标注的 **Mock 示例**，不是真实职业研究结论；没有薪资数字。
 - 真实 DeepSeek Live 已完成调用；Key 只在本地 Git 忽略的 `.env`，不进入仓库/构建/日志。
-- Phase 2B-UX 本轮只做 U1–U4；组件预算、Compare 差异板、PreferenceEditor 与移动专项尚未开发。
+- Phase 2B-UX U1–U4 已完成；R1 只做理解/澄清/反馈，R2 未开始。
+- 组件预算、Compare 差异板、PreferenceEditor、移动专项仍待后续阶段。
 - Intent Router 仍是确定性 Mock；Phase 2B 才做 Compare 动态布局深度。
 - 没有账号、云同步、招聘爬虫、语音面试。
 - 单轮模拟面试、真实来源、深度比较留到 Phase 2/3。

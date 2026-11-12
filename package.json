@@ -21,7 +21,8 @@
     "phase2a:live": "node scripts/phase2a-live-smoke.mjs",
     "e2e:phase2a": "node scripts/e2e-phase2a.mjs",
     "e2e:phase2bux": "node scripts/e2e-phase2bux.mjs",
-    "e2e:phase2bux:recovery": "node scripts/e2e-phase2bux-recovery.mjs"
+    "e2e:phase2bux:recovery": "node scripts/e2e-phase2bux-recovery.mjs",
+    "e2e:r1": "node scripts/e2e-r1.mjs"
   },
   "devDependencies": {
     "concurrently": "9.2.1",

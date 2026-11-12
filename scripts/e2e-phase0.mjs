@@ -137,11 +137,16 @@ try {
   const sessionId = await page.evaluate(() =>
     localStorage.getItem('tessera.career-lab.session.v1'),
   );
-  const serverLog = await readFile(path.join(evidenceDir, 'logs/server.log'), 'utf8');
-  const actionLines = serverLog
-    .split('\n')
-    .filter((line) => line.includes('action inbound') && line.includes(sessionId));
-  assert(actionLines.length >= 1, 'mock agent logged the inbound action for this session');
+  let actionLines = [];
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    const serverLog = await readFile(path.join(evidenceDir, 'logs/server.log'), 'utf8');
+    actionLines = serverLog
+      .split('\n')
+      .filter((line) => line.includes('action inbound') && line.includes(sessionId));
+    if (actionLines.length >= 1) break;
+    await page.waitForTimeout(150);
+  }
+  assert(actionLines.length >= 1, 'mock agent logged the inbound action for this session', { sessionId });
 
   record('Action round-trip', {
     action: 'add_to_compare',

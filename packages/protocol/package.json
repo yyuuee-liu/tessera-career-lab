@@ -14,6 +14,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@tessera/user-profile": "workspace:*"
+    "@tessera/user-profile": "workspace:*",
+    "@tessera/user-understanding": "workspace:*"
   }
 }

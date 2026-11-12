@@ -3,11 +3,13 @@ import { STAGES } from '@tessera/protocol';
 import { getStageView } from '@tessera/workspace-state';
 import { getRole } from '@tessera/career-data';
 import { useProfile } from './ProfileProvider';
+import { useUnderstanding } from './UnderstandingProvider';
 import { useWorkspace } from './workspace-context';
 
 export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
   const { pathname, workspace, dataset, mode, setMode, liveConfigured, navigateHome, navigateStage, navigate } = useWorkspace();
   const { hasProfile } = useProfile();
+  const { reviewCount, openUnderstanding } = useUnderstanding();
   const hasWorkspace = Boolean(
     workspace &&
       (workspace.selectedRoleIds.length > 0 ||
@@ -49,6 +51,9 @@ export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
       </div>
 
       <div className="tl-topbar-actions">
+        <button type="button" className="tl-understanding-trigger" onClick={openUnderstanding}>
+          AI 理解 <span>{reviewCount}</span>
+        </button>
         {pathname === '/workspace' && onOpenWorkbench ? (
           <button type="button" className="tl-button tl-button--dark" onClick={onOpenWorkbench}>
             <span className="tl-workbench-full">工作台摘要</span>

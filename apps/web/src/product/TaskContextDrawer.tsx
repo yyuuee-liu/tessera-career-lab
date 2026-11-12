@@ -1,6 +1,7 @@
 import { getRole } from '@tessera/career-data';
 import { CURRENT_STAGE_LABELS, summarizeProfile } from '@tessera/user-profile';
 import { useProfile } from './ProfileProvider';
+import { useUnderstanding } from './UnderstandingProvider';
 import { useWorkspace } from './workspace-context';
 import type { ConversationEvent } from './task-conversation';
 
@@ -41,12 +42,14 @@ function roleNames(ids: unknown): string {
 }
 
 export function TaskContextDrawer({ open, onClose }: { open: boolean; onClose(): void }) {
-  const { workspace, conversation, seedComposer, newTask } = useWorkspace();
+  const { workspace, conversation, clarifications, seedComposer, newTask } = useWorkspace();
   const { profile } = useProfile();
+  const { items: understandingItems } = useUnderstanding();
   if (!open || !workspace) return null;
 
   const summary = summarizeProfile(profile);
   const lastGeneration = [...conversation.events].reverse().find((event) => event.kind === 'generation');
+  const currentClarification = clarifications[conversation.taskId];
   const generationMeta = lastGeneration?.meta as
     | {
         viewType?: string;
@@ -124,6 +127,36 @@ export function TaskContextDrawer({ open, onClose }: { open: boolean; onClose():
             )}
           </section>
 
+          {currentClarification ? (
+            <section className="tl-context-section">
+              <p className="tl-kicker">本轮澄清</p>
+              {currentClarification.skipped ? (
+                <p className="tl-empty-note">你选择了先按现有信息分析；Agent 应把未知条件标为假设。</p>
+              ) : (
+                <div className="tl-clarify-answers">
+                  {currentClarification.answers.map((answer) => {
+                    const question = currentClarification.questions.find(
+                      (entry) => entry.id === answer.questionId,
+                    );
+                    const label = (value: string) =>
+                      question?.options?.find((option) => option.value === value)?.label ?? value;
+                    const value = Array.isArray(answer.value)
+                      ? answer.value.map(label).join('、')
+                      : answer.type === 'slider'
+                        ? `${answer.value} 小时 / 周`
+                        : label(String(answer.value)) || '未填写';
+                    return (
+                      <div key={answer.questionId}>
+                        <strong>{answer.question}</strong>
+                        <p>{value}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          ) : null}
+
           <section className="tl-context-section">
             <p className="tl-kicker">本次使用的上下文</p>
             <div className="tl-context-used">
@@ -152,6 +185,38 @@ export function TaskContextDrawer({ open, onClose }: { open: boolean; onClose():
                 </p>
               </div>
             </div>
+          </section>
+
+          <section className="tl-context-section">
+            <p className="tl-kicker">AI 理解的使用情况</p>
+            {understandingItems.filter((item) => item.status !== 'rejected').length === 0 ? (
+              <p className="tl-empty-note">本轮没有额外的已确认理解；只使用 Profile 与当前 Workspace。</p>
+            ) : (
+              <div className="tl-context-used">
+                <div>
+                  <span>已确认 / 推测</span>
+                  {understandingItems
+                    .filter((item) => item.status !== 'rejected')
+                    .slice(-4)
+                    .map((item) => (
+                      <p key={item.id}>
+                        {item.status === 'confirmed' ? '已确认' : '推测'} · {item.statement}
+                      </p>
+                    ))}
+                </div>
+                <div>
+                  <span>已否定（不进入分析）</span>
+                  {understandingItems.filter((item) => item.status === 'rejected').length === 0 ? (
+                    <p>无</p>
+                  ) : (
+                    understandingItems
+                      .filter((item) => item.status === 'rejected')
+                      .slice(-3)
+                      .map((item) => <p key={item.id}>{item.statement}</p>)
+                  )}
+                </div>
+              </div>
+            )}
           </section>
 
           <section className="tl-context-section">

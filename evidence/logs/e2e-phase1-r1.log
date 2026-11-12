@@ -1,0 +1,84 @@
+✓ home explains the product positioning
+✓ home labels the dataset as mock
+✓ home exposes all four workflow stages
+✓ home has no four-page primary navigation
+✓ home has a natural-language task input
+✓ screenshot 01-home.png
+✓ intent routing lands in Explore
+✓ current task preserves the user narrative
+✓ Explore A2UI profile rendered
+✓ custom EvidenceChip rendered in A2UI surface
+✓ screenshot 02-explore.png
+✓ Explore action added role to comparison
+✓ Compare surface contains both selected roles
+✓ Compare surface contains dimension rows
+✓ screenshot 03-compare.png
+✓ Decide preferences render as A2UI TextFields
+✓ changing preferences marks Decide analysis stale
+✓ regenerated decision analysis uses the new preference
+✓ decision analysis reports met / unknown explicitly
+✓ decision note saved into Workspace State
+✓ screenshot 04-decide.png
+✓ Prepare renders an A2UI checklist
+✓ Prepare checklist has five items
+✓ checklist completion writes back to Workspace State
+✓ target role remains stable while checking items
+✓ screenshot 05-prepare.png
+✓ workbench drawer exposes retained information
+✓ screenshot 06-workbench.png
+✓ reload restores active stage
+✓ reload restores saved decision note
+✓ reload restores checklist progress
+✓ reload restores checked A2UI checkbox
+✓ reload keeps the stage in the URL
+✓ screenshot 07-after-reload.png
+✓ both compared roles are available before backtracking
+✓ workbench edit updates shared comparison state
+✓ workbench edit does not delete saved decision note
+✓ upstream edit marks Decide as stale
+✓ screenshot 08-backtrack.png
+· backtracking
+✓ comparison set can be emptied
+✓ empty comparison keeps the saved decision note
+✓ first action is applied
+✓ duplicate action is deduplicated by the agent
+✓ duplicate action does not bump server revision
+✓ repeated client clicks do not duplicate a comparison role
+✓ newer surface wins after out-of-order responses
+✓ stale surface response is discarded
+· out-of-order surface test
+✓ mobile home has no horizontal overflow
+✓ screenshot 09-mobile-home.png
+✓ mobile workspace has no horizontal overflow
+✓ screenshot 10-mobile-workspace.png
+✓ no page errors
+✓ no console errors
+
+PHASE 1 E2E PASSED
+{
+  "assertions": 43,
+  "screenshots": [
+    "evidence/screenshots/phase1/01-home.png",
+    "evidence/screenshots/phase1/02-explore.png",
+    "evidence/screenshots/phase1/03-compare.png",
+    "evidence/screenshots/phase1/04-decide.png",
+    "evidence/screenshots/phase1/05-prepare.png",
+    "evidence/screenshots/phase1/06-workbench.png",
+    "evidence/screenshots/phase1/07-after-reload.png",
+    "evidence/screenshots/phase1/08-backtrack.png",
+    "evidence/screenshots/phase1/09-mobile-home.png",
+    "evidence/screenshots/phase1/10-mobile-workspace.png"
+  ],
+  "duplicateAction": {
+    "firstDedup": false,
+    "secondDedup": true,
+    "firstRevision": 4,
+    "secondRevision": 4,
+    "firstCompare": [
+      "ux-designer"
+    ],
+    "secondCompare": [
+      "ux-designer"
+    ]
+  }
+}

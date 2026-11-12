@@ -11,6 +11,11 @@ import {
 } from '@tessera/protocol';
 import { DATASET_META, listProfiles, listRoles } from '@tessera/career-data';
 import { userProfileSchema } from '@tessera/user-profile';
+import {
+  analysisFeedbackSchema,
+  clarificationAnswerSchema,
+  userUnderstandingSchema,
+} from '@tessera/user-understanding';
 import { executeAction } from './actions';
 import { DEMO_ROLE } from './data';
 import { createSession, getSession, listSessionCount } from './session';
@@ -63,6 +68,9 @@ const agentTaskSchema = z.object({
   task: z.string().min(1).max(2000),
   workspace: z.unknown(),
   profile: z.unknown().optional(),
+  understanding: z.unknown().optional(),
+  clarifications: z.array(clarificationAnswerSchema).max(4).optional(),
+  feedback: z.array(analysisFeedbackSchema).max(5).optional(),
   surfaceEpoch: z.number().int().nonnegative(),
   recentActions: z
     .array(
@@ -230,11 +238,28 @@ app.post('/api/agent/task', async (req, res) => {
     }
     profile = parsedProfile.data;
   }
+  let understanding;
+  if (parsed.data.understanding !== undefined) {
+    const parsedUnderstanding = userUnderstandingSchema.safeParse(parsed.data.understanding);
+    if (!parsedUnderstanding.success) {
+      res.status(400).json({
+        ok: false,
+        code: 'INVALID_UNDERSTANDING',
+        message: 'The understanding envelope is malformed.',
+        issues: parsedUnderstanding.error.issues,
+      });
+      return;
+    }
+    understanding = parsedUnderstanding.data;
+  }
   const request = {
     ...parsed.data,
     stage: parsed.data.stage as StageId,
     workspace,
     profile,
+    understanding,
+    clarifications: parsed.data.clarifications,
+    feedback: parsed.data.feedback,
   };
 
   console.log(

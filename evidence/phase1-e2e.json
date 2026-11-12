@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-12T06:29:23.753Z",
+  "generatedAt": "2026-11-12T09:08:30.450Z",
   "baseUrl": "http://127.0.0.1:5173",
   "browser": "157.0.8103.78",
   "screenshots": [
@@ -18,181 +18,181 @@
   "assertions": [
     {
       "message": "home explains the product positioning",
-      "at": "2026-11-12T06:28:54.117Z"
+      "at": "2026-11-12T09:08:00.958Z"
     },
     {
       "message": "home labels the dataset as mock",
-      "at": "2026-11-12T06:28:54.118Z"
+      "at": "2026-11-12T09:08:00.959Z"
     },
     {
       "message": "home exposes all four workflow stages",
-      "at": "2026-11-12T06:28:54.119Z"
+      "at": "2026-11-12T09:08:00.960Z"
     },
     {
       "message": "home has no four-page primary navigation",
-      "at": "2026-11-12T06:28:54.121Z"
+      "at": "2026-11-12T09:08:00.961Z"
     },
     {
       "message": "home has a natural-language task input",
-      "at": "2026-11-12T06:28:54.123Z"
+      "at": "2026-11-12T09:08:00.965Z"
     },
     {
       "message": "intent routing lands in Explore",
-      "at": "2026-11-12T06:28:55.587Z"
+      "at": "2026-11-12T09:08:02.421Z"
     },
     {
       "message": "current task preserves the user narrative",
-      "at": "2026-11-12T06:28:55.589Z"
+      "at": "2026-11-12T09:08:02.423Z"
     },
     {
       "message": "Explore A2UI profile rendered",
-      "at": "2026-11-12T06:28:55.591Z"
+      "at": "2026-11-12T09:08:02.426Z"
     },
     {
       "message": "custom EvidenceChip rendered in A2UI surface",
-      "at": "2026-11-12T06:28:55.592Z"
+      "at": "2026-11-12T09:08:02.427Z"
     },
     {
       "message": "Explore action added role to comparison",
-      "at": "2026-11-12T06:28:56.017Z"
+      "at": "2026-11-12T09:08:02.825Z"
     },
     {
       "message": "Compare surface contains both selected roles",
-      "at": "2026-11-12T06:28:57.931Z"
+      "at": "2026-11-12T09:08:04.748Z"
     },
     {
       "message": "Compare surface contains dimension rows",
-      "at": "2026-11-12T06:28:57.931Z"
+      "at": "2026-11-12T09:08:04.748Z"
     },
     {
       "message": "Decide preferences render as A2UI TextFields",
-      "at": "2026-11-12T06:28:59.213Z"
+      "at": "2026-11-12T09:08:06.037Z"
     },
     {
       "message": "changing preferences marks Decide analysis stale",
-      "at": "2026-11-12T06:28:59.730Z"
+      "at": "2026-11-12T09:08:06.554Z"
     },
     {
       "message": "regenerated decision analysis uses the new preference",
-      "at": "2026-11-12T06:29:00.975Z"
+      "at": "2026-11-12T09:08:07.784Z"
     },
     {
       "message": "decision analysis reports met / unknown explicitly",
-      "at": "2026-11-12T06:29:00.976Z"
+      "at": "2026-11-12T09:08:07.784Z"
     },
     {
       "message": "decision note saved into Workspace State",
-      "at": "2026-11-12T06:29:01.036Z"
+      "at": "2026-11-12T09:08:07.856Z"
     },
     {
       "message": "Prepare renders an A2UI checklist",
-      "at": "2026-11-12T06:29:03.101Z"
+      "at": "2026-11-12T09:08:09.860Z"
     },
     {
       "message": "Prepare checklist has five items",
-      "at": "2026-11-12T06:29:03.102Z"
+      "at": "2026-11-12T09:08:09.862Z"
     },
     {
       "message": "checklist completion writes back to Workspace State",
-      "at": "2026-11-12T06:29:03.124Z"
+      "at": "2026-11-12T09:08:09.884Z"
     },
     {
       "message": "target role remains stable while checking items",
-      "at": "2026-11-12T06:29:03.125Z"
+      "at": "2026-11-12T09:08:09.885Z"
     },
     {
       "message": "workbench drawer exposes retained information",
-      "at": "2026-11-12T06:29:03.530Z"
+      "at": "2026-11-12T09:08:10.272Z"
     },
     {
       "message": "reload restores active stage",
-      "at": "2026-11-12T06:29:05.547Z"
+      "at": "2026-11-12T09:08:12.238Z"
     },
     {
       "message": "reload restores saved decision note",
-      "at": "2026-11-12T06:29:05.547Z"
+      "at": "2026-11-12T09:08:12.238Z"
     },
     {
       "message": "reload restores checklist progress",
-      "at": "2026-11-12T06:29:05.547Z"
+      "at": "2026-11-12T09:08:12.238Z"
     },
     {
       "message": "reload restores checked A2UI checkbox",
-      "at": "2026-11-12T06:29:05.550Z"
+      "at": "2026-11-12T09:08:12.241Z"
     },
     {
       "message": "reload keeps the stage in the URL",
-      "at": "2026-11-12T06:29:05.550Z"
+      "at": "2026-11-12T09:08:12.241Z"
     },
     {
       "message": "both compared roles are available before backtracking",
-      "at": "2026-11-12T06:29:07.532Z"
+      "at": "2026-11-12T09:08:14.224Z"
     },
     {
       "message": "workbench edit updates shared comparison state",
-      "at": "2026-11-12T06:29:08.648Z"
+      "at": "2026-11-12T09:08:15.368Z"
     },
     {
       "message": "workbench edit does not delete saved decision note",
-      "at": "2026-11-12T06:29:08.648Z"
+      "at": "2026-11-12T09:08:15.368Z"
     },
     {
       "message": "upstream edit marks Decide as stale",
-      "at": "2026-11-12T06:29:08.649Z"
+      "at": "2026-11-12T09:08:15.369Z"
     },
     {
       "message": "comparison set can be emptied",
-      "at": "2026-11-12T06:29:12.295Z"
+      "at": "2026-11-12T09:08:18.989Z"
     },
     {
       "message": "empty comparison keeps the saved decision note",
-      "at": "2026-11-12T06:29:12.295Z"
+      "at": "2026-11-12T09:08:18.989Z"
     },
     {
       "message": "first action is applied",
-      "at": "2026-11-12T06:29:12.301Z"
+      "at": "2026-11-12T09:08:18.995Z"
     },
     {
       "message": "duplicate action is deduplicated by the agent",
-      "at": "2026-11-12T06:29:12.301Z"
+      "at": "2026-11-12T09:08:18.995Z"
     },
     {
       "message": "duplicate action does not bump server revision",
-      "at": "2026-11-12T06:29:12.301Z"
+      "at": "2026-11-12T09:08:18.996Z"
     },
     {
       "message": "repeated client clicks do not duplicate a comparison role",
-      "at": "2026-11-12T06:29:15.841Z"
+      "at": "2026-11-12T09:08:22.550Z"
     },
     {
       "message": "newer surface wins after out-of-order responses",
-      "at": "2026-11-12T06:29:20.012Z"
+      "at": "2026-11-12T09:08:26.710Z"
     },
     {
       "message": "stale surface response is discarded",
-      "at": "2026-11-12T06:29:20.012Z"
+      "at": "2026-11-12T09:08:26.710Z"
     },
     {
       "message": "mobile home has no horizontal overflow",
-      "at": "2026-11-12T06:29:21.352Z"
+      "at": "2026-11-12T09:08:28.047Z"
     },
     {
       "message": "mobile workspace has no horizontal overflow",
-      "at": "2026-11-12T06:29:23.431Z"
+      "at": "2026-11-12T09:08:30.129Z"
     },
     {
       "message": "no page errors",
-      "at": "2026-11-12T06:29:23.753Z"
+      "at": "2026-11-12T09:08:30.450Z"
     },
     {
       "message": "no console errors",
-      "at": "2026-11-12T06:29:23.753Z"
+      "at": "2026-11-12T09:08:30.450Z"
     }
   ],
   "interactions": [
     {
       "message": "backtracking",
-      "at": "2026-11-12T06:29:09.032Z",
+      "at": "2026-11-12T09:08:15.718Z",
       "detail": {
         "removedRoleName": "技术美术",
         "comparisonRoleIds": [
@@ -202,7 +202,7 @@
     },
     {
       "message": "out-of-order surface test",
-      "at": "2026-11-12T06:29:20.012Z",
+      "at": "2026-11-12T09:08:26.710Z",
       "detail": {
         "surfaceRequests": 0
       }
@@ -250,14 +250,14 @@
     },
     "savedFindings": [
       {
-        "id": "finding-1-1794464941018",
+        "id": "finding-1-1794474487826",
         "module": "decide",
         "title": "当前选择依据与待调查问题",
         "body": "我更看重能否参与工具链和创作流程。",
         "sourceIds": [
           "src-mock-phase1"
         ],
-        "createdAt": "2026-11-12T06:29:01.018Z"
+        "createdAt": "2026-11-12T09:08:07.826Z"
       }
     ],
     "preparationItems": [
@@ -368,7 +368,7 @@
       "intent": "explore",
       "surfaceId": "explore-main",
       "narrative": "了解AI 美术模型评测，判断是否值得继续。",
-      "updatedAt": "2026-11-12T06:29:14.899Z"
+      "updatedAt": "2026-11-12T09:08:21.608Z"
     },
     "activeStage": "explore",
     "focusedRoleId": "ai-art-evaluator",
@@ -376,21 +376,21 @@
     "stageMeta": {
       "explore": {
         "builtFrom": "c71z5x",
-        "lastVisitedAt": "2026-11-12T06:29:13.999Z"
+        "lastVisitedAt": "2026-11-12T09:08:20.710Z"
       },
       "compare": {
         "builtFrom": "nd7s6n",
-        "lastVisitedAt": "2026-11-12T06:29:09.982Z"
+        "lastVisitedAt": "2026-11-12T09:08:16.675Z"
       },
       "decide": {
         "builtFrom": "1kdbt80",
-        "lastVisitedAt": "2026-11-12T06:29:10.700Z"
+        "lastVisitedAt": "2026-11-12T09:08:17.393Z"
       },
       "prepare": {
         "builtFrom": "h0oqmm",
-        "lastVisitedAt": "2026-11-12T06:29:01.500Z"
+        "lastVisitedAt": "2026-11-12T09:08:08.259Z"
       }
     },
-    "updatedAt": "2026-11-12T06:29:14.899Z"
+    "updatedAt": "2026-11-12T09:08:21.608Z"
   }
 }

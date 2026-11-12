@@ -1,5 +1,26 @@
 # 运行证据
 
+## R1（用户理解 / 澄清 / 反馈）
+
+| 路径 | 内容 |
+|---|---|
+| `screenshots/r1/01-clarify-gate.png` | Clarify Gate |
+| `screenshots/r1/02-clarify-context.png` | 回答进入上下文 |
+| `screenshots/r1/03-clarify-skipped.png` | 跳过并按假设分析 |
+| `screenshots/r1/04-live-suggestions.png` | 真实 Live 推测 |
+| `screenshots/r1/05-why-feedback.png` | 生成依据与反馈 |
+| `screenshots/r1/06-understanding-conflict.png` | Profile 冲突 |
+| `screenshots/r1/07-understanding-corrected.png` | 否定 UX、确认 AI PM |
+| `screenshots/r1/08-live-corrected.png` | 纠正后的 Live |
+| `screenshots/r1/09-understanding-reloaded.png` | 刷新后理解 |
+| `r1-e2e.json` | R1 E2E（37 assertions） |
+| `r1-live-runs.json` | R1 真实 Live 运行指标 |
+| `r1-clarify-state.json` | 澄清答案写入 Workspace 偏好的验证 |
+| `logs/e2e-r1.log` | R1 E2E 输出 |
+| `logs/typecheck-r1.log` | 类型检查 |
+| `logs/test-r1.log` | 48 个单测输出 |
+| `logs/build-r1.log` | 构建输出 |
+
 ## Phase 2B-UX（U1–U4）
 
 | 路径 | 内容 |
@@ -25,7 +46,7 @@
 | `phase2bux-recovery.json` | 历史首页与刷新恢复（12 assertions） |
 | `phase2bux-agent-runs.json` | 真实 Live 结构化日志 |
 | `logs/typecheck-phase2bux.log` | 类型检查 |
-| `logs/test-phase2bux.log` | 44 个单测输出 |
+| `logs/test-phase2bux.log` | 44 个单测输出（R1 前基线） |
 | `logs/build-phase2bux.log` | 构建输出 |
 | `logs/e2e-phase2bux.log` | U1–U4 E2E 输出 |
 | `logs/e2e-phase2bux-recovery.log` | 首页历史 + 刷新恢复输出 |

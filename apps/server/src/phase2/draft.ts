@@ -7,6 +7,7 @@ import {
   type SurfaceDraftViewType,
 } from '@tessera/protocol';
 import { getSource } from '@tessera/career-data';
+import { understandingSuggestionSchema } from '@tessera/user-understanding';
 import { AGENT_COMPONENT_NAMES } from './catalog';
 
 export const DRAFT_VIEW_TYPES = [
@@ -35,6 +36,17 @@ export const surfaceDraftSchema = z
     dataModel: z.record(z.unknown()),
     sourceIds: z.array(z.string().min(1)).default([]),
     notes: z.string().max(1000).optional(),
+    understandingSuggestions: z.array(understandingSuggestionSchema).max(3).optional(),
+    basis: z
+      .object({
+        usedProfile: z.array(z.string().max(120)).max(8).optional(),
+        usedUnderstanding: z.array(z.string().max(160)).max(8).optional(),
+        assumptions: z.array(z.string().max(200)).max(6).optional(),
+        unknowns: z.array(z.string().max(200)).max(6).optional(),
+        sensitivity: z.array(z.string().max(240)).max(6).optional(),
+      })
+      .strict()
+      .optional(),
   })
   .strict();
 

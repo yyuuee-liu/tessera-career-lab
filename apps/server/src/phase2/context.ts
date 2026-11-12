@@ -1,6 +1,13 @@
 import type { StageId, WorkspaceState } from '@tessera/protocol';
 import { summarizeProfile, type ProfileSummary, type UserProfile } from '@tessera/user-profile';
 import {
+  effectiveUnderstandingItems,
+  type AnalysisFeedback,
+  type ClarificationAnswer,
+  type UnderstandingItem,
+  type UserUnderstanding,
+} from '@tessera/user-understanding';
+import {
   DATASET_META,
   getProfile,
   getRole,
@@ -18,6 +25,9 @@ export interface AgentContext {
   stage: StageId;
   task: string;
   profile: ProfileSummary | null;
+  understanding: UnderstandingItem[];
+  clarifications: ClarificationAnswer[];
+  feedback: AnalysisFeedback[];
   dataset: {
     datasetId: string;
     label: string;
@@ -63,6 +73,9 @@ export function buildAgentContext(input: {
   task: string;
   workspace: WorkspaceState;
   profile?: UserProfile | null;
+  understanding?: UserUnderstanding | null;
+  clarifications?: ClarificationAnswer[];
+  feedback?: AnalysisFeedback[];
   recentActions?: RecentAction[];
 }): AgentContext {
   const { stage, task, workspace } = input;
@@ -104,6 +117,9 @@ export function buildAgentContext(input: {
     stage,
     task,
     profile: input.profile ? summarizeProfile(input.profile) : null,
+    understanding: input.understanding ? effectiveUnderstandingItems(input.understanding) : [],
+    clarifications: input.clarifications ?? [],
+    feedback: input.feedback?.slice(-3) ?? [],
     dataset: {
       datasetId: DATASET_META.datasetId,
       label: DATASET_META.label,

@@ -13,6 +13,12 @@ export const A2UI_WIRE_VERSION = 'v0.9' as const;
 export const TESSERA_CATALOG_ID = 'https://tessera.local/catalogs/career/v1.json';
 
 import type { UserProfile } from '@tessera/user-profile';
+import type {
+  AnalysisFeedback,
+  ClarificationAnswer,
+  UnderstandingSuggestion,
+  UserUnderstanding,
+} from '@tessera/user-understanding';
 
 export type A2uiWireVersion = typeof A2UI_WIRE_VERSION;
 
@@ -623,6 +629,16 @@ export interface SurfaceDraft {
   /** All fact-bearing source IDs referenced by the draft. */
   sourceIds: string[];
   notes?: string;
+  /** AI hypotheses extracted from the current conversation; never confirmed facts. */
+  understandingSuggestions?: UnderstandingSuggestion[];
+  /** Explainable basis shown next to the conclusion. */
+  basis?: {
+    usedProfile?: string[];
+    usedUnderstanding?: string[];
+    assumptions?: string[];
+    unknowns?: string[];
+    sensitivity?: string[];
+  };
 }
 
 export interface AgentUsage {
@@ -654,6 +670,12 @@ export interface AgentTaskRequest {
   workspace: WorkspaceState;
   /** Long-term user profile. Kept separate from Workspace State. */
   profile?: UserProfile;
+  /** Long-term Agent understanding; rejected items are filtered server-side. */
+  understanding?: UserUnderstanding;
+  /** Answers/skips to the current task's clarification questions. */
+  clarifications?: ClarificationAnswer[];
+  /** Recent user feedback on analysis conclusions. */
+  feedback?: AnalysisFeedback[];
   surfaceEpoch: number;
   /** Optional client-side context; server also keeps recent actions in session. */
   recentActions?: Array<{ name: string; at: string; context: Record<string, unknown> }>;

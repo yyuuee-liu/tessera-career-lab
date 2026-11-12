@@ -35,6 +35,7 @@ import {
   type DatasetMeta,
   type SessionResponse,
 } from '../lib/api';
+import type { ClarificationRecord } from '@tessera/user-understanding';
 import {
   appendConversationEvent,
   createTaskConversation,
@@ -46,6 +47,7 @@ import {
 
 const SESSION_STORAGE_KEY = 'tessera.career-lab.session.v1';
 const MODE_STORAGE_KEY = 'tessera.career-lab.mode.v1';
+const CLARIFICATION_STORAGE_KEY = 'tessera.career-lab.clarifications.v1';
 
 interface Toast {
   id: string;
@@ -83,6 +85,8 @@ export interface WorkspaceContextValue {
   dismissPendingIntent(): void;
   pendingIntent: { text: string; intent: RoutedIntent } | null;
   surfaceNonce: number;
+  clarifications: Record<string, ClarificationRecord>;
+  recordClarification(record: ClarificationRecord): void;
   conversation: TaskConversation;
   appendConversation(event: Omit<ConversationEvent, 'id' | 'at'> & { at?: string }): void;
   clearConversation(): void;
@@ -207,6 +211,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   );
   const [composerSeed, setComposerSeed] = useState<{ id: string; text: string } | null>(null);
   const [surfaceNonce, setSurfaceNonce] = useState(0);
+  const [clarifications, setClarifications] = useState<Record<string, ClarificationRecord>>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(CLARIFICATION_STORAGE_KEY) ?? '{}') as Record<string, ClarificationRecord>;
+    } catch {
+      return {};
+    }
+  });
   const actionQueueRef = useRef(new ActionQueue());
   const storeRef = useRef<WorkspaceStore | null>(null);
 
@@ -256,6 +267,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     saveTaskConversation(localStorage, conversation);
   }, [conversation]);
+
+  useEffect(() => {
+    localStorage.setItem(CLARIFICATION_STORAGE_KEY, JSON.stringify(clarifications));
+  }, [clarifications]);
 
   useEffect(() => {
     if (boot && !boot.session.liveConfigured) {
@@ -405,6 +420,50 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 
   const clearConversation = useCallback(() => {
     setConversation(createTaskConversation());
+    setClarifications({});
+  }, []);
+
+  const recordClarification = useCallback((record: ClarificationRecord) => {
+    setClarifications((current) => ({ ...current, [record.taskId]: record }));
+
+    // Clarification answers are task-specific: apply only the parts that map to
+    // Workspace State. They never update the long-term Profile automatically.
+    if (record.skipped) return;
+    const store = storeRef.current;
+    if (!store) return;
+    const priority = record.answers.find((answer) => answer.questionId === 'decision-priority');
+    const values = Array.isArray(priority?.value) ? priority.value : [];
+    const timeBudget = record.answers.find((answer) => answer.questionId === 'time-budget');
+    const mustHave = new Set(store.getState().workspace.constraints.mustHave);
+    let contentFocus = store.getState().workspace.preferences.contentFocus;
+    let incomeImportance = store.getState().workspace.preferences.incomeImportance;
+    let learningInvestment = store.getState().workspace.preferences.learningInvestment;
+    if (values.includes('content')) contentFocus = '内容';
+    if (values.includes('income')) incomeImportance = '高';
+    if (values.includes('stability')) mustHave.add('稳定性');
+    if (values.includes('growth')) mustHave.add('成长空间');
+    if (values.includes('location')) mustHave.add('地点机会');
+    if (typeof timeBudget?.value === 'number') {
+      learningInvestment = timeBudget.value <= 5 ? '低' : timeBudget.value <= 15 ? '中等' : '高';
+    }
+    const current = store.getState().workspace;
+    if (
+      contentFocus === current.preferences.contentFocus &&
+      incomeImportance === current.preferences.incomeImportance &&
+      learningInvestment === current.preferences.learningInvestment &&
+      mustHave.size === current.constraints.mustHave.length
+    ) {
+      return;
+    }
+    store.getState().mutate(
+      (workspace) => ({
+        ...workspace,
+        preferences: { ...workspace.preferences, contentFocus, incomeImportance, learningInvestment },
+        constraints: { ...workspace.constraints, mustHave: [...mustHave] },
+        updatedAt: now(),
+      }),
+      { origin: 'app-shell', reason: 'clarification-to-task' },
+    );
   }, []);
 
   const applyIntent = useCallback(
@@ -620,6 +679,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         dismissPendingIntent,
         pendingIntent,
         surfaceNonce,
+        clarifications,
+        recordClarification,
         conversation,
         appendConversation,
         clearConversation,

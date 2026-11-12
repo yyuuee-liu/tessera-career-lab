@@ -1,5 +1,7 @@
 import './product.css';
 import { ProfileProvider } from './ProfileProvider';
+import { UnderstandingProvider } from './UnderstandingProvider';
+import { UnderstandingDrawer } from './UnderstandingDrawer';
 import { OnboardingSheet } from './OnboardingSheet';
 import { ProfilePage } from './ProfilePage';
 import { HomePage } from './HomePage';
@@ -30,8 +32,11 @@ export default function ProductApp() {
   return (
     <WorkspaceProvider>
       <ProfileProvider>
-        <RouteView />
-        <OnboardingSheet />
+        <UnderstandingProvider>
+          <RouteView />
+          <OnboardingSheet />
+          <UnderstandingDrawer />
+        </UnderstandingProvider>
       </ProfileProvider>
     </WorkspaceProvider>
   );

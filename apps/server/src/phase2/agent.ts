@@ -252,6 +252,9 @@ export async function runAgentTask(
     task: input.task,
     workspace: input.workspace,
     profile: input.profile,
+    understanding: input.understanding,
+    clarifications: input.clarifications,
+    feedback: input.feedback,
     recentActions: [...(deps.recentActions ?? []), ...(input.recentActions ?? [])],
   });
   const system = buildSystemPrompt();

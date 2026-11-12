@@ -84,7 +84,7 @@ TaskConversation（tessera.career-lab.task-conversation.v1）
 | 检查 | 结果 |
 |---|---|
 | `pnpm typecheck` | 6 个包通过 |
-| `pnpm test` | **44 tests passed**（profile 4 + server 18 + workspace 17 + career 5） |
+| `pnpm test` | **48 tests passed**（understanding 3 + profile 4 + server 19 + workspace 17 + career 5） |
 | `pnpm build` | 成功 |
 | `pnpm e2e:phase2bux` | **47 assertions passed**（含真实 Live、新任务/新工作台、Profile 隔离） |
 | `pnpm e2e:phase2bux:recovery` | **12 assertions passed**（首页历史、刷新恢复） |

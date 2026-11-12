@@ -636,3 +636,49 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 2:27:13 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx
 2:27:13 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
 2:27:13 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+4:42:56 PM [vite] (client) hmr update /src/a2ui/catalog.tsx, /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/phase0/Phase0App.tsx
+4:42:56 PM [vite] (client) hmr invalidate /src/a2ui/catalog.tsx Could not Fast Refresh ("EvidenceChip" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:42:56 PM [vite] (client) hmr update /src/product/StageSurface.tsx, /src/phase0/Phase0App.tsx, /src/agent-preview.tsx
+4:42:56 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:42:56 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx
+4:42:56 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:42:56 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+4:42:57 PM [vite] http proxy error: /api/session?sessionId=30f8d1d3-40ce-4fae-a26e-72ae8e032cca
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+4:43:57 PM [vite] (client) hmr update /src/product/ProductApp.tsx
+4:43:57 PM [vite] (client) hmr update /src/product/shell.tsx
+4:44:10 PM [vite] (client) hmr update /src/product/product.css
+4:44:29 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+4:44:29 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:44:29 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx, /src/product/UnderstandingDrawer.tsx
+4:44:29 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:44:29 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+4:45:20 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+4:45:26 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+4:45:26 PM [vite] (client) hmr update /src/product/product.css
+4:45:31 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+4:45:31 PM [vite] (client) hmr update /src/product/product.css
+4:48:22 PM [vite] (client) hmr update /src/product/UnderstandingDrawer.tsx
+4:48:22 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+4:49:56 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+4:50:45 PM [vite] (client) hmr update /src/product/UnderstandingProvider.tsx
+4:50:45 PM [vite] (client) hmr update /src/product/UnderstandingDrawer.tsx
+4:50:45 PM [vite] (client) hmr invalidate /src/product/UnderstandingProvider.tsx Could not Fast Refresh ("useUnderstanding" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:50:45 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/shell.tsx, /src/product/UnderstandingDrawer.tsx, /src/product/StageSurface.tsx
+4:50:45 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+4:50:45 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+4:50:53 PM [vite] (client) hmr update /src/product/UnderstandingDrawer.tsx
+4:52:33 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+5:00:50 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+5:00:59 PM [vite] (client) hmr update /src/product/product.css
+5:03:37 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+5:03:37 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+5:03:37 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+5:05:11 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+5:05:11 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+5:05:11 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx, /src/product/UnderstandingDrawer.tsx
+5:05:11 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+5:05:11 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+5:05:25 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+5:05:25 PM [vite] (client) hmr update /src/product/StageSurface.tsx

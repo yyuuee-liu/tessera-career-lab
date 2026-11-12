@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-12T09:06:41.510Z",
+  "liveConfigured": true,
+  "assertions": [
+    {
+      "message": "first-time user has no profile",
+      "at": "2026-11-12T09:05:35.929Z"
+    },
+    {
+      "message": "key uncertainty triggers a clarification card",
+      "at": "2026-11-12T09:05:37.503Z"
+    },
+    {
+      "message": "clarify card asks goal direction",
+      "at": "2026-11-12T09:05:37.505Z"
+    },
+    {
+      "message": "clarify card asks decision priority",
+      "at": "2026-11-12T09:05:37.505Z"
+    },
+    {
+      "message": "each question explains its impact",
+      "at": "2026-11-12T09:05:37.505Z"
+    },
+    {
+      "message": "analysis continues after answering clarification",
+      "at": "2026-11-12T09:05:39.184Z"
+    },
+    {
+      "message": "task context records clarifications",
+      "at": "2026-11-12T09:05:39.923Z"
+    },
+    {
+      "message": "task context shows human-readable answer",
+      "at": "2026-11-12T09:05:39.923Z"
+    },
+    {
+      "message": "clarification is not repeated after refresh",
+      "at": "2026-11-12T09:05:41.941Z"
+    },
+    {
+      "message": "clarification answers survive refresh",
+      "at": "2026-11-12T09:05:42.281Z"
+    },
+    {
+      "message": "new task can clarify once",
+      "at": "2026-11-12T09:05:44.441Z"
+    },
+    {
+      "message": "skip still produces analysis",
+      "at": "2026-11-12T09:05:45.470Z"
+    },
+    {
+      "message": "skipped clarification is recorded as an assumption",
+      "at": "2026-11-12T09:05:45.809Z"
+    },
+    {
+      "message": "clear task goes straight to analysis",
+      "at": "2026-11-12T09:05:48.488Z"
+    },
+    {
+      "message": "Live is configured for the real DeepSeek run",
+      "at": "2026-11-12T09:05:50.488Z"
+    },
+    {
+      "message": "Live response exposes new AI hypotheses",
+      "at": "2026-11-12T09:06:01.304Z"
+    },
+    {
+      "message": "understanding entry shows pending hypotheses",
+      "at": "2026-11-12T09:06:01.313Z"
+    },
+    {
+      "message": "conclusion feedback is recorded",
+      "at": "2026-11-12T09:06:02.520Z"
+    },
+    {
+      "message": "AI understanding opens as a light drawer",
+      "at": "2026-11-12T09:06:03.289Z"
+    },
+    {
+      "message": "hypotheses are labelled",
+      "at": "2026-11-12T09:06:03.291Z"
+    },
+    {
+      "message": "Live produced a UX/design hypothesis",
+      "at": "2026-11-12T09:06:03.294Z"
+    },
+    {
+      "message": "user can add an explicit goal",
+      "at": "2026-11-12T09:06:03.979Z"
+    },
+    {
+      "message": "conflict with Profile is surfaced",
+      "at": "2026-11-12T09:06:03.982Z"
+    },
+    {
+      "message": "explicit correction updates Profile",
+      "at": "2026-11-12T09:06:05.002Z"
+    },
+    {
+      "message": "rejected hypothesis stays rejected",
+      "at": "2026-11-12T09:06:05.004Z"
+    },
+    {
+      "message": "confirmed information is not asked again",
+      "at": "2026-11-12T09:06:07.636Z"
+    },
+    {
+      "message": "corrected Live analysis carries the new goal",
+      "at": "2026-11-12T09:06:18.563Z"
+    },
+    {
+      "message": "corrected Live analysis reassesses the original role",
+      "at": "2026-11-12T09:06:18.563Z"
+    },
+    {
+      "message": "corrected Live analysis produces a substantively different result",
+      "at": "2026-11-12T09:06:18.563Z"
+    },
+    {
+      "message": "task context shows the confirmed goal",
+      "at": "2026-11-12T09:06:18.967Z"
+    },
+    {
+      "message": "task context surfaces the rejected hypothesis",
+      "at": "2026-11-12T09:06:18.967Z"
+    },
+    {
+      "message": "confirmed goal persists",
+      "at": "2026-11-12T09:06:39.927Z"
+    },
+    {
+      "message": "rejected hypothesis persists",
+      "at": "2026-11-12T09:06:39.929Z"
+    },
+    {
+      "message": "profile correction persists after refresh",
+      "at": "2026-11-12T09:06:39.929Z"
+    },
+    {
+      "message": "conclusion feedback survives refresh",
+      "at": "2026-11-12T09:06:40.323Z"
+    },
+    {
+      "message": "no page errors",
+      "at": "2026-11-12T09:06:41.509Z"
+    },
+    {
+      "message": "no console errors",
+      "at": "2026-11-12T09:06:41.510Z"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/r1/01-clarify-gate.png",
+    "evidence/screenshots/r1/02-clarify-context.png",
+    "evidence/screenshots/r1/03-clarify-skipped.png",
+    "evidence/screenshots/r1/04-live-suggestions.png",
+    "evidence/screenshots/r1/05-why-feedback.png",
+    "evidence/screenshots/r1/06-understanding-conflict.png",
+    "evidence/screenshots/r1/07-understanding-corrected.png",
+    "evidence/screenshots/r1/08-live-corrected.png",
+    "evidence/screenshots/r1/09-understanding-reloaded.png"
+  ],
+  "understanding": {
+    "schemaVersion": 1,
+    "items": [
+      {
+        "id": "understanding-8891cd58-890f-46dd-958e-bf3385a71dd1",
+        "dimension": "values",
+        "statement": "创意与 UX 设计是主要兴趣方向",
+        "status": "rejected",
+        "source": "user",
+        "sourceRefs": [
+          "8c711a86-2220-4221-983a-2396f1b594ac",
+          "848d8108-da1c-4aca-ac08-1af2d3ac3fec"
+        ],
+        "impact": "high",
+        "createdAt": "2026-11-12T09:06:00.554Z",
+        "updatedAt": "2026-11-12T09:06:03.325Z"
+      },
+      {
+        "id": "understanding-31ce48bc-42dc-4f1f-bf28-938d55f200d9",
+        "dimension": "decisionCriteria",
+        "statement": "收入是重要但非唯一的决策因素",
+        "status": "hypothesis",
+        "source": "ai_inference",
+        "sourceRefs": [
+          "8c711a86-2220-4221-983a-2396f1b594ac",
+          "848d8108-da1c-4aca-ac08-1af2d3ac3fec"
+        ],
+        "impact": "high",
+        "createdAt": "2026-11-12T09:06:00.554Z",
+        "updatedAt": "2026-11-12T09:06:00.554Z"
+      },
+      {
+        "id": "understanding-b1bd14ae-8950-42ca-b192-c0873f9b59c0",
+        "dimension": "goals",
+        "statement": "希望转 AI 产品经理",
+        "status": "confirmed",
+        "source": "user",
+        "sourceRefs": [],
+        "impact": "high",
+        "createdAt": "2026-11-12T09:06:03.666Z",
+        "updatedAt": "2026-11-12T09:06:04.641Z"
+      },
+      {
+        "id": "understanding-dffc24f0-0f9e-40eb-90e2-8fc1babe9b47",
+        "dimension": "goals",
+        "statement": "可能希望把职业方向从设计执行转向产品定义",
+        "status": "hypothesis",
+        "source": "ai_inference",
+        "sourceRefs": [
+          "8c711a86-2220-4221-983a-2396f1b594ac",
+          "70aab549-40bd-4655-a1d9-f8a1c73fba6b"
+        ],
+        "impact": "high",
+        "createdAt": "2026-11-12T09:06:17.453Z",
+        "updatedAt": "2026-11-12T09:06:17.453Z"
+      },
+      {
+        "id": "understanding-88662cac-a493-4e6d-b72d-35d7e51ceff9",
+        "dimension": "decisionCriteria",
+        "statement": "可能以是否贴近 AI 产品方向作为首要筛选条件",
+        "status": "hypothesis",
+        "source": "ai_inference",
+        "sourceRefs": [
+          "8c711a86-2220-4221-983a-2396f1b594ac",
+          "70aab549-40bd-4655-a1d9-f8a1c73fba6b",
+          "8d91e4b3-2667-4370-b013-fea8f317f6d0"
+        ],
+        "impact": "high",
+        "createdAt": "2026-11-12T09:06:17.453Z",
+        "updatedAt": "2026-11-12T09:06:38.414Z"
+      }
+    ],
+    "updatedAt": "2026-11-12T09:06:38.414Z"
+  },
+  "profile": {
+    "schemaVersion": 1,
+    "currentStage": "career-changer",
+    "education": {
+      "level": "本科",
+      "field": "视觉传达"
+    },
+    "background": {
+      "currentRole": "品牌设计师",
+      "experienceAreas": [
+        "品牌设计"
+      ],
+      "skills": [
+        "Figma"
+      ]
+    },
+    "goals": {
+      "directions": [
+        "希望转 AI 产品经理"
+      ],
+      "targetRoleIds": [],
+      "uncertain": false
+    },
+    "location": {
+      "cities": [
+        "上海"
+      ],
+      "remote": false
+    },
+    "preferences": {
+      "workStyle": "团队协作",
+      "contentFocus": "内容",
+      "learningInvestment": "中等",
+      "incomeImportance": "中等"
+    },
+    "completeness": "complete",
+    "updatedAt": "2026-11-12T09:06:04.641Z"
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}
