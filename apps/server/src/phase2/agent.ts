@@ -1,11 +1,15 @@
 import { randomUUID } from 'node:crypto';
-import type {
-  AgentRunMeta,
-  AgentTaskError,
-  AgentTaskRequest,
-  AgentTaskResponse,
-  SurfaceDraft,
-  SurfaceDraftViewType,
+import {
+  STAGE_COMPONENT_BUDGET,
+  type AgentRunMeta,
+  type AgentTaskError,
+  type AgentTaskRequest,
+  type AgentTaskResponse,
+  type AnalysisDraft,
+  type AnalysisResult,
+  type AnalysisResponseType,
+  type SurfaceDraft,
+  type SurfaceDraftViewType,
 } from '@tessera/protocol';
 import { getDeepSeekConfig, type DeepSeekConfig } from './env';
 import { DeepSeekProvider, LLMError, type ChatProvider, type ProviderMessage } from './deepseek';
@@ -15,7 +19,7 @@ import {
   DraftError,
   formatDraftIssues,
   parseDraftJson,
-  validateDraft,
+  validateAnalysisDraft,
 } from './draft';
 import { compileDraft } from './compiler';
 import { buildStageSurface } from '../phase1/surfaces';
@@ -32,12 +36,45 @@ function zeroUsage() {
   return { promptTokens: 0, completionTokens: 0, totalTokens: 0 };
 }
 
+
+function mockAnalysis(input: AgentTaskRequest, runId: string, meta: AgentRunMeta): AnalysisResult {
+  return {
+    runId,
+    taskId: input.taskId ?? runId,
+    stage: input.stage,
+    responseType: 'visual',
+    title: 'Mock - ' + input.stage,
+    conclusion: '已根据 Mock 示例数据生成任务界面；这不是职业研究结论。',
+    narrative: {
+      summary: '当前使用显式 Mock 数据验证工作流。分析只展示示例信息与待确认项，不代表真实职业资料。',
+      sections: [
+        { heading: 'Mock 边界', body: '职业资料、来源与可操作项均为示例；需要真实数据时应切换到 Live 或导入来源。' },
+      ],
+      nextSteps: ['继续在当前 Workspace 中操作，或切换到 Live 获取真实模型分析。'],
+    },
+    facts: [{ statement: '当前 Dataset 为 Mock 示例数据。', sourceIds: ['src-mock-phase1'] }],
+    sourceIds: ['src-mock-phase1'],
+    basis: {
+      usedProfile: [],
+      usedUnderstanding: [],
+      assumptions: ['当前处于 Mock 模式'],
+      unknowns: ['真实职业与薪资数据'],
+      sensitivity: ['切换到 Live 或导入真实 JD 后结论可能变化'],
+    },
+    meta,
+  };
+}
+
 function baseMeta(input: {
   runId: string;
   mode: 'mock' | 'live';
   model: string;
   stage: AgentTaskRequest['stage'];
   viewType: SurfaceDraftViewType | null;
+  responseType?: AnalysisResponseType;
+  componentCount?: number;
+  componentBudget?: number;
+  budgetExceeded?: boolean;
   latencyMs: number;
   usage: ReturnType<typeof zeroUsage>;
   repaired: boolean;
@@ -147,12 +184,21 @@ function buildMockResponse(input: AgentTaskRequest, config: DeepSeekConfig, star
     });
   }
 
+  const componentCount = messages.reduce(
+    (count, message) => ('updateComponents' in message ? message.updateComponents.components.length : count),
+    0,
+  );
+  const componentBudget = undefined;
   const meta = baseMeta({
     runId,
     mode: 'mock',
     model: 'mock-deterministic',
     stage: input.stage,
     viewType: 'custom',
+    responseType: 'visual',
+    componentCount,
+    componentBudget,
+    budgetExceeded: false,
     latencyMs,
     usage,
     repaired: false,
@@ -173,7 +219,10 @@ function buildMockResponse(input: AgentTaskRequest, config: DeepSeekConfig, star
     repairCount: 0,
     validationErrors: [],
     viewType: 'custom',
-    componentCount: messages.reduce((count, message) => ('updateComponents' in message ? message.updateComponents.components.length : count), 0),
+    responseType: 'visual',
+    componentCount,
+    componentBudget,
+    budgetExceeded: meta.budgetExceeded,
   });
   return {
     ok: true,
@@ -183,6 +232,8 @@ function buildMockResponse(input: AgentTaskRequest, config: DeepSeekConfig, star
     surfaceEpoch: input.surfaceEpoch,
     messages,
     meta,
+    responseType: 'visual',
+    analysis: mockAnalysis(input, runId, meta),
   };
 }
 
@@ -306,25 +357,54 @@ export async function runAgentTask(
 
     try {
       const parsed = parseDraftJson(result.content);
-      const draft: SurfaceDraft = validateDraft(parsed, {
+      const validated = validateAnalysisDraft(parsed, {
         maxComponents: config.maxComponents,
         maxDepth: config.maxDepth,
       });
-      const messagesOut = compileDraft(draft, surfaceId);
+      const stageBudget = STAGE_COMPONENT_BUDGET[input.stage];
+      const budgetIssue =
+        validated.componentCount > stageBudget
+          ? `Surface exceeds stage component budget: ${validated.componentCount} > ${stageBudget}`
+          : null;
+      if (budgetIssue && attempt === 0) {
+        lastErrors = [budgetIssue];
+        validationErrors.push(budgetIssue);
+        repairCount = 1;
+        continue;
+      }
+      const budgetExceeded = Boolean(budgetIssue);
+      if (budgetIssue) validationErrors.push(budgetIssue);
+
+      const visualDraft = validated.visualDraft;
+      const messagesOut = visualDraft ? compileDraft(visualDraft, surfaceId) : [];
+      const viewType = validated.analysis.visual?.viewType ?? null;
       const meta = baseMeta({
         runId,
         mode: 'live',
         model: result.model,
         stage: input.stage,
-        viewType: draft.viewType,
+        viewType,
+        responseType: validated.analysis.responseType,
+        componentCount: validated.componentCount,
+        componentBudget: stageBudget,
+        budgetExceeded,
         latencyMs: Date.now() - startedAt,
         usage,
         repaired: repairCount > 0,
         repairCount,
-        validationErrors: [],
-        sourceIds: draft.sourceIds,
+        validationErrors: budgetIssue ? [budgetIssue] : [],
+        sourceIds: validated.analysis.sourceIds,
         liveConfigured: config.configured,
       });
+      const analysis: AnalysisResult = {
+        ...validated.analysis,
+        runId,
+        taskId: input.taskId ?? runId,
+        stage: input.stage,
+        visual: visualDraft ?? undefined,
+        meta,
+        budgetExceeded,
+      };
       logAgentRun({
         runId,
         mode: 'live',
@@ -335,9 +415,12 @@ export async function runAgentTask(
         usage,
         repaired: meta.repaired,
         repairCount,
-        validationErrors: [],
-        viewType: draft.viewType,
-        componentCount: draft.components.length,
+        validationErrors: budgetIssue ? [budgetIssue] : [],
+        viewType,
+        componentCount: validated.componentCount,
+        responseType: validated.analysis.responseType,
+        componentBudget: stageBudget,
+        budgetExceeded,
         finishReason: result.finishReason,
       });
       return {
@@ -348,7 +431,9 @@ export async function runAgentTask(
         surfaceEpoch: input.surfaceEpoch,
         messages: messagesOut,
         meta,
-        draft,
+        responseType: validated.analysis.responseType,
+        analysis,
+        ...(visualDraft ? { draft: visualDraft } : {}),
       };
     } catch (error) {
       lastErrors = formatDraftIssues(error);

@@ -10,10 +10,11 @@ import {
   type ReactCatalogComponent,
 } from '@a2ui/react/v0_9';
 import type {
+  AnalysisBasis,
+  AnalysisResult,
   AgentRunMeta,
   A2uiMessage,
   StageId,
-  SurfaceDraft,
 } from '@tessera/protocol';
 import { stageFingerprint } from '@tessera/protocol';
 import {
@@ -48,14 +49,14 @@ interface SurfaceRuntime {
   surface: SurfaceModel<ReactCatalogComponent>;
   stage: StageId;
   meta: AgentRunMeta;
-  notes?: string;
-  basis?: SurfaceDraft['basis'];
+  analysis?: AnalysisResult;
 }
 
 interface LastGood {
   stage: StageId;
   messages: A2uiMessage[];
   meta: AgentRunMeta;
+  analysis?: AnalysisResult;
 }
 
 interface SurfaceError {
@@ -88,15 +89,10 @@ function bindingsFor(stage: StageId, store: WorkspaceStore): SurfaceBinding[] {
       read: (current) => current.preferences[key],
       write: (current, value) =>
         typeof value === 'string' && current.preferences[key] !== value
-          ? {
-              ...current,
-              preferences: { ...current.preferences, [key]: value },
-              updatedAt: now(),
-            }
+          ? { ...current, preferences: { ...current.preferences, [key]: value }, updatedAt: now() }
           : current,
     }));
   }
-
   if (stage === 'prepare') {
     const targetRoleId = workspace.targetRoleId;
     return workspace.preparationItems
@@ -116,7 +112,6 @@ function bindingsFor(stage: StageId, store: WorkspaceStore): SurfaceBinding[] {
             : current,
       }));
   }
-
   return [];
 }
 
@@ -131,9 +126,127 @@ function AgentMeta({ meta }: { meta: AgentRunMeta }) {
       <span>{meta.model}</span>
       <span>{meta.latencyMs} ms</span>
       {meta.mode === 'live' ? <span>{meta.usage.totalTokens} tokens</span> : null}
+      {meta.responseType !== 'answer' && meta.componentCount != null ? <span>{meta.componentCount} 组件</span> : null}
+      {meta.responseType !== 'answer' && meta.componentBudget != null ? <span>预算 {meta.componentBudget}</span> : null}
       {meta.repaired ? <span className="tl-agent-repaired">repaired ×{meta.repairCount}</span> : null}
       {meta.viewType ? <span>view: {meta.viewType}</span> : null}
+      {meta.responseType ? <span>{meta.responseType === 'answer' ? '直接回答' : '可视化'}</span> : null}
     </div>
+  );
+}
+
+function NarrativeView({ analysis, onSwitchVisual }: { analysis: AnalysisResult; onSwitchVisual?: () => void }) {
+  return (
+    <div className="tl-narrative-view" data-testid="analysis-narrative">
+      <div className="tl-narrative-heading">
+        <p className="tl-kicker">AI 解读 · {analysis.responseType === 'answer' ? '直接回答' : '分析解读'}</p>
+        <h2>{analysis.title}</h2>
+        <p className="tl-narrative-conclusion">{analysis.conclusion}</p>
+      </div>
+      <p className="tl-narrative-summary">{analysis.narrative.summary}</p>
+      {analysis.narrative.sections.map((section) => (
+        <section key={section.heading} className="tl-narrative-section">
+          <h3>{section.heading}</h3>
+          <p>{section.body}</p>
+        </section>
+      ))}
+      {analysis.facts.length > 0 ? (
+        <section className="tl-narrative-section">
+          <h3>依据</h3>
+          <ul className="tl-fact-list">
+            {analysis.facts.map((fact) => (
+              <li key={fact.statement}>
+                <span>{fact.statement}</span>
+                {fact.sourceIds.map((sourceId) => (
+                  <code key={sourceId}>{sourceId}</code>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {analysis.narrative.nextSteps.length > 0 ? (
+        <section className="tl-narrative-section">
+          <h3>下一步</h3>
+          <ul>
+            {analysis.narrative.nextSteps.map((step) => <li key={step}>{step}</li>)}
+          </ul>
+        </section>
+      ) : null}
+      {onSwitchVisual ? (
+        <button type="button" className="tl-button tl-button--quiet" onClick={onSwitchVisual}>
+          用可视化查看 →
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+function WhyPanel({
+  analysis,
+  meta,
+  onFeedback,
+  feedbackSent,
+}: {
+  analysis: AnalysisResult;
+  meta: AgentRunMeta;
+  onFeedback(verdict: AnalysisFeedback['verdict'], reason: string): void;
+  feedbackSent: boolean;
+}) {
+  const [verdict, setVerdict] = useState<AnalysisFeedback['verdict'] | null>(null);
+  const [reason, setReason] = useState('');
+  const basis: AnalysisBasis = analysis.basis;
+
+  return (
+    <details className="tl-why-panel">
+      <summary>为什么这样建议 · 使用了哪些信息</summary>
+      <p>{analysis.visual?.notes || analysis.conclusion}</p>
+      {basis.usedProfile.length ? <p>使用 Profile：{basis.usedProfile.join('、')}</p> : null}
+      {basis.usedUnderstanding.length ? <p>使用理解：{basis.usedUnderstanding.join('、')}</p> : null}
+      {basis.assumptions.length ? <p>假设：{basis.assumptions.join('；')}</p> : null}
+      {basis.unknowns.length ? <p>仍需确认：{basis.unknowns.join('；')}</p> : null}
+      {basis.sensitivity.length ? <p>什么会改变结论：{basis.sensitivity.join('；')}</p> : null}
+      <div className="tl-why-basis">
+        <span>{meta.mode === 'live' ? 'LIVE' : 'MOCK'}</span>
+        <span>{meta.model}</span>
+        <span>{meta.latencyMs} ms</span>
+        <span>{meta.usage.totalTokens} tokens</span>
+        {meta.componentBudget ? <span>{meta.componentCount}/{meta.componentBudget} 组件</span> : null}
+      </div>
+      {feedbackSent ? (
+        <p className="tl-saved-note">反馈已记录，会进入下一次分析上下文。</p>
+      ) : (
+        <>
+          <div className="tl-feedback-row">
+            {(['agree', 'partial', 'disagree'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                className={verdict === value ? 'is-selected' : ''}
+                onClick={() => setVerdict(value)}
+              >
+                {value === 'agree' ? '同意' : value === 'partial' ? '部分同意' : '不同意'}
+              </button>
+            ))}
+          </div>
+          {verdict ? (
+            <div style={{ marginTop: '0.4rem' }}>
+              <textarea
+                className="tl-feedback-input"
+                value={reason}
+                onChange={(event) => setReason(event.target.value)}
+                placeholder={verdict === 'agree' ? '可选：最有用的一点' : '可选：哪里不对 / 你的修正'}
+              />
+              <div className="tl-inline-actions" style={{ marginTop: '0.35rem' }}>
+                <button type="button" className="tl-button tl-button--quiet" onClick={() => onFeedback(verdict, reason.trim())}>
+                  提交反馈
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </>
+      )}
+    </details>
   );
 }
 
@@ -165,14 +278,12 @@ function ClarifyCard({
   return (
     <div className="tl-clarify-card" data-testid="clarify-card">
       <p className="tl-kicker">Agent 需要确认 {questions.length} 件事</p>
-      <h3>先问两个会改变判断的问题</h3>
+      <h3>先问会改变判断的问题</h3>
       <p>不确认也可以；跳过后 Agent 会按现有信息分析，并明确标出假设。</p>
       {questions.map((question) => (
         <div key={question.id} className="tl-clarify-question">
           <strong>{question.prompt}</strong>
-          <p className="tl-clarify-why">
-            {question.why} <em>影响：{question.impact}</em>
-          </p>
+          <p className="tl-clarify-why">{question.why} <em>影响：{question.impact}</em></p>
           {question.type === 'single' || question.type === 'multi' ? (
             <div className="tl-clarify-options">
               {(question.options ?? []).map((option) => {
@@ -242,78 +353,6 @@ function ClarifyCard({
   );
 }
 
-function WhyPanel({
-  notes,
-  basis,
-  meta,
-  onFeedback,
-  feedbackSent,
-}: {
-  notes?: string;
-  basis?: SurfaceDraft['basis'];
-  meta: AgentRunMeta;
-  onFeedback(verdict: AnalysisFeedback['verdict'], reason: string): void;
-  feedbackSent: boolean;
-}) {
-  const [verdict, setVerdict] = useState<AnalysisFeedback['verdict'] | null>(null);
-  const [reason, setReason] = useState('');
-
-  return (
-    <details className="tl-why-panel">
-      <summary>为什么这样建议 · 使用了哪些信息</summary>
-      <p>{notes || '本轮 Agent 没有提供额外说明，但仍只使用当前任务与已确认上下文。'}</p>
-      {basis?.usedProfile?.length ? <p>使用 Profile：{basis.usedProfile.join('、')}</p> : null}
-      {basis?.usedUnderstanding?.length ? <p>使用理解：{basis.usedUnderstanding.join('、')}</p> : null}
-      {basis?.assumptions?.length ? <p>假设：{basis.assumptions.join('；')}</p> : null}
-      {basis?.unknowns?.length ? <p>仍需确认：{basis.unknowns.join('；')}</p> : null}
-      {basis?.sensitivity?.length ? <p>什么会改变结论：{basis.sensitivity.join('；')}</p> : null}
-      <div className="tl-why-basis">
-        <span>{meta.mode === 'live' ? 'LIVE' : 'MOCK'}</span>
-        <span>{meta.model}</span>
-        <span>{meta.latencyMs} ms</span>
-        <span>{meta.usage.totalTokens} tokens</span>
-      </div>
-      {feedbackSent ? (
-        <p className="tl-saved-note">反馈已记录，会进入下一次分析上下文。</p>
-      ) : (
-        <>
-          <div className="tl-feedback-row">
-            {(['agree', 'partial', 'disagree'] as const).map((value) => (
-              <button
-                key={value}
-                type="button"
-                className={verdict === value ? 'is-selected' : ''}
-                onClick={() => setVerdict(value)}
-              >
-                {value === 'agree' ? '同意' : value === 'partial' ? '部分同意' : '不同意'}
-              </button>
-            ))}
-          </div>
-          {verdict ? (
-            <div style={{ marginTop: '0.4rem' }}>
-              <textarea
-                className="tl-feedback-input"
-                value={reason}
-                onChange={(event) => setReason(event.target.value)}
-                placeholder={verdict === 'agree' ? '可选：最有用的一点' : '可选：哪里不对 / 你的修正'}
-              />
-              <div className="tl-inline-actions" style={{ marginTop: '0.35rem' }}>
-                <button
-                  type="button"
-                  className="tl-button tl-button--quiet"
-                  onClick={() => onFeedback(verdict, reason.trim())}
-                >
-                  提交反馈
-                </button>
-              </div>
-            </div>
-          ) : null}
-        </>
-      )}
-    </details>
-  );
-}
-
 export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuilt }: StageSurfaceProps) {
   const {
     sessionId,
@@ -326,10 +365,13 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     conversation,
     clarifications,
     recordClarification,
+    seedComposer,
   } = useWorkspace();
   const { profile } = useProfile();
   const { understanding, addSuggestions } = useUnderstanding();
   const [runtime, setRuntime] = useState<SurfaceRuntime | null>(null);
+  const [answer, setAnswer] = useState<AnalysisResult | null>(null);
+  const [viewMode, setViewMode] = useState<'visual' | 'narrative'>('visual');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<SurfaceError | null>(null);
   const [retry, setRetry] = useState(0);
@@ -360,7 +402,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
 
   useEffect(() => {
     setFeedbackSent(false);
-  }, [runtime?.meta.runId]);
+  }, [runtime?.meta.runId, answer?.meta.runId]);
 
   const makeProcessor = useCallback(
     (messages: A2uiMessage[], epoch: number, errors: unknown[]) => {
@@ -397,19 +439,21 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     let processor: MessageProcessor<ReactCatalogComponent> | null = null;
 
     const snapshot = store.getState().workspace;
+    const taskId = conversation.taskId;
     const waitingForNewTask =
       snapshot.activeTask.intent === 'new_task' &&
       snapshot.activeTask.narrative.startsWith('新任务：');
     if (waitingForNewTask) {
       setClarification(null);
       setRuntime(null);
+      setAnswer(null);
       setLoading(false);
       setError(null);
       return () => {
         cancelled = true;
       };
     }
-    const taskId = conversation.taskId;
+
     const key = clarificationKey(taskId, stage);
     const existing = clarifications[key];
 
@@ -424,6 +468,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
       if (questions.length > 0) {
         setClarification({ key, questions });
         setRuntime(null);
+        setAnswer(null);
         setLoading(false);
         setError(null);
         return () => {
@@ -435,8 +480,8 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     setClarification(null);
     setLoading(true);
     setError(null);
-    setRuntime(null);
-    setSuggestionsAdded(0);
+    setAnswer(null);
+    setRuntime((current) => (current?.stage === stage ? current : null));
 
     const fingerprint = stageFingerprint(snapshot, stage);
     const epoch = surfaceEpoch;
@@ -444,6 +489,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
 
     requestAgentTask({
       sessionId,
+      taskId,
       mode,
       stage,
       task: snapshot.activeTask.narrative,
@@ -461,51 +507,79 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
           throw new Error(`Agent mode mismatch: requested ${mode}, received ${response.mode}.`);
         }
 
+        const analysis = response.analysis;
+        const responseType = response.responseType ?? (response.messages.length ? 'visual' : 'answer');
+        const suggestions = analysis?.understandingSuggestions ?? response.draft?.understandingSuggestions ?? [];
+        if (suggestions.length > 0) {
+          addSuggestions(suggestions, [taskId, response.meta.runId]);
+          setSuggestionsAdded(suggestions.length);
+        }
+
+        if (responseType === 'answer' || response.messages.length === 0) {
+          setLoading(false);
+          setAnswer(analysis ?? null);
+          appendConversation({
+            role: 'agent',
+            kind: 'answer',
+            text: analysis?.conclusion ?? 'Agent 直接回答了这个问题。',
+            meta: {
+              runId: response.meta.runId,
+              mode: response.meta.mode,
+              model: response.meta.model,
+              latencyMs: response.meta.latencyMs,
+              totalTokens: response.meta.usage.totalTokens,
+              basis: analysis?.basis ?? null,
+            },
+          });
+          return;
+        }
+
         const created = makeProcessor(response.messages, epoch, []);
         processor = created.processor;
-        const notes = response.draft?.notes?.trim();
-        const basis = response.draft?.basis;
         setRuntime({
           processor: created.processor,
           surface: created.surface,
           stage,
           meta: response.meta,
-          notes,
-          basis,
+          analysis,
         });
-        lastGoodRef.current = { stage, messages: response.messages, meta: response.meta };
+        lastGoodRef.current = {
+          stage,
+          messages: response.messages,
+          meta: response.meta,
+          analysis,
+        };
+        setAnswer(null);
+        setViewMode('visual');
         setLoading(false);
         builtRef.current?.(stage, fingerprint);
-
-        const suggestions = response.draft?.understandingSuggestions ?? [];
-        if (suggestions.length > 0) {
-          addSuggestions(suggestions, [taskId, response.meta.runId]);
-          setSuggestionsAdded(suggestions.length);
-        }
 
         const componentCount = response.messages.reduce(
           (count, message) =>
             'updateComponents' in message ? count + message.updateComponents.components.length : count,
           0,
         );
+        const notes = analysis?.visual?.notes;
         appendConversation({
           role: 'agent',
           kind: 'generation',
-          text:
-            notes ||
-            `已生成${VIEW_LABELS[response.meta.viewType ?? ''] ?? '任务界面'}（${response.meta.mode === 'mock' ? 'Mock' : 'Live'}）。`,
+          text: notes || analysis?.conclusion || `已生成${VIEW_LABELS[response.meta.viewType ?? ''] ?? '任务界面'}。`,
           meta: {
+            runId: response.meta.runId,
             mode: response.meta.mode,
             model: response.meta.model,
             viewType: response.meta.viewType,
+            responseType,
             componentCount,
-            sourceIds: response.meta.sourceIds,
+            componentBudget: response.meta.componentBudget,
+            budgetExceeded: response.meta.budgetExceeded,
+            sourceIds: analysis?.sourceIds ?? response.meta.sourceIds,
             latencyMs: response.meta.latencyMs,
             totalTokens: response.meta.usage.totalTokens,
             repaired: response.meta.repaired,
             repairCount: response.meta.repairCount,
             notes: notes ?? null,
-            basis: basis ?? null,
+            basis: analysis?.basis ?? null,
             suggestions: suggestions.map((item) => item.statement),
           },
         });
@@ -524,7 +598,13 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
           try {
             const restored = makeProcessor(prior.messages, epoch, []);
             processor = restored.processor;
-            setRuntime({ processor: restored.processor, surface: restored.surface, stage, meta: prior.meta });
+            setRuntime({
+              processor: restored.processor,
+              surface: restored.surface,
+              stage,
+              meta: prior.meta,
+              analysis: prior.analysis,
+            });
           } catch {
             setRuntime(null);
           }
@@ -590,16 +670,13 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
   }
 
   function submitFeedback(verdict: AnalysisFeedback['verdict'], reason: string) {
-    if (!runtime) return;
+    const target = runtime?.meta.runId ?? answer?.runId;
+    if (!target) return;
     appendConversation({
       role: 'user',
       kind: 'message',
       text: `我对上一轮分析${verdict === 'agree' ? '同意' : verdict === 'partial' ? '部分同意' : '不同意'}${reason ? `：${reason}` : ''}`,
-      meta: {
-        feedback: verdict,
-        reason,
-        targetGenerationId: runtime.meta.runId,
-      },
+      meta: { feedback: verdict, reason, targetGenerationId: target },
     });
     setFeedbackSent(true);
   }
@@ -628,7 +705,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     );
   }
 
-  if (loading && !runtime) {
+  if (loading && !runtime && !answer) {
     return (
       <div className="tl-surface-card tl-surface-skeleton" aria-busy="true">
         <div className="tl-skeleton-line tl-skeleton-line--lg" />
@@ -637,7 +714,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
           <div className="tl-skeleton-block" />
           <div className="tl-skeleton-block" />
         </div>
-        <p className="tl-agent-loading-text">{mode === 'live' ? 'Live Agent 正在生成界面…' : '正在加载界面…'}</p>
+        <p className="tl-agent-loading-text">{mode === 'live' ? 'Live Agent 正在生成分析…' : '正在加载界面…'}</p>
       </div>
     );
   }
@@ -646,7 +723,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     return (
       <div className="tl-surface-card tl-fallback">
         <p className="tl-kicker">Agent 生成失败</p>
-        <h3>{error.code === 'LIVE_NOT_CONFIGURED' ? 'Live 尚未配置' : '这一版界面没有生成成功'}</h3>
+        <h3>{error.code === 'LIVE_NOT_CONFIGURED' ? 'Live 尚未配置' : '这一版生成没有成功'}</h3>
         <p>{error.message}</p>
         <div className="tl-inline-actions">
           <button type="button" className="tl-button tl-button--dark" onClick={() => setRetry((value) => value + 1)}>
@@ -661,14 +738,17 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
     );
   }
 
-  if (!runtime) return null;
+  if (!runtime && !answer) return null;
+
+  const currentAnalysis = runtime?.analysis ?? answer;
+  const canSwitch = Boolean(runtime && currentAnalysis?.responseType === 'visual');
 
   return (
     <div className="tl-surface-card">
       {error ? (
         <div className="tl-agent-error" role="alert">
           <div>
-            <strong>{error.code === 'LIVE_NOT_CONFIGURED' ? 'Live 未配置，已保留上一版界面' : 'Live 生成失败，已保留上一版界面'}</strong>
+            <strong>{error.code === 'LIVE_NOT_CONFIGURED' ? 'Live 未配置，已保留上一版界面' : '生成失败，已保留上一版界面'}</strong>
             <p>{error.message}</p>
           </div>
           <div className="tl-agent-error-actions">
@@ -678,24 +758,85 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
         </div>
       ) : null}
       {loading ? <div className="tl-agent-loading">正在请求 Agent…</div> : null}
-      <div className="tl-a2ui-surface" data-testid="a2ui-surface">
-        <MarkdownComponentContext.Provider value={PlainMarkdown}>
-          <A2uiSurface surface={runtime.surface} />
-        </MarkdownComponentContext.Provider>
-      </div>
-      <AgentMeta meta={runtime.meta} />
-      {suggestionsAdded > 0 ? (
-        <p className="tl-suggestions-note">
-          Agent 从本轮对话新增了 {suggestionsAdded} 条推测，可在顶部“AI 理解”中确认或否定。
-        </p>
+
+      {answer && runtime ? (
+        <div className="tl-answer-inline">
+          <p className="tl-kicker">直接回答</p>
+          <NarrativeView analysis={answer} onSwitchVisual={runtime ? () => setViewMode('visual') : undefined} />
+          <AgentMeta meta={answer.meta} />
+          <WhyPanel analysis={answer} meta={answer.meta} onFeedback={submitFeedback} feedbackSent={feedbackSent} />
+        </div>
       ) : null}
-      <WhyPanel
-        notes={runtime.notes}
-        basis={runtime.basis}
-        meta={runtime.meta}
-        onFeedback={submitFeedback}
-        feedbackSent={feedbackSent}
-      />
+
+      {answer && !runtime ? (
+        <>
+          <NarrativeView
+            analysis={answer}
+            onSwitchVisual={() => seedComposer(`请用可视化呈现：${workspace?.activeTask.narrative ?? ''}`)}
+          />
+          <AgentMeta meta={answer.meta} />
+          <WhyPanel analysis={answer} meta={answer.meta} onFeedback={submitFeedback} feedbackSent={feedbackSent} />
+        </>
+      ) : null}
+
+      {runtime ? (
+        <>
+          {canSwitch ? (
+            <div className="tl-analysis-tabs" role="tablist" aria-label="分析呈现方式">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'visual'}
+                className={viewMode === 'visual' ? 'is-active' : ''}
+                onClick={() => setViewMode('visual')}
+              >
+                可视化分析
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={viewMode === 'narrative'}
+                className={viewMode === 'narrative' ? 'is-active' : ''}
+                onClick={() => setViewMode('narrative')}
+              >
+                AI 解读
+              </button>
+            </div>
+          ) : null}
+          {viewMode === 'narrative' && currentAnalysis ? (
+            <NarrativeView
+              analysis={currentAnalysis}
+              onSwitchVisual={canSwitch ? () => setViewMode('visual') : undefined}
+            />
+          ) : (
+            <div className="tl-a2ui-surface" data-testid="a2ui-surface">
+              <MarkdownComponentContext.Provider value={PlainMarkdown}>
+                <A2uiSurface surface={runtime.surface} />
+              </MarkdownComponentContext.Provider>
+            </div>
+          )}
+          <AgentMeta meta={runtime.meta} />
+          {runtime.meta.budgetExceeded ? (
+            <p className="tl-budget-note">
+              本次内容略多（{runtime.meta.componentCount}/{runtime.meta.componentBudget} 组件）。已保留关键证据；可以用追问进一步收束。
+            </p>
+          ) : null}
+          {suggestionsAdded > 0 ? (
+            <p className="tl-suggestions-note">
+              Agent 从本轮对话新增了 {suggestionsAdded} 条推测，可在顶部“AI 理解”中确认或否定。
+            </p>
+          ) : null}
+          {currentAnalysis && !answer ? (
+            <WhyPanel
+              analysis={currentAnalysis}
+              meta={runtime.meta}
+              onFeedback={submitFeedback}
+              feedbackSent={feedbackSent}
+            />
+          ) : null}
+        </>
+      ) : null}
+
       {!liveConfigured && mode === 'live' ? (
         <p className="tl-meta-note">Live 未配置：服务端没有可用密钥。当前显示上一版安全界面。</p>
       ) : null}

@@ -1,7 +1,7 @@
 export const TASK_CONVERSATION_KEY = 'tessera.career-lab.task-conversation.v1';
 
 export type ConversationRole = 'user' | 'agent' | 'action' | 'system';
-export type ConversationKind = 'message' | 'intent' | 'action' | 'generation' | 'system';
+export type ConversationKind = 'message' | 'intent' | 'action' | 'generation' | 'answer' | 'system';
 
 export interface ConversationEvent {
   id: string;

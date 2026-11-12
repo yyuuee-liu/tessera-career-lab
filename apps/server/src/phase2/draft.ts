@@ -3,6 +3,9 @@ import {
   ACTION_WHITELIST,
   isActionName,
   type A2uiComponent,
+  type AnalysisDraft,
+  type AnalysisFact,
+  type AnalysisNarrativeSection,
   type SurfaceDraft,
   type SurfaceDraftViewType,
 } from '@tessera/protocol';
@@ -57,7 +60,8 @@ export type DraftValidationCode =
   | 'UNKNOWN_SOURCE'
   | 'INVALID_ACTION'
   | 'INVALID_BINDING'
-  | 'UNSAFE_CONTENT';
+  | 'UNSAFE_CONTENT'
+  | 'BUDGET_EXCEEDED';
 
 export class DraftError extends Error {
   readonly code: DraftValidationCode;
@@ -80,6 +84,187 @@ function stripFence(content: string): string {
   const trimmed = content.trim();
   if (!trimmed.startsWith('```')) return trimmed;
   return trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+}
+
+const analysisText = z.string().trim().min(1).max(1400);
+const analysisShort = z.string().trim().min(1).max(400);
+
+const analysisNarrativeSchema = z.object({
+  summary: analysisText,
+  sections: z
+    .array(
+      z.object({
+        heading: z.string().trim().min(1).max(80),
+        body: z.string().trim().min(1).max(900),
+      }),
+    )
+    .max(4),
+  nextSteps: z.array(analysisShort).max(4),
+});
+
+const analysisBasisSchema = z.object({
+  usedProfile: z.array(analysisShort).max(8),
+  usedUnderstanding: z.array(analysisShort).max(8),
+  assumptions: z.array(analysisShort).max(6),
+  unknowns: z.array(analysisShort).max(6),
+  sensitivity: z.array(analysisShort).max(6),
+});
+
+const analysisFactSchema = z.object({
+  statement: analysisShort,
+  sourceIds: z.array(z.string().min(1)).min(1).max(4),
+});
+
+const analysisVisualSchema = z.object({
+  viewType: z.enum(DRAFT_VIEW_TYPES),
+  components: z.array(draftComponentSchema).min(1).max(200),
+  dataModel: z.record(z.unknown()),
+  notes: z.string().max(1000).optional(),
+});
+
+export const analysisDraftSchema = z
+  .object({
+    responseType: z.enum(['visual', 'answer']),
+    title: z.string().trim().min(1).max(160),
+    conclusion: analysisText,
+    narrative: analysisNarrativeSchema,
+    facts: z.array(analysisFactSchema).max(8).default([]),
+    sourceIds: z.array(z.string().min(1)).max(8).default([]),
+    basis: analysisBasisSchema,
+    understandingSuggestions: z.array(understandingSuggestionSchema).max(3).optional(),
+    visual: analysisVisualSchema.optional(),
+  })
+  .strict();
+
+const legacySurfaceSchema = z
+  .object({
+    viewType: z.enum(DRAFT_VIEW_TYPES),
+    title: z.string().trim().min(1).max(160),
+    components: z.array(draftComponentSchema).min(1).max(200),
+    dataModel: z.record(z.unknown()),
+    sourceIds: z.array(z.string().min(1)).max(8).default([]),
+    notes: z.string().max(1000).optional(),
+    understandingSuggestions: z.array(understandingSuggestionSchema).max(3).optional(),
+    basis: analysisBasisSchema.partial().optional(),
+  })
+  .strict();
+
+function normalizeLegacyAnalysis(input: unknown): unknown {
+  if (!input || typeof input !== 'object') return input;
+  const value = input as Record<string, unknown>;
+  if ('responseType' in value) return value;
+  if (!('components' in value) || !('viewType' in value)) return value;
+  const legacy = legacySurfaceSchema.parse(value);
+  return {
+    responseType: 'visual',
+    title: legacy.title,
+    conclusion: legacy.notes ?? legacy.title,
+    narrative: {
+      summary: legacy.notes ?? `${legacy.title} 的可视化分析。`,
+      sections: [],
+      nextSteps: [],
+    },
+    facts: [],
+    sourceIds: legacy.sourceIds,
+    basis: {
+      usedProfile: [],
+      usedUnderstanding: [],
+      assumptions: [],
+      unknowns: [],
+      sensitivity: [],
+    },
+    understandingSuggestions: legacy.understandingSuggestions,
+    visual: {
+      viewType: legacy.viewType,
+      components: legacy.components,
+      dataModel: legacy.dataModel,
+      notes: legacy.notes,
+    },
+  };
+}
+
+function validateAnalysisText(value: string, issues: string[]): void {
+  const unsafe = /<script\b|javascript:|data:text\/html|\bon[a-z]+\s*=/i;
+  const salaryClaim = /(薪资|工资|年薪|月薪|薪酬|salary|compensation)[^。.;]{0,60}(?:\d+(?:\.\d+)?\s*(?:k|K|万|元|块|\/月|\/年)|[¥￥]\s*\d+)/i;
+  if (unsafe.test(value)) issues.push(`Unsafe string content detected: ${value.slice(0, 80)}`);
+  if (salaryClaim.test(value)) {
+    issues.push(`Salary claim is not allowed without a SalaryObservation: ${value.slice(0, 80)}`);
+  }
+}
+
+export interface ValidatedAnalysis {
+  analysis: AnalysisDraft;
+  visualDraft: SurfaceDraft | null;
+  componentCount: number;
+}
+
+export function validateAnalysisDraft(input: unknown, limits: DraftLimits): ValidatedAnalysis {
+  const normalized = normalizeLegacyAnalysis(input);
+  const parsed = analysisDraftSchema.safeParse(normalized);
+  if (!parsed.success) {
+    throw new DraftError(
+      'INVALID_DRAFT',
+      parsed.error.issues.slice(0, 8).map((issue) => `${issue.path.join('.')}: ${issue.message}`),
+    );
+  }
+  const draft = parsed.data;
+  const issues: string[] = [];
+
+  if (draft.responseType === 'answer' && draft.visual) {
+    issues.push('responseType=answer must not include a visual surface.');
+  }
+  if (draft.responseType === 'visual' && !draft.visual) {
+    issues.push('responseType=visual requires a visual surface.');
+  }
+
+  const knownSources = new Set<string>();
+  for (const sourceId of draft.sourceIds) {
+    if (!getSource(sourceId)) issues.push(`Unknown sourceId: ${sourceId}`);
+    else knownSources.add(sourceId);
+  }
+  for (const fact of draft.facts) {
+    for (const sourceId of fact.sourceIds) {
+      if (!getSource(sourceId)) issues.push(`Unknown sourceId in fact: ${sourceId}`);
+      else knownSources.add(sourceId);
+    }
+  }
+  validateAnalysisText(draft.title, issues);
+  validateAnalysisText(draft.conclusion, issues);
+  validateAnalysisText(draft.narrative.summary, issues);
+  for (const section of draft.narrative.sections) {
+    validateAnalysisText(section.heading, issues);
+    validateAnalysisText(section.body, issues);
+  }
+  for (const step of draft.narrative.nextSteps) validateAnalysisText(step, issues);
+  for (const fact of draft.facts) validateAnalysisText(fact.statement, issues);
+
+  let visualDraft: SurfaceDraft | null = null;
+  let componentCount = 0;
+  if (draft.visual) {
+    if (draft.visual.components.length > limits.maxComponents) {
+      issues.push(`Surface exceeds component budget: ${draft.visual.components.length} > ${limits.maxComponents}`);
+    }
+    visualDraft = {
+      viewType: draft.visual.viewType,
+      title: draft.title,
+      components: draft.visual.components,
+      dataModel: draft.visual.dataModel,
+      sourceIds: [...knownSources],
+      notes: draft.visual.notes ?? draft.conclusion,
+      understandingSuggestions: draft.understandingSuggestions,
+      basis: draft.basis,
+    };
+    componentCount = draft.visual.components.length;
+    try {
+      visualDraft = validateDraft(visualDraft, limits);
+    } catch (error) {
+      if (error instanceof DraftError) issues.push(...error.issues);
+      else throw error;
+    }
+  }
+
+  if (issues.length > 0) throw new DraftError('INVALID_DRAFT', issues);
+  return { analysis: draft, visualDraft, componentCount };
 }
 
 export function parseDraftJson(content: string): unknown {

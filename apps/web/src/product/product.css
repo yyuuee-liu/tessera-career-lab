@@ -3297,3 +3297,110 @@ a {
   color: var(--tl-muted);
   font-size: 0.76rem;
 }
+
+/* R2: unified AnalysisResult and dual rendering */
+.tl-analysis-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--tl-line-strong);
+  border-radius: 999px;
+  background: var(--tl-fog);
+  margin-bottom: 0.7rem;
+}
+
+.tl-analysis-tabs button {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tl-muted);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.tl-analysis-tabs button.is-active {
+  background: var(--tl-lime);
+  color: var(--tl-ink);
+}
+
+.tl-narrative-view {
+  padding: 0.2rem 0.1rem 0.4rem;
+}
+
+.tl-narrative-heading h2 {
+  margin: 0.15rem 0 0.3rem;
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  letter-spacing: -0.035em;
+}
+
+.tl-narrative-conclusion {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.tl-narrative-summary {
+  margin: 0 0 0.7rem;
+  color: var(--tl-muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.tl-narrative-section {
+  border-top: 1px solid var(--tl-line);
+  padding: 0.7rem 0;
+}
+
+.tl-narrative-section h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.78rem;
+}
+
+.tl-narrative-section p,
+.tl-narrative-section li {
+  color: var(--tl-muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.tl-narrative-section ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+.tl-fact-list {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.tl-fact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+}
+
+.tl-fact-list code {
+  border-radius: 4px;
+  background: var(--tl-fog);
+  padding: 0.08rem 0.3rem;
+  color: var(--tl-muted);
+  font-size: 0.58rem;
+}
+
+.tl-answer-inline {
+  border-bottom: 1px solid var(--tl-line);
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.4rem;
+}
+
+.tl-budget-note {
+  margin: 0.4rem 0 0;
+  border-left: 3px solid var(--tl-amber);
+  padding-left: 0.5rem;
+  color: #7a5410;
+  font-size: 0.66rem;
+}

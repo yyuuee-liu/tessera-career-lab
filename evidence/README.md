@@ -1,5 +1,19 @@
 # 运行证据
 
+## R2（AnalysisResult / 双模式）
+
+| 路径 | 内容 |
+|---|---|
+| `screenshots/r2/01-explore-visual.png` | Explore 可视化 |
+| `screenshots/r2/02-explore-narrative.png` | 同一分析 AI 解读 |
+| `screenshots/r2/03-short-answer.png` | 短追问直接回答，保留 Surface |
+| `screenshots/r2/04-compare-visual.png` | Compare 可视化 |
+| `screenshots/r2/05-compare-narrative.png` | Compare AI 解读 |
+| `r2-e2e.json` | R2 E2E（17 assertions，3 次 Live） |
+| `r2-live-runs.json` | R2 Live 延迟/token/组件/预算 |
+| `logs/e2e-r2.log` | R2 E2E 输出 |
+| `logs/typecheck-r2.log` / `test-r2.log` / `build-r2.log` | 全量检查 |
+
 ## R1（用户理解 / 澄清 / 反馈）
 
 | 路径 | 内容 |
@@ -18,7 +32,7 @@
 | `r1-clarify-state.json` | 澄清答案写入 Workspace 偏好的验证 |
 | `logs/e2e-r1.log` | R1 E2E 输出 |
 | `logs/typecheck-r1.log` | 类型检查 |
-| `logs/test-r1.log` | 48 个单测输出 |
+| `logs/test-r1.log` | 48 个单测输出（R1 时） |
 | `logs/build-r1.log` | 构建输出 |
 
 ## Phase 2B-UX（U1–U4）

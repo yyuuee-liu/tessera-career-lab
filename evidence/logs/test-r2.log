@@ -1,0 +1,69 @@
+$ pnpm -r --if-present test
+Scope: 7 of 8 workspace projects
+packages/career-data test$ vitest run
+packages/user-profile test$ vitest run
+packages/user-understanding test$ vitest run
+packages/career-data test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/career-data
+packages/user-profile test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/user-profile
+packages/user-understanding test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/user-understanding
+packages/user-understanding test:  ✓ test/understanding.test.ts (3 tests) 6ms
+packages/user-profile test:  ✓ test/profile.test.ts (4 tests) 6ms
+packages/user-understanding test:  Test Files  1 passed (1)
+packages/user-understanding test:       Tests  3 passed (3)
+packages/user-understanding test:    Start at  18:14:52
+packages/user-understanding test:    Duration  207ms (transform 72ms, setup 0ms, import 89ms, tests 6ms, environment 0ms)
+packages/user-profile test:  Test Files  1 passed (1)
+packages/user-profile test:       Tests  4 passed (4)
+packages/user-profile test:    Start at  18:14:52
+packages/user-profile test:    Duration  209ms (transform 65ms, setup 0ms, import 89ms, tests 6ms, environment 0ms)
+packages/user-profile test: Done
+packages/career-data test:  ✓ test/repository.test.ts (5 tests) 14ms
+packages/user-understanding test: Done
+packages/workspace-state test$ vitest run
+packages/career-data test:  Test Files  1 passed (1)
+packages/career-data test:       Tests  5 passed (5)
+packages/career-data test:    Start at  18:14:52
+packages/career-data test:    Duration  241ms (transform 95ms, setup 0ms, import 115ms, tests 14ms, environment 0ms)
+packages/career-data test: Done
+packages/workspace-state test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/packages/workspace-state
+packages/workspace-state test:  ✓ test/surface-sync.test.ts (9 tests) 6ms
+packages/workspace-state test:  ✓ test/phase1.test.ts (8 tests) 26ms
+packages/workspace-state test:  Test Files  2 passed (2)
+packages/workspace-state test:       Tests  17 passed (17)
+packages/workspace-state test:    Start at  18:14:52
+packages/workspace-state test:    Duration  209ms (transform 132ms, setup 0ms, import 167ms, tests 33ms, environment 0ms)
+packages/workspace-state test: Done
+apps/server test$ vitest run
+apps/server test:  RUN  v4.1.12 /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/server
+apps/server test: stderr | test/phase2a.test.ts
+apps/server test: Lit is in dev mode. Not recommended for production! See https://lit.dev/msg/dev-mode for more information.
+apps/server test: stdout | test/phase2a.test.ts > R2 AnalysisResult > returns a narrative-only answer without A2UI messages
+apps/server test: [agent] {"runId":"44b4514d-ed18-4168-b81c-7f89faa7f125","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":0,"usage":{"promptTokens":100,"completionTokens":50,"totalTokens":150},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0,"responseType":"answer","componentBudget":28,"budgetExceeded":false,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > R2 AnalysisResult > repairs an over-budget visual analysis once and preserves evidence
+apps/server test: [agent] {"runId":"19b96a10-2c39-4430-a278-cf82565417f8","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":[],"viewType":"profile","componentCount":24,"responseType":"visual","componentBudget":28,"budgetExceeded":false,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > R2 AnalysisResult > accepts over-budget output after one repair with an explicit warning, not evidence deletion
+apps/server test: [agent] {"runId":"527f9f6d-4414-4eac-8ca2-325ae87adab2","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":["Surface exceeds stage component budget: 30 > 28"],"viewType":"profile","componentCount":30,"responseType":"visual","componentBudget":28,"budgetExceeded":true,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > returns mock without calling a provider
+apps/server test: [agent] {"runId":"93e07420-fcec-46e9-b81e-f114d1635ac2","mode":"mock","model":"mock-deterministic","stage":"explore","status":"success","latencyMs":2,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":"custom","responseType":"visual","componentCount":62,"budgetExceeded":false}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > runs a live request and reports usage/latency/repair metadata
+apps/server test: [agent] {"runId":"7c5b3e9d-1565-483e-9489-de960debc40b","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":100,"completionTokens":50,"totalTokens":150},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":"profile","componentCount":4,"responseType":"visual","componentBudget":28,"budgetExceeded":false,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > repairs invalid JSON once and succeeds
+apps/server test: [agent] {"runId":"c2ed6911-f9f3-4c4c-a10b-5162fc58f870","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":2,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":[],"viewType":"profile","componentCount":4,"responseType":"visual","componentBudget":28,"budgetExceeded":false,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > repairs an invalid component structure once
+apps/server test: [agent] {"runId":"506e906e-8c3a-43dd-94f6-b63e62544498","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":[],"viewType":"profile","componentCount":4,"responseType":"visual","componentBudget":28,"budgetExceeded":false,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > does not leak the API key into the response
+apps/server test: [agent] {"runId":"1f139115-e1b0-4ba9-9f7c-4cf63a3ef5a0","mode":"live","model":"stub-model","stage":"explore","status":"success","latencyMs":1,"usage":{"promptTokens":100,"completionTokens":50,"totalTokens":150},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":"profile","componentCount":4,"responseType":"visual","componentBudget":28,"budgetExceeded":false,"finishReason":"stop"}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > fails explicitly after a failed repair
+apps/server test: [agent] {"runId":"c14b7a45-40ec-4b2d-8357-8e5240f33da3","mode":"live","model":"stub-model","stage":"explore","status":"error","errorCode":"REPAIR_FAILED","latencyMs":0,"usage":{"promptTokens":200,"completionTokens":100,"totalTokens":300},"repaired":true,"repairCount":1,"validationErrors":["responseType: Required","title: Required","conclusion: Required","narrative: Required","basis: Required"],"viewType":null,"componentCount":0}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > maps timeout and network errors without pretending success
+apps/server test: [agent] {"runId":"144e1590-1351-4475-b16b-c0b07fc68acb","mode":"live","model":"stub-model","stage":"explore","status":"error","errorCode":"LLM_TIMEOUT","latencyMs":0,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > maps timeout and network errors without pretending success
+apps/server test: [agent] {"runId":"5421c85b-161e-4abe-b31e-a08aaefa2a00","mode":"live","model":"stub-model","stage":"explore","status":"error","errorCode":"LLM_NETWORK_ERROR","latencyMs":0,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0}
+apps/server test: stdout | test/phase2a.test.ts > Phase 2A agent pipeline > returns LIVE_NOT_CONFIGURED when no key or provider is available
+apps/server test: [agent] {"runId":"9a29cc2a-10d5-42d2-84b5-fe028fb04d93","mode":"live","model":"deepseek-flash","stage":"explore","status":"error","errorCode":"LIVE_NOT_CONFIGURED","latencyMs":0,"usage":{"promptTokens":0,"completionTokens":0,"totalTokens":0},"repaired":false,"repairCount":0,"validationErrors":[],"viewType":null,"componentCount":0}
+apps/server test:  ✓ test/phase2a.test.ts (22 tests) 33ms
+apps/server test:  Test Files  1 passed (1)
+apps/server test:       Tests  22 passed (22)
+apps/server test:    Start at  18:14:53
+apps/server test:    Duration  447ms (transform 141ms, setup 0ms, import 320ms, tests 33ms, environment 0ms)
+apps/server test: Done

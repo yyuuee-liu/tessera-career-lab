@@ -14,6 +14,9 @@ export interface AgentRunLog {
   validationErrors: string[];
   viewType: string | null;
   componentCount: number;
+  responseType?: string;
+  componentBudget?: number;
+  budgetExceeded?: boolean;
   finishReason?: string | null;
 }
 

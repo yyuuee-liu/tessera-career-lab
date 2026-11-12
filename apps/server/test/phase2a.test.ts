@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createInitialWorkspace, type AgentTaskRequest, type SurfaceDraft } from '@tessera/protocol';
+import { createInitialWorkspace, type AgentTaskRequest, type AnalysisDraft, type SurfaceDraft } from '@tessera/protocol';
 import { createEmptyProfile, mergeProfile } from '@tessera/user-profile';
 import { buildAgentContext } from '../src/phase2/context';
 import {
@@ -13,7 +13,7 @@ import type { DeepSeekConfig } from '../src/phase2/env';
 import { runAgentTask } from '../src/phase2/agent';
 import { validateA2uiMessages } from '../src/phase2/catalog';
 import { compileDraft } from '../src/phase2/compiler';
-import { parseDraftJson, validateDraft } from '../src/phase2/draft';
+import { parseDraftJson, validateAnalysisDraft, validateDraft } from '../src/phase2/draft';
 
 const CONFIG: DeepSeekConfig = {
   apiKey: 'test-key',
@@ -82,6 +82,40 @@ function validDraft(overrides: Partial<SurfaceDraft> = {}): SurfaceDraft {
     },
     sourceIds: ['src-mock-phase1'],
     notes: 'Profile layout for a single-role task.',
+    ...overrides,
+  };
+}
+
+function validAnalysis(overrides: Partial<AnalysisDraft> = {}): AnalysisDraft {
+  return {
+    responseType: 'visual',
+    title: '技术美术分析',
+    conclusion: '技术美术需要工具与管线能力，是否继续取决于投入意愿。',
+    narrative: {
+      summary: '这是一个基于 Mock 示例的分析。',
+      sections: [{ heading: '能力', body: '着色器、DCC 与性能分析是核心。' }],
+      nextSteps: ['做一个管线小项目验证兴趣。'],
+    },
+    facts: [{ statement: '技术美术涉及管线与性能工作。', sourceIds: ['src-mock-phase1'] }],
+    sourceIds: ['src-mock-phase1'],
+    basis: {
+      usedProfile: ['品牌设计背景'],
+      usedUnderstanding: [],
+      assumptions: ['用户愿意投入学习'],
+      unknowns: ['真实薪资'],
+      sensitivity: ['若不愿补脚本，结论会改变'],
+    },
+    visual: {
+      viewType: 'profile',
+      components: [
+        { id: 'root', component: 'Column', children: ['title', 'summary', 'source'] },
+        { id: 'title', component: 'Text', text: { path: '/role/displayName' }, variant: 'h2' },
+        { id: 'summary', component: 'Text', text: { path: '/role/summary' }, variant: 'body' },
+        { id: 'source', component: 'EvidenceChip', label: 'Mock', sourceId: 'src-mock-phase1', status: 'unverified' },
+      ],
+      dataModel: { role: { displayName: '技术美术', summary: '管线与性能。' } },
+      notes: '先结论后证据。',
+    },
     ...overrides,
   };
 }
@@ -309,6 +343,58 @@ describe('R1 understanding context', () => {
     expect(context.profile?.goals.directions).toEqual(['AI 产品经理']);
     expect(context.clarifications[0].value).toBe('ai-pm');
     expect(context.feedback[0].verdict).toBe('disagree');
+  });
+});
+
+describe('R2 AnalysisResult', () => {
+  it('returns a narrative-only answer without A2UI messages', async () => {
+    const answer: AnalysisDraft = validAnalysis({ responseType: 'answer', visual: undefined });
+    const provider = new StubProvider([JSON.stringify(answer)]);
+    const response = await runAgentTask(request(), { provider, config: CONFIG });
+    expect(response.ok).toBe(true);
+    expect(response.responseType).toBe('answer');
+    expect(response.messages).toHaveLength(0);
+    expect(response.analysis?.narrative.summary).toContain('Mock');
+    expect(response.meta.componentCount).toBe(0);
+  });
+
+  it('repairs an over-budget visual analysis once and preserves evidence', async () => {
+    const components = (count: number) =>
+      Array.from({ length: count }, (_, index) => ({
+        id: index === 0 ? 'root' : `item-${index}`,
+        component: 'Text',
+        text: `item ${index}`,
+      }));
+    const over = validAnalysis();
+    over.visual = { viewType: 'profile', components: components(30), dataModel: {}, notes: 'over budget' };
+    const fits = validAnalysis();
+    fits.visual = { viewType: 'profile', components: components(24), dataModel: {}, notes: 'fits budget' };
+    const provider = new StubProvider([JSON.stringify(over), JSON.stringify(fits)]);
+    const response = await runAgentTask(request(), { provider, config: CONFIG });
+    expect(response.ok).toBe(true);
+    expect(response.meta.repaired).toBe(true);
+    expect(response.meta.repairCount).toBe(1);
+    expect(response.meta.componentCount).toBe(24);
+    expect(response.meta.componentBudget).toBe(28);
+    expect(response.meta.budgetExceeded).toBe(false);
+    expect(response.analysis?.visual?.sourceIds).toContain('src-mock-phase1');
+  });
+
+  it('accepts over-budget output after one repair with an explicit warning, not evidence deletion', async () => {
+    const components = Array.from({ length: 30 }, (_, index) => ({
+      id: index === 0 ? 'root' : `item-${index}`,
+      component: 'Text',
+      text: `item ${index}`,
+    }));
+    const over = validAnalysis();
+    over.visual = { viewType: 'profile', components, dataModel: {}, notes: 'still over budget' };
+    const provider = new StubProvider([JSON.stringify(over), JSON.stringify(over)]);
+    const response = await runAgentTask(request(), { provider, config: CONFIG });
+    expect(response.ok).toBe(true);
+    expect(response.meta.repaired).toBe(true);
+    expect(response.meta.componentCount).toBe(30);
+    expect(response.meta.budgetExceeded).toBe(true);
+    expect(response.meta.validationErrors.join(' ')).toContain('component budget');
   });
 });
 

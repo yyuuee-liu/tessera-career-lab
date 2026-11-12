@@ -29,6 +29,7 @@ function eventLabel(event: ConversationEvent): string {
   if (event.role === 'user') return '我';
   if (event.role === 'action') return '工作台操作';
   if (event.kind === 'generation') return 'Tessera 生成';
+  if (event.kind === 'answer') return 'Tessera 回答';
   if (event.kind === 'intent') return 'Tessera 理解';
   return 'Tessera';
 }

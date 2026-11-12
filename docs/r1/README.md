@@ -122,7 +122,7 @@ TaskConversation（当前任务）
 | 检查 | 结果 |
 |---|---|
 | `pnpm typecheck` | 7 个包通过 |
-| `pnpm test` | **48 tests passed**（understanding 3 + profile 4 + server 19 + workspace 17 + career 5） |
+| `pnpm test` | **51 tests passed**（server 22 + workspace 17 + career 5 + profile 4 + understanding 3） |
 | `pnpm build` | 成功 |
 | `pnpm e2e:r1` | **37 assertions passed**（含 2 次真实 Live） |
 | `pnpm e2e:phase2bux` | U1–U4 回归通过（47 assertions） |

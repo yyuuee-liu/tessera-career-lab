@@ -63,6 +63,7 @@ const intentRequestSchema = z.object({
 
 const agentTaskSchema = z.object({
   sessionId: z.string().min(1),
+  taskId: z.string().min(1).max(120).optional(),
   mode: z.enum(['mock', 'live']),
   stage: stageSchema,
   task: z.string().min(1).max(2000),

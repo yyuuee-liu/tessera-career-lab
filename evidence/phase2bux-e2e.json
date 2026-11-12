@@ -1,195 +1,195 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-12T09:01:40.087Z",
+  "generatedAt": "2026-11-12T10:09:23.827Z",
   "liveConfigured": true,
   "assertions": [
     {
       "message": "first visit has no focused role",
-      "at": "2026-11-12T09:01:01.986Z"
+      "at": "2026-11-12T10:08:38.676Z"
     },
     {
       "message": "first visit has no target role",
-      "at": "2026-11-12T09:01:01.986Z"
+      "at": "2026-11-12T10:08:38.676Z"
     },
     {
       "message": "first visit has no selected roles",
-      "at": "2026-11-12T09:01:01.986Z"
+      "at": "2026-11-12T10:08:38.676Z"
     },
     {
       "message": "first visit has no comparison roles",
-      "at": "2026-11-12T09:01:01.986Z"
+      "at": "2026-11-12T10:08:38.676Z"
     },
     {
       "message": "natural-language input is the primary home entry",
-      "at": "2026-11-12T09:01:02.002Z"
+      "at": "2026-11-12T10:08:38.692Z"
     },
     {
       "message": "home shows empty workspace state",
-      "at": "2026-11-12T09:01:02.005Z"
+      "at": "2026-11-12T10:08:38.695Z"
     },
     {
       "message": "profile is offered as an auxiliary action",
-      "at": "2026-11-12T09:01:02.006Z"
+      "at": "2026-11-12T10:08:38.697Z"
     },
     {
       "message": "onboarding opens as a sheet",
-      "at": "2026-11-12T09:01:02.708Z"
+      "at": "2026-11-12T10:08:39.326Z"
     },
     {
       "message": "onboarding stores a complete profile",
-      "at": "2026-11-12T09:01:04.727Z"
+      "at": "2026-11-12T10:08:41.270Z"
     },
     {
       "message": "profile keeps background separately",
-      "at": "2026-11-12T09:01:04.727Z"
+      "at": "2026-11-12T10:08:41.271Z"
     },
     {
       "message": "profile keeps future goals separately",
-      "at": "2026-11-12T09:01:04.727Z"
+      "at": "2026-11-12T10:08:41.271Z"
     },
     {
       "message": "home reflects the established profile",
-      "at": "2026-11-12T09:01:04.728Z"
+      "at": "2026-11-12T10:08:41.272Z"
     },
     {
       "message": "home shows profile goals",
-      "at": "2026-11-12T09:01:04.733Z"
+      "at": "2026-11-12T10:08:41.273Z"
     },
     {
       "message": "My Profile page opens",
-      "at": "2026-11-12T09:01:05.598Z"
+      "at": "2026-11-12T10:08:42.139Z"
     },
     {
       "message": "profile edit persists across reload",
-      "at": "2026-11-12T09:01:07.418Z"
+      "at": "2026-11-12T10:08:43.955Z"
     },
     {
       "message": "edited profile is visible after reload",
-      "at": "2026-11-12T09:01:07.430Z"
+      "at": "2026-11-12T10:08:43.967Z"
     },
     {
       "message": "Workspace has a primary Agent composer",
-      "at": "2026-11-12T09:01:08.701Z"
+      "at": "2026-11-12T10:08:45.238Z"
     },
     {
       "message": "old right-corner input is removed",
-      "at": "2026-11-12T09:01:08.703Z"
+      "at": "2026-11-12T10:08:45.239Z"
     },
     {
       "message": "Agent composer is visually primary",
-      "at": "2026-11-12T09:01:08.717Z"
+      "at": "2026-11-12T10:08:45.253Z"
     },
     {
       "message": "intent preview appears before generation",
-      "at": "2026-11-12T09:01:09.779Z"
+      "at": "2026-11-12T10:08:46.317Z"
     },
     {
       "message": "intent preview explains the stage",
-      "at": "2026-11-12T09:01:09.780Z"
+      "at": "2026-11-12T10:08:46.318Z"
     },
     {
       "message": "intent preview names the suggested role",
-      "at": "2026-11-12T09:01:09.781Z"
+      "at": "2026-11-12T10:08:46.320Z"
     },
     {
       "message": "A2UI surface renders after confirmation",
-      "at": "2026-11-12T09:01:11.529Z"
+      "at": "2026-11-12T10:08:47.908Z"
     },
     {
       "message": "Mock mode is explicit",
-      "at": "2026-11-12T09:01:11.540Z"
+      "at": "2026-11-12T10:08:47.910Z"
     },
     {
       "message": "task context shows conversation timeline",
-      "at": "2026-11-12T09:01:13.303Z"
+      "at": "2026-11-12T10:08:49.352Z"
     },
     {
       "message": "task context includes user message",
-      "at": "2026-11-12T09:01:13.303Z"
+      "at": "2026-11-12T10:08:49.352Z"
     },
     {
       "message": "task context includes A2UI action",
-      "at": "2026-11-12T09:01:13.303Z"
+      "at": "2026-11-12T10:08:49.352Z"
     },
     {
       "message": "task context includes generation event",
-      "at": "2026-11-12T09:01:13.303Z"
+      "at": "2026-11-12T10:08:49.352Z"
     },
     {
       "message": "task context shows profile/workspace usage",
-      "at": "2026-11-12T09:01:13.303Z"
+      "at": "2026-11-12T10:08:49.352Z"
     },
     {
       "message": "task context includes current profile",
-      "at": "2026-11-12T09:01:13.303Z"
+      "at": "2026-11-12T10:08:49.352Z"
     },
     {
       "message": "adjust task seeds the composer",
-      "at": "2026-11-12T09:01:14.468Z"
+      "at": "2026-11-12T10:08:50.387Z"
     },
     {
       "message": "follow-up chip creates a new intent preview",
-      "at": "2026-11-12T09:01:14.988Z"
+      "at": "2026-11-12T10:08:50.915Z"
     },
     {
       "message": "new task preserves comparison set",
-      "at": "2026-11-12T09:01:16.687Z"
+      "at": "2026-11-12T10:08:52.609Z"
     },
     {
       "message": "new task starts a fresh conversation",
-      "at": "2026-11-12T09:01:16.687Z"
+      "at": "2026-11-12T10:08:52.609Z"
     },
     {
       "message": "new workspace confirm explains profile preservation",
-      "at": "2026-11-12T09:01:17.290Z"
+      "at": "2026-11-12T10:08:53.217Z"
     },
     {
       "message": "new workspace clears role selections",
-      "at": "2026-11-12T09:01:18.113Z"
+      "at": "2026-11-12T10:08:54.055Z"
     },
     {
       "message": "new workspace clears comparison set",
-      "at": "2026-11-12T09:01:18.114Z"
+      "at": "2026-11-12T10:08:54.056Z"
     },
     {
       "message": "new workspace preserves My Profile",
-      "at": "2026-11-12T09:01:18.114Z"
+      "at": "2026-11-12T10:08:54.056Z"
     },
     {
       "message": "real Live call renders LIVE metadata",
-      "at": "2026-11-12T09:01:31.416Z"
+      "at": "2026-11-12T10:09:15.209Z"
     },
     {
       "message": "real Live metadata includes token usage",
-      "at": "2026-11-12T09:01:31.417Z"
+      "at": "2026-11-12T10:09:15.211Z"
     },
     {
       "message": "real Live metadata includes latency",
-      "at": "2026-11-12T09:01:31.417Z"
+      "at": "2026-11-12T10:09:15.211Z"
     },
     {
       "message": "task context records the Live generation",
-      "at": "2026-11-12T09:01:32.265Z"
+      "at": "2026-11-12T10:09:16.007Z"
     },
     {
       "message": "workspace has comparison data before clearing profile",
-      "at": "2026-11-12T09:01:35.581Z"
+      "at": "2026-11-12T10:09:19.323Z"
     },
     {
       "message": "clearing My Profile does not clear Workspace data",
-      "at": "2026-11-12T09:01:37.848Z"
+      "at": "2026-11-12T10:09:21.497Z"
     },
     {
       "message": "all onboarding steps can be skipped without creating a profile",
-      "at": "2026-11-12T09:01:39.789Z"
+      "at": "2026-11-12T10:09:23.516Z"
     },
     {
       "message": "no page errors",
-      "at": "2026-11-12T09:01:40.087Z"
+      "at": "2026-11-12T10:09:23.827Z"
     },
     {
       "message": "no console errors",
-      "at": "2026-11-12T09:01:40.087Z"
+      "at": "2026-11-12T10:09:23.827Z"
     }
   ],
   "screenshots": [
@@ -236,7 +236,7 @@
       "incomeImportance": ""
     },
     "completeness": "empty",
-    "updatedAt": "2026-11-12T09:01:36.249Z"
+    "updatedAt": "2026-11-12T10:09:19.993Z"
   },
   "finalWorkspace": {
     "schemaVersion": 2,
@@ -321,7 +321,7 @@
       "intent": "resume",
       "surfaceId": null,
       "narrative": "选择 2–4 个职业，把它们放在同一张桌上。",
-      "updatedAt": "2026-11-12T09:01:36.818Z"
+      "updatedAt": "2026-11-12T10:09:20.478Z"
     },
     "activeStage": "compare",
     "focusedRoleId": "technical-artist",
@@ -329,11 +329,11 @@
     "stageMeta": {
       "explore": {
         "builtFrom": "1hlp31w",
-        "lastVisitedAt": "2026-11-12T09:01:31.389Z"
+        "lastVisitedAt": "2026-11-12T10:09:15.179Z"
       },
       "compare": {
         "builtFrom": "1uetczc",
-        "lastVisitedAt": "2026-11-12T09:01:36.836Z"
+        "lastVisitedAt": "2026-11-12T10:09:20.492Z"
       },
       "decide": {
         "builtFrom": null,
@@ -344,7 +344,7 @@
         "lastVisitedAt": null
       }
     },
-    "updatedAt": "2026-11-12T09:01:36.836Z"
+    "updatedAt": "2026-11-12T10:09:20.492Z"
   },
   "consoleErrors": [],
   "pageErrors": []

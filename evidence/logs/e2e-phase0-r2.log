@@ -1,0 +1,31 @@
+✓ A2UI surface rendered
+✓ screenshot 01-initial-render.png
+✓ Data model two-way binding
+✓ screenshot 02-data-binding.png
+✓ Action round-trip
+✓ screenshot 03-action-roundtrip.png
+✓ Reload restore
+✓ screenshot 04-after-reload.png
+✓ v1.0 compatibility probe
+✓ screenshot 05-v1-probe.png
+
+E2E PASSED
+{
+  "screenshots": [
+    "evidence/screenshots/01-initial-render.png",
+    "evidence/screenshots/02-data-binding.png",
+    "evidence/screenshots/03-action-roundtrip.png",
+    "evidence/screenshots/04-after-reload.png",
+    "evidence/screenshots/05-v1-probe.png"
+  ],
+  "toolchain": {
+    "node": "v24.15.0",
+    "pnpm": "pnpm@11.28.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "react": "19.3.1",
+    "a2uiReact": "0.15.0",
+    "a2uiWebCore": "0.15.0",
+    "zod": "3.25.76"
+  }
+}

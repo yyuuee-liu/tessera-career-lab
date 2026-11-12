@@ -3,51 +3,51 @@
   "assertions": [
     {
       "message": "home distinguishes an existing workspace",
-      "at": "2026-11-12T06:28:46.001Z"
+      "at": "2026-11-12T10:17:14.480Z"
     },
     {
       "message": "home offers continue",
-      "at": "2026-11-12T06:28:46.007Z"
+      "at": "2026-11-12T10:17:14.488Z"
     },
     {
       "message": "home offers a new task that preserves the workspace",
-      "at": "2026-11-12T06:28:46.009Z"
+      "at": "2026-11-12T10:17:14.490Z"
     },
     {
       "message": "home offers a new workspace",
-      "at": "2026-11-12T06:28:46.011Z"
+      "at": "2026-11-12T10:17:14.492Z"
     },
     {
       "message": "home profile banner uses summary without leaking all fields",
-      "at": "2026-11-12T06:28:46.012Z"
+      "at": "2026-11-12T10:17:14.494Z"
     },
     {
       "message": "continue opens the workspace with the primary composer",
-      "at": "2026-11-12T06:28:47.346Z"
+      "at": "2026-11-12T10:17:15.844Z"
     },
     {
       "message": "task conversation has user, generation, and intent events",
-      "at": "2026-11-12T06:28:49.504Z"
+      "at": "2026-11-12T10:17:17.990Z"
     },
     {
       "message": "task conversation and state recover after reload",
-      "at": "2026-11-12T06:28:51.450Z"
+      "at": "2026-11-12T10:17:19.940Z"
     },
     {
       "message": "the original task message recovers after reload",
-      "at": "2026-11-12T06:28:51.450Z"
+      "at": "2026-11-12T10:17:19.941Z"
     },
     {
       "message": "profile context recovers after reload",
-      "at": "2026-11-12T06:28:51.450Z"
+      "at": "2026-11-12T10:17:19.941Z"
     },
     {
       "message": "workspace data recovers after reload",
-      "at": "2026-11-12T06:28:51.452Z"
+      "at": "2026-11-12T10:17:19.942Z"
     },
     {
       "message": "no page errors during recovery",
-      "at": "2026-11-12T06:28:51.938Z"
+      "at": "2026-11-12T10:17:20.411Z"
     }
   ],
   "screenshots": [

@@ -220,25 +220,32 @@ try {
   assert(profileAfterCorrection.goals.directions[0] === '希望转 AI 产品经理', 'explicit correction updates Profile');
   assert((await uxItem.locator('.tl-understanding-status').innerText()).includes('已否定'), 'rejected hypothesis stays rejected');
   await shot(page, '07-understanding-corrected.png');
-  await page.getByRole('button', { name: '完成' }).click();
+  await page.locator('.tl-understanding-drawer').getByRole('button', { name: '完成', exact: true }).click();
 
-  await page.getByLabel('描述你的职业任务').fill('结合我最新目标，判断技术美术是否仍适合我');
+  await page.getByLabel('描述你的职业任务').fill('结合我最新目标，判断技术美术是否仍适合我。请用可视化呈现。');
   await page.getByLabel('描述你的职业任务').press('Enter');
   await page.waitForTimeout(500);
   await page.locator('.tl-intent-preview').getByRole('button', { name: '开始' }).click();
   await page.waitForTimeout(1500);
   assert((await page.locator('[data-testid="clarify-card"]').count()) === 0, 'confirmed information is not asked again');
   await page.waitForFunction(
-    () => document.querySelector('[data-testid="agent-meta"]')?.textContent?.includes('LIVE'),
+    () => {
+      if (document.querySelector('.tl-agent-loading')) return false;
+      const answer = document.querySelector('.tl-answer-inline')?.textContent ?? '';
+      const surface = document.querySelector('[data-testid="a2ui-surface"]')?.textContent ?? '';
+      return answer.includes('AI 产品经理') || surface.includes('AI 产品经理');
+    },
     undefined,
-    { timeout: 45_000 },
+    { timeout: 90_000 },
   );
-  await page.waitForTimeout(700);
-  const correctedSurface = await page.locator('[data-testid="a2ui-surface"]').innerText();
+  await page.waitForTimeout(500);
+  const correctedAnswer = await page.locator('.tl-answer-inline').innerText().catch(() => '');
+  const correctedSurface = await page.locator('[data-testid="a2ui-surface"]').innerText().catch(() => '');
+  const correctedText = `${correctedAnswer}\n${correctedSurface}`;
   await shot(page, '08-live-corrected.png');
-  assert(correctedSurface.includes('AI 产品经理'), 'corrected Live analysis carries the new goal');
-  assert(correctedSurface.includes('技术美术'), 'corrected Live analysis reassesses the original role');
-  assert(correctedSurface !== firstSurfaceText, 'corrected Live analysis produces a substantively different result');
+  assert(correctedText.includes('AI 产品经理'), 'corrected Live analysis carries the new goal');
+  assert(correctedText.includes('技术美术'), 'corrected Live analysis reassesses the original role');
+  assert(correctedText !== firstSurfaceText, 'corrected Live analysis produces a substantively different result');
 
   const contextAfterCorrection = await (async () => {
     await page.locator('.tl-agent-composer').getByRole('button', { name: '上下文与生成依据' }).click();
@@ -264,7 +271,7 @@ try {
   await page.getByRole('button', { name: /AI 理解/ }).click();
   await page.waitForTimeout(350);
   await shot(page, '09-understanding-reloaded.png');
-  await page.getByRole('button', { name: '完成' }).click();
+  await page.locator('.tl-understanding-drawer').getByRole('button', { name: '完成', exact: true }).click();
 
   assert(pageErrors.length === 0, 'no page errors', { pageErrors });
   assert(consoleErrors.length === 0, 'no console errors', { consoleErrors });

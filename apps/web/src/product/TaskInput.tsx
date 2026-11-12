@@ -82,6 +82,7 @@ export function TaskInput({
     setPending(true);
     try {
       await previewTask(text);
+      setValue('');
     } finally {
       setPending(false);
     }

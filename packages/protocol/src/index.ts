@@ -653,6 +653,10 @@ export interface AgentRunMeta {
   model: string;
   stage: StageId;
   viewType: SurfaceDraftViewType | null;
+  responseType?: AnalysisResponseType;
+  componentCount?: number;
+  componentBudget?: number;
+  budgetExceeded?: boolean;
   latencyMs: number;
   usage: AgentUsage;
   repaired: boolean;
@@ -662,8 +666,81 @@ export interface AgentRunMeta {
   liveConfigured: boolean;
 }
 
+export type AnalysisResponseType = 'visual' | 'answer';
+
+export const STAGE_COMPONENT_BUDGET: Record<StageId, number> = {
+  explore: 28,
+  compare: 34,
+  decide: 30,
+  prepare: 24,
+};
+
+export interface AnalysisNarrativeSection {
+  heading: string;
+  body: string;
+}
+
+export interface AnalysisFact {
+  statement: string;
+  sourceIds: string[];
+}
+
+export interface AnalysisBasis {
+  usedProfile: string[];
+  usedUnderstanding: string[];
+  assumptions: string[];
+  unknowns: string[];
+  sensitivity: string[];
+}
+
+export interface AnalysisNarrative {
+  summary: string;
+  sections: AnalysisNarrativeSection[];
+  nextSteps: string[];
+}
+
+/**
+ * The single structured result shared by the visual and narrative views.
+ * The client never calls the model again when switching between them.
+ */
+export interface AnalysisResult {
+  runId: string;
+  taskId: string;
+  stage: StageId;
+  responseType: AnalysisResponseType;
+  title: string;
+  conclusion: string;
+  narrative: AnalysisNarrative;
+  facts: AnalysisFact[];
+  sourceIds: string[];
+  basis: AnalysisBasis;
+  visual?: SurfaceDraft;
+  understandingSuggestions?: UnderstandingSuggestion[];
+  meta: AgentRunMeta;
+  budgetExceeded?: boolean;
+}
+
+export interface AnalysisDraft {
+  responseType: AnalysisResponseType;
+  title: string;
+  conclusion: string;
+  narrative: AnalysisNarrative;
+  facts: AnalysisFact[];
+  sourceIds: string[];
+  basis: AnalysisBasis;
+  understandingSuggestions?: UnderstandingSuggestion[];
+  visual?: {
+    viewType: SurfaceDraftViewType;
+    components: A2uiComponent[];
+    dataModel: Record<string, unknown>;
+    notes?: string;
+  };
+}
+
 export interface AgentTaskRequest {
   sessionId: string;
+  /** Client task id, used to tie AnalysisResult to the conversation. */
+  taskId?: string;
   mode: AgentMode;
   stage: StageId;
   task: string;
@@ -707,6 +784,8 @@ export interface AgentTaskResponse {
   surfaceEpoch: number;
   messages: A2uiMessage[];
   meta: AgentRunMeta;
+  responseType?: AnalysisResponseType;
+  analysis?: AnalysisResult;
   /** Validated draft is included for local evidence/audit; never includes prompts or keys. */
   draft?: SurfaceDraft;
   error?: AgentTaskError;

@@ -1,0 +1,90 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-12T10:14:31.654Z",
+  "assertions": [
+    {
+      "message": "Live is configured",
+      "at": "2026-11-12T10:14:00.379Z"
+    },
+    {
+      "message": "visual analysis tab is present",
+      "at": "2026-11-12T10:14:13.073Z"
+    },
+    {
+      "message": "visual analysis rendered",
+      "at": "2026-11-12T10:14:13.077Z"
+    },
+    {
+      "message": "visual analysis exposes component count and budget",
+      "at": "2026-11-12T10:14:13.078Z"
+    },
+    {
+      "message": "AI narrative rendered",
+      "at": "2026-11-12T10:14:13.989Z"
+    },
+    {
+      "message": "switching to AI narrative makes zero additional model calls",
+      "at": "2026-11-12T10:14:13.989Z"
+    },
+    {
+      "message": "narrative keeps the same subject",
+      "at": "2026-11-12T10:14:13.989Z"
+    },
+    {
+      "message": "short follow-up shows a direct answer",
+      "at": "2026-11-12T10:14:19.511Z"
+    },
+    {
+      "message": "direct answer contains a substantive response",
+      "at": "2026-11-12T10:14:19.512Z"
+    },
+    {
+      "message": "short answer keeps the existing visual surface",
+      "at": "2026-11-12T10:14:19.513Z"
+    },
+    {
+      "message": "short answer uses its own model call",
+      "at": "2026-11-12T10:14:19.513Z"
+    },
+    {
+      "message": "compare visual includes both roles",
+      "at": "2026-11-12T10:14:30.545Z"
+    },
+    {
+      "message": "compare visual uses a Live call",
+      "at": "2026-11-12T10:14:30.546Z"
+    },
+    {
+      "message": "compare narrative uses the same two roles",
+      "at": "2026-11-12T10:14:31.297Z"
+    },
+    {
+      "message": "compare view switch makes zero additional model calls",
+      "at": "2026-11-12T10:14:31.297Z"
+    },
+    {
+      "message": "no page errors",
+      "at": "2026-11-12T10:14:31.654Z"
+    },
+    {
+      "message": "no console errors",
+      "at": "2026-11-12T10:14:31.654Z"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/r2/01-explore-visual.png",
+    "evidence/screenshots/r2/02-explore-narrative.png",
+    "evidence/screenshots/r2/03-short-answer.png",
+    "evidence/screenshots/r2/04-compare-visual.png",
+    "evidence/screenshots/r2/05-compare-narrative.png"
+  ],
+  "agentRequests": 3,
+  "visual": {
+    "componentCount": 27,
+    "budget": 28,
+    "meta": "LIVE\ndeepseek-flash\n10809 ms\n5763 tokens\n27 组件\n预算 28\nview: condition_decision\n可视化"
+  },
+  "compareMeta": "LIVE\ndeepseek-flash\n9987 ms\n6711 tokens\n32 组件\n预算 34\nview: skill_comparison\n可视化",
+  "consoleErrors": [],
+  "pageErrors": []
+}
