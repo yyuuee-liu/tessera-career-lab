@@ -1,4 +1,5 @@
 import type { StageId, WorkspaceState } from '@tessera/protocol';
+import { summarizeProfile, type ProfileSummary, type UserProfile } from '@tessera/user-profile';
 import {
   DATASET_META,
   getProfile,
@@ -16,6 +17,7 @@ export interface RecentAction {
 export interface AgentContext {
   stage: StageId;
   task: string;
+  profile: ProfileSummary | null;
   dataset: {
     datasetId: string;
     label: string;
@@ -60,6 +62,7 @@ export function buildAgentContext(input: {
   stage: StageId;
   task: string;
   workspace: WorkspaceState;
+  profile?: UserProfile | null;
   recentActions?: RecentAction[];
 }): AgentContext {
   const { stage, task, workspace } = input;
@@ -100,6 +103,7 @@ export function buildAgentContext(input: {
   return {
     stage,
     task,
+    profile: input.profile ? summarizeProfile(input.profile) : null,
     dataset: {
       datasetId: DATASET_META.datasetId,
       label: DATASET_META.label,

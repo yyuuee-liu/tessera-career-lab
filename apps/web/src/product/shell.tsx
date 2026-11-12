@@ -2,10 +2,12 @@ import type { StageId, WorkspaceState } from '@tessera/protocol';
 import { STAGES } from '@tessera/protocol';
 import { getStageView } from '@tessera/workspace-state';
 import { getRole } from '@tessera/career-data';
+import { useProfile } from './ProfileProvider';
 import { useWorkspace } from './workspace-context';
 
 export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
   const { pathname, workspace, dataset, mode, setMode, liveConfigured, navigateHome, navigateStage, navigate } = useWorkspace();
+  const { hasProfile } = useProfile();
   const hasWorkspace = Boolean(
     workspace &&
       (workspace.selectedRoleIds.length > 0 ||
@@ -49,10 +51,20 @@ export function TopBar({ onOpenWorkbench }: { onOpenWorkbench?: () => void }) {
       <div className="tl-topbar-actions">
         {pathname === '/workspace' && onOpenWorkbench ? (
           <button type="button" className="tl-button tl-button--dark" onClick={onOpenWorkbench}>
-            工作台摘要
+            <span className="tl-workbench-full">工作台摘要</span>
+            <span className="tl-workbench-short">工作台</span>
             {workspace ? <span className="tl-count">{workspace.selectedRoleIds.length}</span> : null}
           </button>
         ) : null}
+        <button
+          type="button"
+          className="tl-button tl-button--quiet tl-profile-link"
+          onClick={() => navigate('/profile')}
+          aria-label="My Profile"
+        >
+          <span className="tl-profile-link-full">My Profile{hasProfile ? '' : ' · 未完善'}</span>
+          <span className="tl-profile-link-short">档案</span>
+        </button>
         {pathname !== '/workspace' && hasWorkspace ? (
           <button
             type="button"

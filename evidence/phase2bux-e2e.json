@@ -1,0 +1,351 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-12T06:28:08.830Z",
+  "liveConfigured": true,
+  "assertions": [
+    {
+      "message": "first visit has no focused role",
+      "at": "2026-11-12T06:27:21.300Z"
+    },
+    {
+      "message": "first visit has no target role",
+      "at": "2026-11-12T06:27:21.301Z"
+    },
+    {
+      "message": "first visit has no selected roles",
+      "at": "2026-11-12T06:27:21.301Z"
+    },
+    {
+      "message": "first visit has no comparison roles",
+      "at": "2026-11-12T06:27:21.301Z"
+    },
+    {
+      "message": "natural-language input is the primary home entry",
+      "at": "2026-11-12T06:27:21.317Z"
+    },
+    {
+      "message": "home shows empty workspace state",
+      "at": "2026-11-12T06:27:21.321Z"
+    },
+    {
+      "message": "profile is offered as an auxiliary action",
+      "at": "2026-11-12T06:27:21.322Z"
+    },
+    {
+      "message": "onboarding opens as a sheet",
+      "at": "2026-11-12T06:27:21.956Z"
+    },
+    {
+      "message": "onboarding stores a complete profile",
+      "at": "2026-11-12T06:27:23.903Z"
+    },
+    {
+      "message": "profile keeps background separately",
+      "at": "2026-11-12T06:27:23.903Z"
+    },
+    {
+      "message": "profile keeps future goals separately",
+      "at": "2026-11-12T06:27:23.903Z"
+    },
+    {
+      "message": "home reflects the established profile",
+      "at": "2026-11-12T06:27:23.905Z"
+    },
+    {
+      "message": "home shows profile goals",
+      "at": "2026-11-12T06:27:23.906Z"
+    },
+    {
+      "message": "My Profile page opens",
+      "at": "2026-11-12T06:27:24.822Z"
+    },
+    {
+      "message": "profile edit persists across reload",
+      "at": "2026-11-12T06:27:26.656Z"
+    },
+    {
+      "message": "edited profile is visible after reload",
+      "at": "2026-11-12T06:27:26.670Z"
+    },
+    {
+      "message": "Workspace has a primary Agent composer",
+      "at": "2026-11-12T06:27:28.006Z"
+    },
+    {
+      "message": "old right-corner input is removed",
+      "at": "2026-11-12T06:27:28.008Z"
+    },
+    {
+      "message": "Agent composer is visually primary",
+      "at": "2026-11-12T06:27:28.024Z"
+    },
+    {
+      "message": "intent preview appears before generation",
+      "at": "2026-11-12T06:27:29.091Z"
+    },
+    {
+      "message": "intent preview explains the stage",
+      "at": "2026-11-12T06:27:29.093Z"
+    },
+    {
+      "message": "intent preview names the suggested role",
+      "at": "2026-11-12T06:27:29.094Z"
+    },
+    {
+      "message": "A2UI surface renders after confirmation",
+      "at": "2026-11-12T06:27:30.684Z"
+    },
+    {
+      "message": "Mock mode is explicit",
+      "at": "2026-11-12T06:27:30.685Z"
+    },
+    {
+      "message": "task context shows conversation timeline",
+      "at": "2026-11-12T06:27:32.148Z"
+    },
+    {
+      "message": "task context includes user message",
+      "at": "2026-11-12T06:27:32.148Z"
+    },
+    {
+      "message": "task context includes A2UI action",
+      "at": "2026-11-12T06:27:32.148Z"
+    },
+    {
+      "message": "task context includes generation event",
+      "at": "2026-11-12T06:27:32.148Z"
+    },
+    {
+      "message": "task context shows profile/workspace usage",
+      "at": "2026-11-12T06:27:32.148Z"
+    },
+    {
+      "message": "task context includes current profile",
+      "at": "2026-11-12T06:27:32.148Z"
+    },
+    {
+      "message": "adjust task seeds the composer",
+      "at": "2026-11-12T06:27:33.370Z"
+    },
+    {
+      "message": "follow-up chip creates a new intent preview",
+      "at": "2026-11-12T06:27:33.896Z"
+    },
+    {
+      "message": "new task preserves comparison set",
+      "at": "2026-11-12T06:27:35.675Z"
+    },
+    {
+      "message": "new task starts a fresh conversation",
+      "at": "2026-11-12T06:27:35.675Z"
+    },
+    {
+      "message": "new workspace confirm explains profile preservation",
+      "at": "2026-11-12T06:27:36.281Z"
+    },
+    {
+      "message": "new workspace clears role selections",
+      "at": "2026-11-12T06:27:37.122Z"
+    },
+    {
+      "message": "new workspace clears comparison set",
+      "at": "2026-11-12T06:27:37.122Z"
+    },
+    {
+      "message": "new workspace preserves My Profile",
+      "at": "2026-11-12T06:27:37.122Z"
+    },
+    {
+      "message": "real Live call renders LIVE metadata",
+      "at": "2026-11-12T06:28:00.433Z"
+    },
+    {
+      "message": "real Live metadata includes token usage",
+      "at": "2026-11-12T06:28:00.434Z"
+    },
+    {
+      "message": "real Live metadata includes latency",
+      "at": "2026-11-12T06:28:00.434Z"
+    },
+    {
+      "message": "task context records the Live generation",
+      "at": "2026-11-12T06:28:01.256Z"
+    },
+    {
+      "message": "workspace has comparison data before clearing profile",
+      "at": "2026-11-12T06:28:04.503Z"
+    },
+    {
+      "message": "clearing My Profile does not clear Workspace data",
+      "at": "2026-11-12T06:28:06.642Z"
+    },
+    {
+      "message": "all onboarding steps can be skipped without creating a profile",
+      "at": "2026-11-12T06:28:08.529Z"
+    },
+    {
+      "message": "no page errors",
+      "at": "2026-11-12T06:28:08.830Z"
+    },
+    {
+      "message": "no console errors",
+      "at": "2026-11-12T06:28:08.830Z"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/phase2bux/01-home-first-visit.png",
+    "evidence/screenshots/phase2bux/02-onboarding.png",
+    "evidence/screenshots/phase2bux/03-home-profile.png",
+    "evidence/screenshots/phase2bux/04-my-profile.png",
+    "evidence/screenshots/phase2bux/05-workspace-agent-composer.png",
+    "evidence/screenshots/phase2bux/06-intent-preview.png",
+    "evidence/screenshots/phase2bux/07-workspace-surface.png",
+    "evidence/screenshots/phase2bux/08-task-context.png",
+    "evidence/screenshots/phase2bux/09-new-task-vs-new-workspace.png",
+    "evidence/screenshots/phase2bux/10-new-workspace.png",
+    "evidence/screenshots/phase2bux/11-live-surface.png",
+    "evidence/screenshots/phase2bux/12-live-context.png",
+    "evidence/screenshots/phase2bux/13-profile-cleared-workspace-kept.png",
+    "evidence/screenshots/phase2bux/14-onboarding-skipped.png"
+  ],
+  "finalProfile": {
+    "schemaVersion": 1,
+    "currentStage": "",
+    "education": {
+      "level": "",
+      "field": ""
+    },
+    "background": {
+      "currentRole": "",
+      "experienceAreas": [],
+      "skills": []
+    },
+    "goals": {
+      "directions": [],
+      "targetRoleIds": [],
+      "uncertain": false
+    },
+    "location": {
+      "cities": [],
+      "remote": false
+    },
+    "preferences": {
+      "workStyle": "",
+      "contentFocus": "",
+      "learningInvestment": "",
+      "incomeImportance": ""
+    },
+    "completeness": "empty",
+    "updatedAt": "2026-11-12T06:28:05.173Z"
+  },
+  "finalWorkspace": {
+    "schemaVersion": 2,
+    "selectedRoleIds": [
+      "technical-artist"
+    ],
+    "comparisonRoleIds": [
+      "technical-artist"
+    ],
+    "comparisonDimensions": [
+      "responsibilities",
+      "skills"
+    ],
+    "preferences": {
+      "region": "",
+      "workStyle": "",
+      "contentFocus": "",
+      "learningInvestment": "",
+      "incomeImportance": "",
+      "unknowns": []
+    },
+    "constraints": {
+      "mustHave": [],
+      "avoid": []
+    },
+    "savedFindings": [],
+    "preparationItems": [
+      {
+        "id": "prep-technical-artist-skill-0",
+        "roleId": "technical-artist",
+        "label": "能力准备：着色器基础",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-technical-artist-skill-1",
+        "roleId": "technical-artist",
+        "label": "能力准备：DCC 工具链",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-technical-artist-skill-2",
+        "roleId": "technical-artist",
+        "label": "能力准备：性能分析",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "skill"
+      },
+      {
+        "id": "prep-technical-artist-deliverable-0",
+        "roleId": "technical-artist",
+        "label": "产出准备：管线工具",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "deliverable"
+      },
+      {
+        "id": "prep-technical-artist-deliverable-1",
+        "roleId": "technical-artist",
+        "label": "产出准备：性能分析报告",
+        "done": false,
+        "sourceIds": [
+          "src-mock-phase1"
+        ],
+        "group": "deliverable"
+      }
+    ],
+    "interviewAttempts": [],
+    "activeTask": {
+      "module": "compare",
+      "intent": "resume",
+      "surfaceId": null,
+      "narrative": "选择 2–4 个职业，把它们放在同一张桌上。",
+      "updatedAt": "2026-11-12T06:28:05.629Z"
+    },
+    "activeStage": "compare",
+    "focusedRoleId": "technical-artist",
+    "targetRoleId": null,
+    "stageMeta": {
+      "explore": {
+        "builtFrom": "1hlp31w",
+        "lastVisitedAt": "2026-11-12T06:28:00.408Z"
+      },
+      "compare": {
+        "builtFrom": "1uetczc",
+        "lastVisitedAt": "2026-11-12T06:28:05.639Z"
+      },
+      "decide": {
+        "builtFrom": null,
+        "lastVisitedAt": null
+      },
+      "prepare": {
+        "builtFrom": null,
+        "lastVisitedAt": null
+      }
+    },
+    "updatedAt": "2026-11-12T06:28:05.639Z"
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

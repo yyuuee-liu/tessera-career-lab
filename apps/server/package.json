@@ -13,6 +13,7 @@
     "@a2ui/web_core": "0.15.0",
     "@tessera/career-data": "workspace:*",
     "@tessera/protocol": "workspace:*",
+    "@tessera/user-profile": "workspace:*",
     "@tessera/workspace-state": "workspace:*",
     "express": "5.3.0",
     "zod": "3.25.76"

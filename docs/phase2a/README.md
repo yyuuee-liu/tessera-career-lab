@@ -97,7 +97,7 @@ apps/web/src/product/
 | 检查 | 结果 |
 |---|---|
 | `pnpm typecheck` | 5 个包通过 |
-| `pnpm test` | **39 tests passed**（career-data 5 + workspace-state 17 + server 17） |
+| `pnpm test` | **44 tests passed**（user-profile 4 + career-data 5 + workspace-state 17 + server 18） |
 | `pnpm build` | 成功；无 `DEEPSEEK_API_KEY` 进入 dist |
 | `pnpm e2e:phase2a` | **21 assertions passed**（真实 Live 分支） |
 | `pnpm e2e:phase1` | Phase 1 回归通过（43 assertions） |

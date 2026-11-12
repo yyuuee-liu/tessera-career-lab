@@ -344,3 +344,295 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 10:47:23 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
 10:47:23 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
 10:47:23 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+2:05:01 PM [vite] (client) hmr update /src/a2ui/catalog.tsx, /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/phase0/Phase0App.tsx
+2:05:01 PM [vite] (client) hmr invalidate /src/a2ui/catalog.tsx Could not Fast Refresh ("EvidenceChip" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:05:01 PM [vite] (client) hmr update /src/product/StageSurface.tsx, /src/phase0/Phase0App.tsx, /src/agent-preview.tsx
+2:05:01 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:05:01 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+2:05:01 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:05:01 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+2:05:02 PM [vite] http proxy error: /api/agent/task
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+2:05:02 PM [vite] http proxy error: /api/session?sessionId=63490a3e-aaef-4353-af47-6370a0c2e56b
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+2:07:24 PM [vite] (client) hmr update /src/product/ProductApp.tsx
+2:07:24 PM [vite] (client) hmr update /src/product/shell.tsx
+2:07:25 PM [vite] http proxy error: /api/agent/task
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+2:08:31 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+2:08:31 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:08:31 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+2:08:31 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:08:31 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+2:08:32 PM [vite] http proxy error: /api/session?sessionId=63490a3e-aaef-4353-af47-6370a0c2e56b
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+2:08:39 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+2:08:39 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:08:39 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx
+2:08:40 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:08:40 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+2:08:40 PM [vite] http proxy error: /api/session?sessionId=63490a3e-aaef-4353-af47-6370a0c2e56b
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+2:08:53 PM [vite] (client) hmr update /src/product/TaskInput.tsx
+2:09:01 PM [vite] (client) hmr update /src/product/WorkbenchDrawer.tsx
+2:09:11 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+2:09:29 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+2:09:47 PM [vite] (client) hmr update /src/product/HomePage.tsx
+2:10:08 PM [vite] (client) hmr update /src/product/product.css
+2:10:45 PM [vite] (client) hmr update /src/product/product.css
+2:10:51 PM [vite] (client) hmr update /src/product/HomePage.tsx
+2:10:51 PM [vite] (client) hmr update /src/product/product.css
+2:11:23 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+2:11:23 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+2:12:04 PM [vite] (client) hmr update /src/product/ProfilePage.tsx
+2:12:04 PM [vite] (client) hmr update /src/product/product.css
+2:13:25 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+2:15:14 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+2:15:17 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+2:16:14 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+2:16:14 PM [vite] (client) hmr update /src/product/TaskContextDrawer.tsx
+2:18:37 PM [vite] (client) hmr update /src/product/WorkbenchDrawer.tsx
+2:18:37 PM [vite] (client) hmr update /src/product/HomePage.tsx
+2:18:37 PM [vite] (client) hmr update /src/product/product.css
+2:18:37 PM [vite] Internal server error: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (233:12)
+
+  231 |               </button>
+  232 |             </div>
+> 233 |             <p className="tl-meta-note tl-workspace-action-note">
+      |             ^
+  234 |               新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |             </p>
+  236 |           )}
+  Plugin: vite:react-babel
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx:233:12
+  231 |                </button>
+  232 |              </div>
+  233 |              <p className="tl-meta-note tl-workspace-action-note">
+      |              ^
+  234 |                新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |              </p>
+      at constructor (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:368:19)
+      at TypeScriptParserMixin.raise (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:6630:19)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4763:18)
+      at TypeScriptParserMixin.jsxParseElement (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13663:39
+      at TypeScriptParserMixin.tryParse (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:6996:20)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13663:18)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7771:39
+      at TypeScriptParserMixin.allowInAnd (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7771:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8668:28)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13915:26)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8324:23)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4785:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13674:20)
+      at TypeScriptParserMixin.parseConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13490:27)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7863:17)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13674:20)
+      at TypeScriptParserMixin.parseExpressionBase (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7755:23)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7751:39
+      at TypeScriptParserMixin.allowInAnd (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9426:12)
+      at TypeScriptParserMixin.parseExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7751:17)
+      at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4653:31)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4732:36)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4719:32)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4719:32)
+      at TypeScriptParserMixin.jsxParseElement (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+2:18:45 PM [vite] (client) Pre-transform error: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (233:12)
+
+  231 |               </button>
+  232 |             </div>
+> 233 |             <p className="tl-meta-note tl-workspace-action-note">
+      |             ^
+  234 |               新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |             </p>
+  236 |           )}
+  Plugin: vite:react-babel
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx:233:12
+  231 |                </button>
+  232 |              </div>
+  233 |              <p className="tl-meta-note tl-workspace-action-note">
+      |              ^
+  234 |                新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |              </p>
+2:18:45 PM [vite] Internal server error: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (233:12)
+
+  231 |               </button>
+  232 |             </div>
+> 233 |             <p className="tl-meta-note tl-workspace-action-note">
+      |             ^
+  234 |               新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |             </p>
+  236 |           )}
+  Plugin: vite:react-babel
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx:233:12
+  231 |                </button>
+  232 |              </div>
+  233 |              <p className="tl-meta-note tl-workspace-action-note">
+      |              ^
+  234 |                新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |              </p>
+      at constructor (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:368:19)
+      at TypeScriptParserMixin.raise (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:6630:19)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4763:18)
+      at TypeScriptParserMixin.jsxParseElement (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13663:39
+      at TypeScriptParserMixin.tryParse (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:6996:20)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13663:18)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7771:39
+      at TypeScriptParserMixin.allowInAnd (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7771:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8668:28)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13915:26)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8324:23)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4785:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13674:20)
+      at TypeScriptParserMixin.parseConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13490:27)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7863:17)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13674:20)
+      at TypeScriptParserMixin.parseExpressionBase (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7755:23)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7751:39
+      at TypeScriptParserMixin.allowInAnd (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9426:12)
+      at TypeScriptParserMixin.parseExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7751:17)
+      at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4653:31)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4732:36)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4719:32)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4719:32)
+      at TypeScriptParserMixin.jsxParseElement (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+2:18:53 PM [vite] Internal server error: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (233:12)
+
+  231 |               </button>
+  232 |             </div>
+> 233 |             <p className="tl-meta-note tl-workspace-action-note">
+      |             ^
+  234 |               新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |             </p>
+  236 |           )}
+  Plugin: vite:react-babel
+  File: /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/apps/web/src/product/WorkbenchDrawer.tsx:233:12
+  231 |                </button>
+  232 |              </div>
+  233 |              <p className="tl-meta-note tl-workspace-action-note">
+      |              ^
+  234 |                新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+  235 |              </p>
+      at constructor (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:368:19)
+      at TypeScriptParserMixin.raise (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:6630:19)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4763:18)
+      at TypeScriptParserMixin.jsxParseElement (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13663:39
+      at TypeScriptParserMixin.tryParse (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:6996:20)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13663:18)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7771:39
+      at TypeScriptParserMixin.allowInAnd (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9426:12)
+      at TypeScriptParserMixin.parseMaybeAssignAllowIn (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7771:17)
+      at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9493:17)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8668:28)
+      at TypeScriptParserMixin.parseParenAndDistinguishExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13915:26)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8324:23)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4785:20)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13725:18)
+      at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7877:61)
+      at TypeScriptParserMixin.parseExprOps (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7882:23)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7859:23)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13674:20)
+      at TypeScriptParserMixin.parseConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13490:27)
+      at TypeScriptParserMixin.parseMaybeConditional (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7863:17)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7807:21)
+      at TypeScriptParserMixin.parseMaybeAssign (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:13674:20)
+      at TypeScriptParserMixin.parseExpressionBase (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7755:23)
+      at /Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7751:39
+      at TypeScriptParserMixin.allowInAnd (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:9426:12)
+      at TypeScriptParserMixin.parseExpression (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:7751:17)
+      at TypeScriptParserMixin.jsxParseExpressionContainer (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4653:31)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4732:36)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4719:32)
+      at TypeScriptParserMixin.jsxParseElementAt (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4719:32)
+      at TypeScriptParserMixin.jsxParseElement (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4770:17)
+      at TypeScriptParserMixin.parseExprAtom (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:4780:19)
+      at TypeScriptParserMixin.parseExprSubscripts (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8066:23)
+      at TypeScriptParserMixin.parseUpdate (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8051:21)
+      at TypeScriptParserMixin.parseMaybeUnary (/Users/mac/Documents/deepseek-harness/default-workspace/tessera-career-lab/node_modules/.pnpm/@babel+parser@7.29.13/node_modules/@babel/parser/lib/index.js:8031:23)
+2:19:11 PM [vite] (client) hmr update /src/product/WorkbenchDrawer.tsx
+2:21:56 PM [vite] (client) hmr update /src/product/shell.tsx
+2:21:56 PM [vite] (client) hmr update /src/product/product.css
+2:21:56 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:21:56 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+2:22:57 PM [vite] (client) hmr update /src/product/shell.tsx
+2:22:57 PM [vite] (client) hmr update /src/product/product.css
+2:22:57 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:22:57 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+2:23:20 PM [vite] (client) hmr update /src/product/product.css
+2:26:38 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+2:26:38 PM [vite] (client) hmr update /src/product/WorkspacePage.tsx
+2:26:38 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:26:38 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx
+2:27:13 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+2:27:13 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:27:13 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx
+2:27:13 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+2:27:13 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx

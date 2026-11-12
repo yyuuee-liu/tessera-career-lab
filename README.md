@@ -1,8 +1,8 @@
 # Tessera Career Lab
 
-> Phase 2A — DeepSeek Live Agent 基础（Mock 默认）。  
-> Phase 1 的单一 Career Workspace + 四阶段工作流保留。  
-> 状态：Phase 2A 实现完成；**真实 DeepSeek Live 已调用成功（本机 .env，未提交）**；未进入 Phase 2B。
+> Phase 2B-UX U1–U4 — 用户档案、首页首次体验、Agent 主入口、任务上下文。  
+> Phase 1 的单一 Career Workspace + 四阶段工作流保留；Phase 2A 的真实 Live 基础保留。  
+> 状态：U1–U4 完成，等待确认；**U5/U6 未开始**。
 
 Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare → Decide → Prepare**。  
 四个阶段不是四个平级页面，而是同一个 Workspace 里的任务视图；用户可以跳步、回溯、修改，不会因为前一步没“完成”而被锁住。
@@ -13,6 +13,7 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 - A2UI：负责职业档案、比较矩阵、偏好/决策分析、准备清单。
 - Phase 0 的 A2UI v0.9 链路、同步桥、测试与 `/phase0` 证据页保留。
 - Phase 2A：DeepSeek Provider、`/api/agent/task`、SurfaceDraft 校验/编译/一次修复、Mock/Live 切换与 last-good。
+- Phase 2B-UX U1–U4：独立 UserProfile、5 步可跳过建档、首页首次/历史状态、Workspace 主 Agent 输入、意图预览、TaskConversation 与生成依据。
 
 ## 快速启动
 
@@ -46,14 +47,17 @@ pnpm build
 pnpm e2e:phase0   # Phase 0 回归
 pnpm e2e:phase1   # Phase 1 回归（43 assertions）
 pnpm e2e:phase2a  # Phase 2A（21 assertions，真实 Live 分支）
+pnpm e2e:phase2bux # U1–U4（47 assertions，含真实 Live）
+pnpm e2e:phase2bux:recovery # 首页历史 + 刷新恢复（12 assertions）
 pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 
 ## 页面与交互
 
 ```text
-/                                  Home：定位 + 自然语言输入 + 四阶段 Bento 模块
-/workspace?stage=explore           Career Workspace：职业搜索 + A2UI 档案
+/                                  Home：自然语言主入口 + 轻量建档 + 四阶段 Bento 模块
+/profile                           My Profile：背景、目标、地点与默认偏好
+/workspace?stage=explore           Career Workspace：主 Agent 输入 + 职业搜索 + A2UI 档案
 /workspace?stage=compare           比较矩阵
 /workspace?stage=decide            偏好 + 决策分析
 /workspace?stage=prepare           目标职业 + 准备清单
@@ -93,12 +97,15 @@ Neo-Minimal Bento Dashboard：
 
 更多：`evidence/screenshots/phase1/`（含 390px 移动端）。
 
-Phase 2A 真实 Live Surface：
+Phase 2B-UX：
 
-![Live Surface](evidence/screenshots/phase2a/03-live-surface.png)
+![Home first visit](evidence/screenshots/phase2bux/01-home-first-visit.png)
+
+![Agent context](evidence/screenshots/phase2bux/08-task-context.png)
 
 ## 文档
 
+- [Phase 2B-UX U1–U4 交付说明](docs/phase2bux/README.md)
 - [Phase 2A 交付说明](docs/phase2a/README.md) · [DeepSeek API 核验](docs/phase2a/01-deepseek-api-verification.md)
 - [Phase 1 交付说明](docs/phase1/README.md)
 - [信息架构与用户旅程](docs/phase1/01-ia-and-journeys.md)
@@ -121,16 +128,18 @@ apps/
 packages/
   protocol/          A2UI 消息、Workspace v2、Intent、Action 合同
   workspace-state/   store、reducer、surface sync、stage、ActionQueue、测试
+  user-profile/      UserProfile schema、完整性、持久化、建档问题
   career-data/       Mock 职业目录 / 画像 / 来源 / repository
-docs/                Phase 0 / 1 / 2A 设计与验收
+docs/                Phase 0 / 1 / 2A / 2B-UX 设计与验收
 evidence/            截图、日志、原始 A2UI JSON
-scripts/             Phase 0 / 1 / 2A E2E + Live smoke
+scripts/             Phase 0 / 1 / 2A / 2B-UX E2E + Live smoke
 ```
 
 ## 范围声明
 
 - 职业内容是显式标注的 **Mock 示例**，不是真实职业研究结论；没有薪资数字。
 - 真实 DeepSeek Live 已完成调用；Key 只在本地 Git 忽略的 `.env`，不进入仓库/构建/日志。
+- Phase 2B-UX 本轮只做 U1–U4；组件预算、Compare 差异板、PreferenceEditor 与移动专项尚未开发。
 - Intent Router 仍是确定性 Mock；Phase 2B 才做 Compare 动态布局深度。
 - 没有账号、云同步、招聘爬虫、语音面试。
 - 单轮模拟面试、真实来源、深度比较留到 Phase 2/3。

@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { getRole } from '@tessera/career-data';
 import { useWorkspace } from './workspace-context';
 
 const EXAMPLES = [
@@ -8,16 +9,70 @@ const EXAMPLES = [
   '我该更看重创作内容还是收入？',
 ];
 
+const STAGE_LABELS: Record<string, string> = {
+  explore: '探索',
+  compare: '比较',
+  decide: '决策',
+  prepare: '准备',
+};
+
+function IntentPreview() {
+  const { pendingIntent, confirmPendingIntent, dismissPendingIntent } = useWorkspace();
+  if (!pendingIntent) return null;
+  const { intent } = pendingIntent;
+  const roleNames = (intent.roleIds ?? [])
+    .map((roleId) => getRole(roleId)?.displayName ?? roleId)
+    .slice(0, 4);
+  const isClarify = intent.kind === 'clarify';
+
+  return (
+    <div className="tl-intent-preview" aria-live="polite">
+      <div className="tl-intent-preview-main">
+        <span className="tl-intent-kicker">意图预览</span>
+        <strong>
+          {isClarify ? '还需要一点信息' : `将进入 ${STAGE_LABELS[intent.stage] ?? intent.stage}`}
+          {roleNames.length > 0 ? ` · ${roleNames.join(' / ')}` : ''}
+        </strong>
+        <p>
+          {isClarify
+            ? intent.clarification ?? '换一种说法，告诉我你想了解什么。'
+            : intent.narrative}
+        </p>
+        <span className="tl-intent-confidence">
+          {intent.confidence === 'high' ? '理解较明确' : '低置信度，可调整后开始'}
+        </span>
+      </div>
+      <div className="tl-intent-actions">
+        <button type="button" className="tl-button tl-button--quiet" onClick={dismissPendingIntent}>
+          {isClarify ? '重新描述' : '取消'}
+        </button>
+        {!isClarify ? (
+          <button type="button" className="tl-button tl-button--dark" onClick={confirmPendingIntent}>
+            开始
+          </button>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 export function TaskInput({
   variant = 'hero',
   autoFocus = false,
 }: {
-  variant?: 'hero' | 'compact';
+  variant?: 'hero' | 'workspace' | 'compact';
   autoFocus?: boolean;
 }) {
-  const { runIntent } = useWorkspace();
+  const { previewTask, composerSeed } = useWorkspace();
   const [value, setValue] = useState('');
   const [pending, setPending] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!composerSeed) return;
+    setValue(composerSeed.text);
+    inputRef.current?.focus();
+  }, [composerSeed]);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -26,8 +81,7 @@ export function TaskInput({
     if (!text) return;
     setPending(true);
     try {
-      await runIntent(text);
-      setValue('');
+      await previewTask(text);
     } finally {
       setPending(false);
     }
@@ -40,12 +94,15 @@ export function TaskInput({
           ✳
         </span>
         <input
+          ref={inputRef}
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder={
             variant === 'hero'
               ? '描述你想了解、比较、决定或准备的事情…'
-              : '告诉 Agent 下一步想做什么…'
+              : variant === 'workspace'
+                ? '告诉 Tessera 你想做什么，例如：只看共同点、我更适合哪个…'
+                : '告诉 Agent 下一步想做什么…'
           }
           aria-label="描述你的职业任务"
           autoFocus={autoFocus}
@@ -69,6 +126,7 @@ export function TaskInput({
           ))}
         </div>
       ) : null}
+      <IntentPreview />
     </form>
   );
 }

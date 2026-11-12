@@ -6,11 +6,13 @@ import { StageRail, TaskLine, ToastView, TopBar } from './shell';
 import { STAGE_COMPONENTS } from './stages';
 import { useWorkspace } from './workspace-context';
 import { WorkbenchDrawer } from './WorkbenchDrawer';
-import { TaskInput } from './TaskInput';
+import { AgentComposer } from './AgentComposer';
+import { TaskContextDrawer } from './TaskContextDrawer';
 
 export function WorkspacePage() {
-  const { workspace, store, stage, dispatchA2uiAction, navigateStage } = useWorkspace();
+  const { workspace, store, stage, dispatchA2uiAction, navigateStage, surfaceNonce } = useWorkspace();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [contextOpen, setContextOpen] = useState(false);
   const [surfaceEpoch, setSurfaceEpoch] = useState(0);
 
   const targetRoleId =
@@ -93,15 +95,19 @@ export function WorkspacePage() {
       <main className="tl-workspace-main">
         <div className="tl-workspace-head">
           <TaskLine />
-          <div className="tl-workspace-task-input">
-            <TaskInput variant="compact" />
+          <div className="tl-workspace-head-actions">
+            <button type="button" className="tl-button tl-button--quiet" onClick={() => setContextOpen(true)}>
+              上下文与依据
+            </button>
           </div>
         </div>
+
+        <AgentComposer onOpenContext={() => setContextOpen(true)} />
 
         <StageRail onSelect={(next) => navigateStage(next)} />
 
         <StageView
-          surfaceEpoch={surfaceEpoch}
+          surfaceEpoch={surfaceEpoch + surfaceNonce}
           onAction={handleAction}
           onBuilt={markBuilt}
           onRegenerate={regenerate}
@@ -116,6 +122,7 @@ export function WorkspacePage() {
       </main>
 
       <WorkbenchDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <TaskContextDrawer open={contextOpen} onClose={() => setContextOpen(false)} />
       <ToastView />
     </div>
   );

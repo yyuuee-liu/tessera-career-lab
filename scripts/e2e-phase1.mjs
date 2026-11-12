@@ -102,7 +102,7 @@ try {
   await page.goto(baseUrl, { waitUntil: 'networkidle' });
   await page.waitForTimeout(600);
   const homeText = await page.locator('body').innerText();
-  assert(homeText.includes('把职业选择'), 'home explains the product positioning');
+  assert(homeText.includes('你想了解什么职业'), 'home explains the product positioning');
   assert(homeText.includes('Mock 示例数据'), 'home labels the dataset as mock');
   assert((await page.locator('.tl-home-stage').count()) === 4, 'home exposes all four workflow stages');
   assert((await page.locator('.tl-stage-rail').count()) === 0, 'home has no four-page primary navigation');
@@ -112,6 +112,8 @@ try {
   // ------------------------------------------------------- explore workspace
   await page.getByLabel('描述你的职业任务').fill('了解技术美术');
   await page.getByRole('button', { name: '开始', exact: true }).click();
+  await page.waitForSelector('.tl-intent-preview');
+  await page.locator('.tl-intent-preview').getByRole('button', { name: '开始' }).click();
   await page.waitForFunction(() => location.pathname === '/workspace');
   await page.waitForSelector('[data-testid="a2ui-surface"]');
   await page.waitForTimeout(900);
@@ -322,6 +324,8 @@ try {
   await shot(mobilePage, '09-mobile-home.png');
   await mobilePage.getByLabel('描述你的职业任务').fill('比较技术美术和游戏策划');
   await mobilePage.getByRole('button', { name: '开始', exact: true }).click();
+  await mobilePage.waitForSelector('.tl-intent-preview');
+  await mobilePage.locator('.tl-intent-preview').getByRole('button', { name: '开始' }).click();
   await mobilePage.waitForTimeout(1600);
   const mobileWorkspaceOverflow = await mobilePage.evaluate(
     () => document.documentElement.scrollWidth - window.innerWidth,

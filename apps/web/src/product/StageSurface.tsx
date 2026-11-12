@@ -20,6 +20,7 @@ import {
 import { tesseraCatalog } from '../a2ui/catalog';
 import { AgentRequestError, requestAgentTask } from '../lib/api';
 import { useWorkspace } from './workspace-context';
+import { useProfile } from './ProfileProvider';
 
 interface StageSurfaceProps {
   stage: StageId;
@@ -49,6 +50,19 @@ interface SurfaceError {
 }
 
 const now = () => new Date().toISOString();
+
+const VIEW_LABELS: Record<string, string> = {
+  profile: '职业画像',
+  skill_comparison: '技能比较',
+  overlap: '共同与差异',
+  condition_decision: '条件决策',
+  agent_summary: '行动建议',
+  compare: '比较视图',
+  decision: '决策视图',
+  preparation: '准备清单',
+  guidance: '行动建议',
+  custom: '任务界面',
+};
 
 function bindingsFor(stage: StageId, store: WorkspaceStore): SurfaceBinding[] {
   const workspace = store.getState().workspace;
@@ -110,7 +124,8 @@ function AgentMeta({ meta }: { meta: AgentRunMeta }) {
 }
 
 export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuilt }: StageSurfaceProps) {
-  const { sessionId, store, workspace, mode, setMode, liveConfigured } = useWorkspace();
+  const { sessionId, store, workspace, mode, setMode, liveConfigured, appendConversation } = useWorkspace();
+  const { profile } = useProfile();
   const [runtime, setRuntime] = useState<SurfaceRuntime | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<SurfaceError | null>(null);
@@ -119,6 +134,8 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
   const builtRef = useRef(onBuilt);
   const lastGoodRef = useRef<LastGood | null>(null);
   const syncRef = useRef<SurfaceSyncHandle | null>(null);
+  const profileRef = useRef(profile);
+  profileRef.current = profile;
 
   actionRef.current = onAction;
   builtRef.current = onBuilt;
@@ -172,6 +189,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
       stage,
       task: snapshot.activeTask.narrative,
       workspace: snapshot,
+      profile: profileRef.current,
       surfaceEpoch: epoch,
     })
       .then((response) => {
@@ -196,6 +214,31 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
         };
         setLoading(false);
         builtRef.current?.(stage, fingerprint);
+        const componentCount = response.messages.reduce(
+          (count, message) =>
+            'updateComponents' in message ? count + message.updateComponents.components.length : count,
+          0,
+        );
+        const notes = response.draft?.notes?.trim();
+        appendConversation({
+          role: 'agent',
+          kind: 'generation',
+          text:
+            notes ||
+            `已生成${VIEW_LABELS[response.meta.viewType ?? ''] ?? '任务界面'}（${response.meta.mode === 'mock' ? 'Mock' : 'Live'}）。`,
+          meta: {
+            mode: response.meta.mode,
+            model: response.meta.model,
+            viewType: response.meta.viewType,
+            componentCount,
+            sourceIds: response.meta.sourceIds,
+            latencyMs: response.meta.latencyMs,
+            totalTokens: response.meta.usage.totalTokens,
+            repaired: response.meta.repaired,
+            repairCount: response.meta.repairCount,
+            notes: notes ?? null,
+          },
+        });
       })
       .catch((cause: unknown) => {
         if (cancelled) return;
@@ -230,7 +273,7 @@ export function StageSurface({ stage, surfaceEpoch, surfaceKey, onAction, onBuil
       syncRef.current = null;
       processor?.dispose();
     };
-  }, [sessionId, stage, surfaceEpoch, surfaceKey, mode, store, retry, workspace === null, makeProcessor]);
+  }, [sessionId, stage, surfaceEpoch, surfaceKey, mode, store, retry, workspace === null, makeProcessor, appendConversation]);
 
   useEffect(() => {
     if (!runtime || !store) return;

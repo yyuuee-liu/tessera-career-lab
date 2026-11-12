@@ -230,6 +230,17 @@ describe('SurfaceDraft validation and A2UI compilation', () => {
     ).toThrow(/too deep/);
   });
 
+  it('allows a factual statement that there are zero salary observations', () => {
+    expect(() =>
+      validateDraft(
+        validDraft({
+          components: [{ id: 'root', component: 'Text', text: '薪资观察数据：0 条，暂无资料。' }],
+        }),
+        { maxComponents: 80, maxDepth: 8 },
+      ),
+    ).not.toThrow();
+  });
+
   it('parses fenced JSON but rejects empty output', () => {
     expect(parseDraftJson('```json\n{"a":1}\n```')).toEqual({ a: 1 });
     expect(() => parseDraftJson('   ')).toThrow(/empty JSON/);

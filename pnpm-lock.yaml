@@ -29,6 +29,9 @@ importers:
       '@tessera/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
+      '@tessera/user-profile':
+        specifier: workspace:*
+        version: link:../../packages/user-profile
       '@tessera/workspace-state':
         specifier: workspace:*
         version: link:../../packages/workspace-state
@@ -66,6 +69,9 @@ importers:
       '@tessera/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
+      '@tessera/user-profile':
+        specifier: workspace:*
+        version: link:../../packages/user-profile
       '@tessera/workspace-state':
         specifier: workspace:*
         version: link:../../packages/workspace-state
@@ -102,7 +108,21 @@ importers:
         specifier: 4.1.12
         version: 4.1.12(@types/node@24.19.2)(vite@7.3.8(@types/node@24.19.2)(tsx@4.23.15))
 
-  packages/protocol: {}
+  packages/protocol:
+    dependencies:
+      '@tessera/user-profile':
+        specifier: workspace:*
+        version: link:../user-profile
+
+  packages/user-profile:
+    dependencies:
+      zod:
+        specifier: 3.25.76
+        version: 3.25.76
+    devDependencies:
+      vitest:
+        specifier: 4.1.12
+        version: 4.1.12(@types/node@24.19.2)(vite@7.3.8(@types/node@24.19.2)(tsx@4.23.15))
 
   packages/workspace-state:
     dependencies:

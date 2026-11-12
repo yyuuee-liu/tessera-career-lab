@@ -13,7 +13,8 @@ export function WorkbenchDrawer({ open, onClose }: { open: boolean; onClose(): v
     workspace,
     navigateStage,
     removeFromCompare,
-    resetWorkspace,
+    newTask,
+    newWorkspace,
     dataset,
     stage,
   } = useWorkspace();
@@ -191,20 +192,50 @@ export function WorkbenchDrawer({ open, onClose }: { open: boolean; onClose(): v
           </section>
         </div>
 
-        <div className="tl-drawer-footer">
-          <button
-            type="button"
-            className={`tl-button ${confirmReset ? 'tl-button--danger' : 'tl-button--quiet'}`}
-            onClick={() => {
-              if (!confirmReset) {
-                setConfirmReset(true);
-                return;
-              }
-              resetWorkspace();
-            }}
-          >
-            {confirmReset ? '确认清空本地工作台' : '重置工作台'}
-          </button>
+        <div className="tl-drawer-footer tl-drawer-footer--stacked">
+          {confirmReset ? (
+            <div className="tl-reset-confirm">
+              <strong>新建工作台会清空什么？</strong>
+              <p>职业选择、比较集合、任务偏好、决策依据、准备进度和当前对话都会清空；My Profile 会保留。</p>
+              <div className="tl-inline-actions">
+                <button type="button" className="tl-button tl-button--quiet" onClick={() => setConfirmReset(false)}>
+                  取消
+                </button>
+                <button
+                  type="button"
+                  className="tl-button tl-button--danger"
+                  onClick={() => {
+                    setConfirmReset(false);
+                    newWorkspace();
+                    onClose();
+                  }}
+                >
+                  清空并新建
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="tl-workspace-actions">
+                <button
+                  type="button"
+                  className="tl-button tl-button--quiet"
+                  onClick={() => {
+                    newTask();
+                    onClose();
+                  }}
+                >
+                  新任务（保留职业/偏好）
+                </button>
+                <button type="button" className="tl-text-button" onClick={() => setConfirmReset(true)}>
+                  新工作台（清空工作台）
+                </button>
+              </div>
+              <p className="tl-meta-note tl-workspace-action-note">
+                新任务只开启新对话，保留职业与偏好；新工作台会清空当前工作台的全部任务数据，但保留 My Profile。
+              </p>
+            </>
+          )}
           <button type="button" className="tl-button tl-button--dark" onClick={onClose}>
             关闭
           </button>

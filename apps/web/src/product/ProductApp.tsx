@@ -1,4 +1,7 @@
 import './product.css';
+import { ProfileProvider } from './ProfileProvider';
+import { OnboardingSheet } from './OnboardingSheet';
+import { ProfilePage } from './ProfilePage';
 import { HomePage } from './HomePage';
 import { WorkspacePage } from './WorkspacePage';
 import { TopBar } from './shell';
@@ -6,6 +9,14 @@ import { WorkspaceProvider, useWorkspace } from './workspace-context';
 
 function RouteView() {
   const { pathname } = useWorkspace();
+  if (pathname === '/profile') {
+    return (
+      <div className="tl-app">
+        <TopBar />
+        <ProfilePage />
+      </div>
+    );
+  }
   if (pathname === '/workspace') return <WorkspacePage />;
   return (
     <div className="tl-app">
@@ -18,7 +29,10 @@ function RouteView() {
 export default function ProductApp() {
   return (
     <WorkspaceProvider>
-      <RouteView />
+      <ProfileProvider>
+        <RouteView />
+        <OnboardingSheet />
+      </ProfileProvider>
     </WorkspaceProvider>
   );
 }

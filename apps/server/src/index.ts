@@ -10,6 +10,7 @@ import {
   type StageId,
 } from '@tessera/protocol';
 import { DATASET_META, listProfiles, listRoles } from '@tessera/career-data';
+import { userProfileSchema } from '@tessera/user-profile';
 import { executeAction } from './actions';
 import { DEMO_ROLE } from './data';
 import { createSession, getSession, listSessionCount } from './session';
@@ -61,6 +62,7 @@ const agentTaskSchema = z.object({
   stage: stageSchema,
   task: z.string().min(1).max(2000),
   workspace: z.unknown(),
+  profile: z.unknown().optional(),
   surfaceEpoch: z.number().int().nonnegative(),
   recentActions: z
     .array(
@@ -214,10 +216,25 @@ app.post('/api/agent/task', async (req, res) => {
 
   const workspace = migrateWorkspace(parsed.data.workspace);
   session.workspace = workspace;
+  let profile;
+  if (parsed.data.profile !== undefined) {
+    const parsedProfile = userProfileSchema.safeParse(parsed.data.profile);
+    if (!parsedProfile.success) {
+      res.status(400).json({
+        ok: false,
+        code: 'INVALID_PROFILE',
+        message: 'The profile envelope is malformed.',
+        issues: parsedProfile.error.issues,
+      });
+      return;
+    }
+    profile = parsedProfile.data;
+  }
   const request = {
     ...parsed.data,
     stage: parsed.data.stage as StageId,
     workspace,
+    profile,
   };
 
   console.log(

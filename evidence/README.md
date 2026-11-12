@@ -1,5 +1,37 @@
 # 运行证据
 
+## Phase 2B-UX（U1–U4）
+
+| 路径 | 内容 |
+|---|---|
+| `screenshots/phase2bux/01-home-first-visit.png` | 首次首页，无默认职业 |
+| `screenshots/phase2bux/02-onboarding.png` | 5 步建档 |
+| `screenshots/phase2bux/03-home-profile.png` | 已建档首页 |
+| `screenshots/phase2bux/04-my-profile.png` | My Profile |
+| `screenshots/phase2bux/05-workspace-agent-composer.png` | Workspace 主 Agent 输入 |
+| `screenshots/phase2bux/06-intent-preview.png` | 意图预览 |
+| `screenshots/phase2bux/07-workspace-surface.png` | 生成完成 |
+| `screenshots/phase2bux/08-task-context.png` | 对话 / action / 生成依据 |
+| `screenshots/phase2bux/09-new-task-vs-new-workspace.png` | 新任务 vs 新工作台 |
+| `screenshots/phase2bux/10-new-workspace.png` | 新工作台后 Profile 保留 |
+| `screenshots/phase2bux/11-live-surface.png` | 真实 Live 结果 |
+| `screenshots/phase2bux/12-live-context.png` | 真实 Live 生成依据 |
+| `screenshots/phase2bux/13-profile-cleared-workspace-kept.png` | Profile 清空、Workspace 保留 |
+| `screenshots/phase2bux/14-onboarding-skipped.png` | 全部跳过建档 |
+| `screenshots/phase2bux/15-home-with-history.png` | 有历史首页 |
+| `screenshots/phase2bux/16-task-context-reloaded.png` | 刷新恢复 |
+| `screenshots/phase2bux/17-mobile-workspace.png` | 390px 基础可用性 |
+| `phase2bux-e2e.json` | U1–U4 E2E（47 assertions） |
+| `phase2bux-recovery.json` | 历史首页与刷新恢复（12 assertions） |
+| `phase2bux-agent-runs.json` | 真实 Live 结构化日志 |
+| `logs/typecheck-phase2bux.log` | 类型检查 |
+| `logs/test-phase2bux.log` | 44 个单测输出 |
+| `logs/build-phase2bux.log` | 构建输出 |
+| `logs/e2e-phase2bux.log` | U1–U4 E2E 输出 |
+| `logs/e2e-phase2bux-recovery.log` | 首页历史 + 刷新恢复输出 |
+| `logs/e2e-phase1-phase2bux.log` | Phase 1 回归 |
+| `logs/e2e-phase0-phase2bux.log` | Phase 0 回归 |
+
 ## Phase 2A（DeepSeek Live 基础）
 
 | 路径 | 内容 |

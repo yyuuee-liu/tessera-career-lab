@@ -1,0 +1,23 @@
+✓ home distinguishes an existing workspace
+✓ home offers continue
+✓ home offers a new task that preserves the workspace
+✓ home offers a new workspace
+✓ home profile banner uses summary without leaking all fields
+✓ screenshot 15-home-with-history.png
+✓ continue opens the workspace with the primary composer
+✓ task conversation has user, generation, and intent events
+✓ task conversation and state recover after reload
+✓ the original task message recovers after reload
+✓ profile context recovers after reload
+✓ workspace data recovers after reload
+✓ screenshot 16-task-context-reloaded.png
+✓ no page errors during recovery
+
+RECOVERY E2E PASSED
+{
+  "assertions": 12,
+  "screenshots": [
+    "evidence/screenshots/phase2bux/15-home-with-history.png",
+    "evidence/screenshots/phase2bux/16-task-context-reloaded.png"
+  ]
+}

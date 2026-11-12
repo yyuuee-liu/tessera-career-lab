@@ -9,6 +9,7 @@ import {
 } from 'react';
 import type { ActionPayload } from '@a2ui/web_core/v0_9';
 import {
+  createInitialWorkspace,
   isActionName,
   isStageId,
   migrateWorkspace,
@@ -34,6 +35,14 @@ import {
   type DatasetMeta,
   type SessionResponse,
 } from '../lib/api';
+import {
+  appendConversationEvent,
+  createTaskConversation,
+  loadTaskConversation,
+  saveTaskConversation,
+  type ConversationEvent,
+  type TaskConversation,
+} from './task-conversation';
 
 const SESSION_STORAGE_KEY = 'tessera.career-lab.session.v1';
 const MODE_STORAGE_KEY = 'tessera.career-lab.mode.v1';
@@ -69,9 +78,19 @@ export interface WorkspaceContextValue {
   setTargetRole(roleId: string): void;
   setDimensions(dimensions: string[]): void;
   updatePreference(key: string, value: string): void;
-  runIntent(text: string): Promise<RoutedIntent | null>;
+  previewTask(text: string): Promise<RoutedIntent | null>;
+  confirmPendingIntent(): void;
+  dismissPendingIntent(): void;
+  pendingIntent: { text: string; intent: RoutedIntent } | null;
+  surfaceNonce: number;
+  conversation: TaskConversation;
+  appendConversation(event: Omit<ConversationEvent, 'id' | 'at'> & { at?: string }): void;
+  clearConversation(): void;
+  newTask(): void;
+  newWorkspace(): void;
+  composerSeed: { id: string; text: string } | null;
+  seedComposer(text: string): void;
   dispatchA2uiAction(action: ActionPayload, surfaceEpoch: number): Promise<void>;
-  resetWorkspace(): void;
 }
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
@@ -137,6 +156,31 @@ function withStageNarrative(
   };
 }
 
+function actionLabelForConversation(name: string, context: Record<string, unknown>): string {
+  const roleId = typeof context.roleId === 'string' ? context.roleId : null;
+  const roleName = roleId ? getRole(roleId)?.displayName ?? roleId : null;
+  switch (name) {
+    case 'select_role':
+      return roleName ? `查看了 ${roleName}` : '选择了一个职业';
+    case 'add_to_compare':
+      return roleName ? `把 ${roleName} 加入比较` : '加入比较';
+    case 'remove_from_compare':
+      return roleName ? `把 ${roleName} 移出比较` : '移出比较';
+    case 'set_target_role':
+      return roleName ? `把 ${roleName} 设为目标职业` : '设置目标职业';
+    case 'change_dimension':
+      return '调整了比较维度';
+    case 'update_preference':
+      return '调整了职业偏好';
+    case 'save_decision_note':
+      return '保存了一条决策依据';
+    case 'navigate_stage':
+      return `进入 ${String(context.stage ?? '下一个')} 阶段`;
+    default:
+      return `执行操作：${name}`;
+  }
+}
+
 function routeStage(pathname: string): StageId | null {
   if (pathname !== '/workspace') return null;
   const stage = new URLSearchParams(window.location.search).get('stage');
@@ -157,6 +201,12 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<AgentMode>(() =>
     localStorage.getItem(MODE_STORAGE_KEY) === 'live' ? 'live' : 'mock',
   );
+  const [pendingIntent, setPendingIntent] = useState<{ text: string; intent: RoutedIntent } | null>(null);
+  const [conversation, setConversation] = useState<TaskConversation>(
+    () => loadTaskConversation(localStorage) ?? createTaskConversation(),
+  );
+  const [composerSeed, setComposerSeed] = useState<{ id: string; text: string } | null>(null);
+  const [surfaceNonce, setSurfaceNonce] = useState(0);
   const actionQueueRef = useRef(new ActionQueue());
   const storeRef = useRef<WorkspaceStore | null>(null);
 
@@ -202,6 +252,10 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem(MODE_STORAGE_KEY, mode);
   }, [mode]);
+
+  useEffect(() => {
+    saveTaskConversation(localStorage, conversation);
+  }, [conversation]);
 
   useEffect(() => {
     if (boot && !boot.session.liveConfigured) {
@@ -342,6 +396,17 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const appendConversation = useCallback(
+    (event: Omit<ConversationEvent, 'id' | 'at'> & { at?: string }) => {
+      setConversation((current) => appendConversationEvent(current, event));
+    },
+    [],
+  );
+
+  const clearConversation = useCallback(() => {
+    setConversation(createTaskConversation());
+  }, []);
+
   const applyIntent = useCallback(
     (intent: RoutedIntent) => {
       const store = storeRef.current;
@@ -360,7 +425,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [navigateStage, showToast],
   );
 
-  const runIntent = useCallback(
+  const previewTask = useCallback(
     async (text: string) => {
       const store = storeRef.current;
       if (!store || !sessionId) return null;
@@ -370,16 +435,93 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
           text,
           workspace: store.getState().workspace,
         });
-        const intent = response.intent;
-        applyIntent(intent);
-        return intent;
+        setPendingIntent({ text, intent: response.intent });
+        return response.intent;
       } catch (cause) {
         showToast(cause instanceof Error ? cause.message : '没有理解这个任务。', 'warning');
         return null;
       }
     },
-    [applyIntent, sessionId, showToast],
+    [sessionId, showToast],
   );
+
+  const dismissPendingIntent = useCallback(() => setPendingIntent(null), []);
+
+  const confirmPendingIntent = useCallback(() => {
+    if (!pendingIntent) return;
+    const { text, intent } = pendingIntent;
+    setPendingIntent(null);
+    setComposerSeed(null);
+
+    if (intent.kind === 'clarify') {
+      appendConversation({
+        role: 'agent',
+        kind: 'message',
+        text: intent.clarification ?? '需要更多信息才能开始。',
+        meta: { confidence: intent.confidence },
+      });
+      showToast(intent.clarification ?? '需要更多信息才能开始。', 'warning');
+      return;
+    }
+
+    appendConversation({ role: 'user', kind: 'message', text });
+    appendConversation({
+      role: 'agent',
+      kind: 'intent',
+      text: intent.narrative,
+      meta: {
+        stage: intent.stage,
+        kind: intent.kind,
+        roleIds: intent.roleIds ?? [],
+        confidence: intent.confidence,
+      },
+    });
+    applyIntent(intent);
+    setSurfaceNonce((value) => value + 1);
+  }, [appendConversation, applyIntent, pendingIntent, showToast]);
+
+  const seedComposer = useCallback((text: string) => {
+    setComposerSeed({ id: toastId(), text });
+  }, []);
+
+  const newTask = useCallback(() => {
+    const store = storeRef.current;
+    if (!store) return;
+    const current = store.getState().workspace;
+    store.getState().mutate(
+      (workspace) => ({
+        ...workspace,
+        activeTask: {
+          ...workspace.activeTask,
+          intent: 'new_task',
+          surfaceId: null,
+          narrative: '新任务：描述你想了解、比较或准备的下一步。',
+          updatedAt: now(),
+        },
+        updatedAt: now(),
+      }),
+      { origin: 'app-shell', reason: 'new-task' },
+    );
+    clearConversation();
+    setPendingIntent(null);
+    navigate(`/workspace?stage=${current.activeStage}`);
+    showToast('已开始新任务；职业、比较集合和偏好都保留了。', 'success');
+  }, [clearConversation, navigate, showToast]);
+
+  const newWorkspace = useCallback(() => {
+    const store = storeRef.current;
+    if (!store) return;
+    store.getState().reset(createInitialWorkspace(now()), {
+      origin: 'app-shell',
+      reason: 'new-workspace',
+    });
+    clearConversation();
+    setPendingIntent(null);
+    setComposerSeed(null);
+    setSurfaceNonce((value) => value + 1);
+    navigate('/workspace?stage=explore');
+    showToast('已创建新工作台；My Profile 保留，旧工作台数据已清空。', 'warning');
+  }, [clearConversation, navigate, showToast]);
 
   const dispatchA2uiAction = useCallback(
     async (action: ActionPayload, surfaceEpoch: number) => {
@@ -411,6 +553,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         }
       }
 
+      appendConversation({
+        role: 'action',
+        kind: 'action',
+        text: actionLabelForConversation(actionName, action.context),
+        meta: { name: actionName, context: action.context },
+      });
+
       await actionQueueRef.current.enqueue(async () => {
         try {
           const response = await sendAction({
@@ -439,12 +588,6 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [boot?.session.sessionId, navigateStage, showToast],
   );
 
-  const resetWorkspace = useCallback(() => {
-    localStorage.removeItem(WORKSPACE_STORAGE_KEY);
-    localStorage.removeItem(SESSION_STORAGE_KEY);
-    window.location.href = '/';
-  }, []);
-
   return (
     <WorkspaceContext.Provider
       value={{
@@ -472,9 +615,19 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setTargetRole,
         setDimensions,
         updatePreference,
-        runIntent,
+        previewTask,
+        confirmPendingIntent,
+        dismissPendingIntent,
+        pendingIntent,
+        surfaceNonce,
+        conversation,
+        appendConversation,
+        clearConversation,
+        newTask,
+        newWorkspace,
+        composerSeed,
+        seedComposer,
         dispatchA2uiAction,
-        resetWorkspace,
       }}
     >
       {children}

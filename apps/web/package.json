@@ -13,6 +13,7 @@
     "@a2ui/web_core": "0.15.0",
     "@tessera/career-data": "workspace:*",
     "@tessera/protocol": "workspace:*",
+    "@tessera/user-profile": "workspace:*",
     "@tessera/workspace-state": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1",

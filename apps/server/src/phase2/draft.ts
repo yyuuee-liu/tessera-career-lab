@@ -144,7 +144,7 @@ function collectSourceIds(draft: SurfaceDraft): string[] {
 
 function validateUnsafeStrings(draft: SurfaceDraft, issues: string[]): void {
   const unsafe = /<script\b|javascript:|data:text\/html|\bon[a-z]+\s*=/i;
-  const salaryClaim = /(薪资|工资|年薪|月薪|薪酬|salary|compensation)[^。.;]{0,60}(\d|万|k|K)/i;
+  const salaryClaim = /(薪资|工资|年薪|月薪|薪酬|salary|compensation)[^。.;]{0,60}(?:\d+(?:\.\d+)?\s*(?:k|K|万|元|块|\/月|\/年)|[¥￥]\s*\d+)/i;
   walk(draft, (value) => {
     if (typeof value !== 'string') return;
     if (unsafe.test(value)) {

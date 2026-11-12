@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "assertions": [
+    {
+      "message": "home distinguishes an existing workspace",
+      "at": "2026-11-12T06:28:46.001Z"
+    },
+    {
+      "message": "home offers continue",
+      "at": "2026-11-12T06:28:46.007Z"
+    },
+    {
+      "message": "home offers a new task that preserves the workspace",
+      "at": "2026-11-12T06:28:46.009Z"
+    },
+    {
+      "message": "home offers a new workspace",
+      "at": "2026-11-12T06:28:46.011Z"
+    },
+    {
+      "message": "home profile banner uses summary without leaking all fields",
+      "at": "2026-11-12T06:28:46.012Z"
+    },
+    {
+      "message": "continue opens the workspace with the primary composer",
+      "at": "2026-11-12T06:28:47.346Z"
+    },
+    {
+      "message": "task conversation has user, generation, and intent events",
+      "at": "2026-11-12T06:28:49.504Z"
+    },
+    {
+      "message": "task conversation and state recover after reload",
+      "at": "2026-11-12T06:28:51.450Z"
+    },
+    {
+      "message": "the original task message recovers after reload",
+      "at": "2026-11-12T06:28:51.450Z"
+    },
+    {
+      "message": "profile context recovers after reload",
+      "at": "2026-11-12T06:28:51.450Z"
+    },
+    {
+      "message": "workspace data recovers after reload",
+      "at": "2026-11-12T06:28:51.452Z"
+    },
+    {
+      "message": "no page errors during recovery",
+      "at": "2026-11-12T06:28:51.938Z"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/phase2bux/15-home-with-history.png",
+    "evidence/screenshots/phase2bux/16-task-context-reloaded.png"
+  ],
+  "pageErrors": []
+}

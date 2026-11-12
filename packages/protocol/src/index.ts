@@ -12,6 +12,8 @@ export const A2UI_WIRE_VERSION = 'v0.9' as const;
 /** Catalog ID registered by both the mock agent and the browser renderer. */
 export const TESSERA_CATALOG_ID = 'https://tessera.local/catalogs/career/v1.json';
 
+import type { UserProfile } from '@tessera/user-profile';
+
 export type A2uiWireVersion = typeof A2UI_WIRE_VERSION;
 
 /** A single catalog component instance in an `updateComponents` message. */
@@ -650,6 +652,8 @@ export interface AgentTaskRequest {
   stage: StageId;
   task: string;
   workspace: WorkspaceState;
+  /** Long-term user profile. Kept separate from Workspace State. */
+  profile?: UserProfile;
   surfaceEpoch: number;
   /** Optional client-side context; server also keeps recent actions in session. */
   recentActions?: Array<{ name: string; at: string; context: Record<string, unknown> }>;
