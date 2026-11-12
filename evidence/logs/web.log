@@ -764,3 +764,21 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 11:17:51 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
 11:17:54 PM [vite] (client) hmr update /src/product/HomePage.tsx
 11:19:32 PM [vite] (client) hmr update /src/product/RolePickerDialog.tsx
+12:12:06 AM [vite] (client) hmr update /src/product/stages.tsx
+12:12:06 AM [vite] (client) hmr update /src/product/product.css
+12:12:39 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:12:55 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:13:07 AM [vite] (client) hmr update /src/product/product.css
+12:13:19 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:14:08 AM [vite] (client) hmr update /src/product/product.css
+12:16:05 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:17:26 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:17:26 AM [vite] (client) hmr update /src/product/product.css
+12:24:26 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:24:26 AM [vite] (client) hmr update /src/product/product.css
+12:37:11 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:37:31 AM [vite] (client) hmr update /src/product/product.css
+12:38:07 AM [vite] (client) hmr update /src/product/product.css
+12:39:24 AM [vite] (client) hmr update /src/product/product.css
+12:39:37 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+12:39:37 AM [vite] (client) hmr update /src/product/product.css

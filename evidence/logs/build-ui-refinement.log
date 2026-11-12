@@ -1,0 +1,21 @@
+$ pnpm -r --if-present build
+Scope: 7 of 8 workspace projects
+$ vite build
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 291 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                        0.69 kB │ gzip:   0.46 kB
+dist/assets/Phase0App-8EUbJjUg.css     8.14 kB │ gzip:   2.53 kB
+dist/assets/ProductApp-CUNyKY3t.css   59.04 kB │ gzip:  10.14 kB
+dist/assets/Phase0App-BdYAJBfH.js      8.14 kB │ gzip:   3.22 kB
+dist/assets/ProductApp-VoMYhTIG.js   135.62 kB │ gzip:  39.08 kB
+dist/assets/index-BVNSz2Ik.js        243.46 kB │ gzip:  74.34 kB
+dist/assets/catalog-D34Kq4r4.js      503.01 kB │ gzip: 141.64 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 13m 40s

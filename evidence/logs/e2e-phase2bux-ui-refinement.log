@@ -1,0 +1,83 @@
+✓ first visit has no focused role
+✓ first visit has no target role
+✓ first visit has no selected roles
+✓ first visit has no comparison roles
+✓ natural-language input is the primary home entry
+✓ home shows empty workspace state
+✓ profile is offered as an auxiliary action
+✓ screenshot 01-home-first-visit.png
+✓ onboarding opens as a sheet
+✓ screenshot 02-onboarding.png
+✓ onboarding stores a complete profile
+✓ profile keeps background separately
+✓ profile keeps future goals separately
+✓ home reflects the established profile
+✓ home shows profile goals
+✓ screenshot 03-home-profile.png
+✓ My Profile page opens
+✓ screenshot 04-my-profile.png
+✓ profile edit persists across reload
+✓ edited profile is visible after reload
+✓ Workspace has a primary Agent composer
+✓ old right-corner input is removed
+✓ Agent composer is visually primary
+✓ screenshot 05-workspace-agent-composer.png
+✓ intent preview appears before generation
+✓ intent preview explains the stage
+✓ intent preview names the suggested role
+✓ screenshot 06-intent-preview.png
+✓ A2UI surface renders after confirmation
+✓ Mock mode is explicit
+✓ screenshot 07-workspace-surface.png
+✓ task context shows conversation timeline
+✓ task context includes user message
+✓ task context includes A2UI action
+✓ task context includes generation event
+✓ task context shows profile/workspace usage
+✓ task context includes current profile
+✓ screenshot 08-task-context.png
+✓ adjust task seeds the composer
+✓ follow-up chip creates a new intent preview
+✓ screenshot 09-new-task-vs-new-workspace.png
+✓ new task preserves comparison set
+✓ new task starts a fresh conversation
+✓ new workspace confirm explains profile preservation
+✓ new workspace clears role selections
+✓ new workspace clears comparison set
+✓ new workspace preserves My Profile
+✓ screenshot 10-new-workspace.png
+✓ real Live call renders LIVE metadata
+✓ real Live metadata includes token usage
+✓ real Live metadata includes latency
+✓ screenshot 11-live-surface.png
+✓ task context records the Live generation
+✓ screenshot 12-live-context.png
+✓ workspace has comparison data before clearing profile
+✓ clearing My Profile does not clear Workspace data
+✓ screenshot 13-profile-cleared-workspace-kept.png
+✓ all onboarding steps can be skipped without creating a profile
+✓ screenshot 14-onboarding-skipped.png
+✓ no page errors
+✓ no console errors
+
+PHASE 2B-UX E2E PASSED
+{
+  "assertions": 47,
+  "liveConfigured": true,
+  "screenshots": [
+    "evidence/screenshots/phase2bux/01-home-first-visit.png",
+    "evidence/screenshots/phase2bux/02-onboarding.png",
+    "evidence/screenshots/phase2bux/03-home-profile.png",
+    "evidence/screenshots/phase2bux/04-my-profile.png",
+    "evidence/screenshots/phase2bux/05-workspace-agent-composer.png",
+    "evidence/screenshots/phase2bux/06-intent-preview.png",
+    "evidence/screenshots/phase2bux/07-workspace-surface.png",
+    "evidence/screenshots/phase2bux/08-task-context.png",
+    "evidence/screenshots/phase2bux/09-new-task-vs-new-workspace.png",
+    "evidence/screenshots/phase2bux/10-new-workspace.png",
+    "evidence/screenshots/phase2bux/11-live-surface.png",
+    "evidence/screenshots/phase2bux/12-live-context.png",
+    "evidence/screenshots/phase2bux/13-profile-cleared-workspace-kept.png",
+    "evidence/screenshots/phase2bux/14-onboarding-skipped.png"
+  ]
+}

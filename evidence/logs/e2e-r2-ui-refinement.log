@@ -1,0 +1,35 @@
+✓ Live is configured
+✓ visual analysis tab is present
+✓ visual analysis rendered
+✓ visual analysis exposes component count and budget
+✓ screenshot 01-explore-visual.png
+✓ AI narrative rendered
+✓ switching to AI narrative makes zero additional model calls
+✓ narrative keeps the same subject
+✓ screenshot 02-explore-narrative.png
+✓ short follow-up shows a direct answer
+✓ direct answer contains a substantive response
+✓ short answer keeps the existing visual surface
+✓ short answer uses its own model call
+✓ screenshot 03-short-answer.png
+✓ compare visual includes both roles
+✓ compare visual uses a Live call
+✓ screenshot 04-compare-visual.png
+✓ compare narrative uses the same two roles
+✓ compare view switch makes zero additional model calls
+✓ screenshot 05-compare-narrative.png
+✓ no page errors
+✓ no console errors
+
+R2 E2E PASSED
+{
+  "assertions": 17,
+  "agentRequests": 3,
+  "screenshots": [
+    "evidence/screenshots/r2/01-explore-visual.png",
+    "evidence/screenshots/r2/02-explore-narrative.png",
+    "evidence/screenshots/r2/03-short-answer.png",
+    "evidence/screenshots/r2/04-compare-visual.png",
+    "evidence/screenshots/r2/05-compare-narrative.png"
+  ]
+}

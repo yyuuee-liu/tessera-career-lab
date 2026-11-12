@@ -1,6 +1,6 @@
 # Tessera Career Lab
 
-> UX Stabilization — 1280px 桌面 shell、Explore/Compare 流程、交互一致性、雷达交互原型。  
+> UI Refinement — 1120px 主阅读区、Compare 1200px 局部扩展、雷达 Hover/Click/Filter。  
 > R2 的 AnalysisResult、双模式与 R1 理解/反馈机制保留。  
 > 状态：UX Stabilization 完成，等待人工体验验收；**R3a 未开始**。
 
@@ -16,7 +16,7 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 - Phase 2B-UX U1–U4：独立 UserProfile、5 步可跳过建档、首页首次/历史状态、Workspace 主 Agent 输入、意图预览、TaskConversation 与生成依据。
 - R1：独立 UserUnderstanding（Confirmed / Hypothesis / Open / Rejected）、Clarify Gate、Why 依据面板、结论反馈与纠正再分析。
 - R2：统一 AnalysisResult；短追问直接回答；复杂任务生成 A2UI；可视化/AI 解读零额外模型调用；阶段组件预算。
-- UX Stabilization：1280px 对齐 shell、Explore 批量比较、Compare 内联添加/替换、交互雷达图 Demo。
+- UI Refinement：1120px 阅读 shell、Compare 1200px 局部扩展、728px AI 解读列宽、雷达 Hover/Click/Filter 与 Live 数据边界。
 
 ## 快速启动
 
@@ -54,7 +54,7 @@ pnpm e2e:phase2bux # U1–U4（47 assertions，含真实 Live）
 pnpm e2e:phase2bux:recovery # 首页历史 + 刷新恢复（12 assertions）
 pnpm e2e:r1 # R1 理解/澄清/反馈（37 assertions，含真实 Live）
 pnpm e2e:r2 # R2 双模式/短回答/预算（17 assertions，含 3 次真实 Live）
-pnpm e2e:ux # UX 布局/Explore/Compare/雷达（50 assertions）
+pnpm e2e:ux # 版式/Explore/Compare/雷达交互（72 assertions）
 pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 
@@ -161,7 +161,7 @@ scripts/             Phase 0 / 1 / 2A / 2B-UX E2E + Live smoke
 - 职业内容是显式标注的 **Mock 示例**，不是真实职业研究结论；没有薪资数字。
 - 真实 DeepSeek Live 已完成调用；Key 只在本地 Git 忽略的 `.env`，不进入仓库/构建/日志。
 - UX Stabilization 已完成；R3a 的 Compare 职业差异/JD 导入尚未开始。
-- 雷达图当前为 Demo 原型，不参与 Live 结论。
+- 雷达图在 Mock 中为 Demo 原型；Live 模式不绘制 Demo 评分。
 - Intent Router 仍是确定性 Mock；Phase 2B 才做 Compare 动态布局深度。
 - 没有账号、云同步、招聘爬虫、语音面试。
 - 单轮模拟面试、真实来源、深度比较留到 Phase 2/3。

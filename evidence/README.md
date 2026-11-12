@@ -1,27 +1,36 @@
 # 运行证据
 
-## UX Stabilization
+## UI Refinement（UX Stabilization）
 
 | 路径 | 内容 |
 |---|---|
 | `screenshots/ux/00-before-home-1440.png` | 修复前首页（R2 提交） |
 | `screenshots/ux/00-before-explore-1440.png` | 修复前 Explore |
 | `screenshots/ux/00-before-compare-1440.png` | 修复前 Compare |
-| `screenshots/ux/01-home-1440.png` | 1440 首页 1280 shell |
-| `screenshots/ux/02-home-1920.png` | 1920 首页居中 |
-| `screenshots/ux/03-explore-1440.png` | 修复后 Workspace |
+| `screenshots/ux/01-home-1440.png` | 1440 首页 1120 shell |
+| `screenshots/ux/02-home-1920.png` | 1920 首页 1120 居中 |
+| `screenshots/ux/03-explore-1440.png` | 修复后 Workspace（1120） |
+| `screenshots/ux/03b-explore-narrative-1440.png` | AI 解读 728px 列宽 |
 | `screenshots/ux/04-explore-batch-selection.png` | 批量候选 + 开始比较 |
-| `screenshots/ux/05-compare.png` | Compare + 雷达 |
+| `screenshots/ux/05-compare.png` | Compare 局部 1200 + 雷达 |
 | `screenshots/ux/06-compare-add-picker.png` | 原位添加抽屉 |
 | `screenshots/ux/07-compare-after-add.png` | 原位添加后 |
 | `screenshots/ux/08-compare-replaced.png` | 替换后保留维度 |
-| `screenshots/ux/09-radar.png` | 交互雷达 Demo |
+| `screenshots/ux/09a-radar-hover.png` | 雷达 Hover 读数 |
+| `screenshots/ux/09b-radar-selected.png` | 雷达固定维度 |
+| `screenshots/ux/09-radar.png` | 雷达最终状态 |
+| `screenshots/ux/14-radar-default.png` | 雷达默认状态 |
+| `screenshots/ux/15-radar-role-switched.png` | 切换职业后 |
+| `screenshots/ux/13-radar-mobile-390.png` | 雷达 390 移动端 |
 | `screenshots/ux/10-workspace-1920.png` | 1920 Workspace |
 | `screenshots/ux/11-compare-1920.png` | 1920 Compare |
 | `screenshots/ux/12-profile-1920.png` | 1920 My Profile |
-| `ux-stabilization.json` | UX E2E（50 assertions） |
+| `ux-stabilization.json` | UX E2E（72 assertions） |
 | `logs/e2e-ux-stabilization.log` | UX E2E 输出 |
-| `logs/typecheck-ux.log` / `test-ux.log` / `build-ux.log` | 全量检查 |
+| `logs/typecheck-ui-refinement.log` / `test-ui-refinement.log` / `build-ui-refinement.log` | 全量检查 |
+| `logs/e2e-phase1-ui-refinement.log` / `e2e-phase0-ui-refinement.log` | Phase 1 / Phase 0 回归 |
+| `logs/e2e-phase2bux-ui-refinement.log` / `e2e-phase2bux-recovery-ui-refinement.log` | U1–U4 / 恢复回归 |
+| `logs/e2e-r1-ui-refinement.log` / `e2e-r2-ui-refinement.log` | R1 / R2 回归 |
 
 ## R2（AnalysisResult / 双模式）
 

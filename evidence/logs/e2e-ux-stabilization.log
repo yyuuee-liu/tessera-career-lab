@@ -1,18 +1,23 @@
-✓ home shell is 1280px wide at 1440
+✓ home shell is 1120px wide at 1440
 ✓ home has no horizontal overflow at 1440
 ✓ screenshot 01-home-1440.png
-✓ home shell is 1280px wide at 1920
+✓ home shell is 1120px wide at 1920
 ✓ home is centered at 1920
 ✓ home has no horizontal overflow at 1920
 ✓ screenshot 02-home-1920.png
-✓ workspace shell is 1280px wide
+✓ workspace reading shell is 1120px wide
 ✓ workspace has no horizontal overflow at 1440
+✓ topbar aligns with the 1120 shell
+✓ Agent composer aligns with the 1120 shell
+✓ stage rail aligns with the 1120 shell
 ✓ screenshot 03-explore-1440.png
+✓ AI narrative stays within a 720–800px reading column
+✓ screenshot 03b-explore-narrative-1440.png
 ✓ favorite adds a career to saved/favorite set
 ✓ favorite does not add to comparison
 ✓ favorite does not set target
 ✓ add-to-compare is independent from favorite
-✓ adding to compare does not silently focus the role
+✓ adding to compare does not silently change focus
 ✓ set-target is independent from compare/favorite
 ✓ candidate tray counts the batch
 ✓ batch compare does not silently add favorites
@@ -21,6 +26,8 @@
 ✓ batch selection stays in Explore before starting
 ✓ explicit start compare enters Compare
 ✓ stage rail follows Compare
+✓ Compare locally expands to 1200px
+✓ Compare 1200px does not overflow 1440
 ✓ screenshot 05-compare.png
 ✓ add-role opens an inline picker
 ✓ opening add picker does not navigate
@@ -44,17 +51,38 @@
 ✓ radar shows non-fact boundary
 ✓ radar role switching is available
 ✓ radar dimension toggles are available
-✓ radar shows metric definition/source
+✓ radar draws only roles with Demo values
+✓ screenshot 14-radar-default.png
+✓ hovering a dimension label shows a tooltip
+✓ tooltip includes per-role values
+✓ tooltip includes source summary
+✓ tooltip includes career difference
+✓ screenshot 09a-radar-hover.png
+✓ hovering a data node shows role-specific tooltip
+✓ clicking a dimension fixes the detail panel
+✓ detail includes data status/source
+✓ detail includes difference or insufficient data
+✓ screenshot 09b-radar-selected.png
+✓ keyboard focus opens the tooltip
+✓ keyboard activation fixes detail
+✓ role filter updates the chart immediately
+✓ screenshot 15-radar-role-switched.png
+✓ clicking a dimension fixes the detail
+✓ dimension filter immediately removes an axis
+✓ radar hover/click/filter calls no LLM
 ✓ screenshot 09-radar.png
-✓ compare shell is 1280px wide at 1920
-✓ compare is centered at 1920
+✓ Compare locally expands to 1200px at 1920
+✓ Compare keeps the 1120 shell left alignment at 1920
 ✓ compare has no horizontal overflow at 1920
 ✓ screenshot 11-compare-1920.png
-✓ workspace shell is 1280px wide at 1920
+✓ mobile compare has no horizontal overflow
+✓ radar remains available on mobile
+✓ screenshot 13-radar-mobile-390.png
+✓ workspace reading shell is 1120px wide at 1920
 ✓ workspace is centered at 1920
 ✓ workspace has no horizontal overflow at 1920
 ✓ screenshot 10-workspace-1920.png
-✓ profile shell is 1280px wide at 1920
+✓ profile shell is 1120px wide at 1920
 ✓ profile is centered at 1920
 ✓ profile has no horizontal overflow at 1920
 ✓ screenshot 12-profile-1920.png
@@ -63,18 +91,24 @@
 
 UX STABILIZATION E2E PASSED
 {
-  "assertions": 50,
+  "assertions": 72,
   "screenshots": [
     "evidence/screenshots/ux/01-home-1440.png",
     "evidence/screenshots/ux/02-home-1920.png",
     "evidence/screenshots/ux/03-explore-1440.png",
+    "evidence/screenshots/ux/03b-explore-narrative-1440.png",
     "evidence/screenshots/ux/04-explore-batch-selection.png",
     "evidence/screenshots/ux/05-compare.png",
     "evidence/screenshots/ux/06-compare-add-picker.png",
     "evidence/screenshots/ux/07-compare-after-add.png",
     "evidence/screenshots/ux/08-compare-replaced.png",
+    "evidence/screenshots/ux/14-radar-default.png",
+    "evidence/screenshots/ux/09a-radar-hover.png",
+    "evidence/screenshots/ux/09b-radar-selected.png",
+    "evidence/screenshots/ux/15-radar-role-switched.png",
     "evidence/screenshots/ux/09-radar.png",
     "evidence/screenshots/ux/11-compare-1920.png",
+    "evidence/screenshots/ux/13-radar-mobile-390.png",
     "evidence/screenshots/ux/10-workspace-1920.png",
     "evidence/screenshots/ux/12-profile-1920.png"
   ]

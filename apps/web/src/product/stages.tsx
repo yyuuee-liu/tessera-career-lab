@@ -234,7 +234,7 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
   const stale = getStageView(workspace, 'compare').status === 'stale';
 
   return (
-    <div className="tl-stage-page">
+    <div className="tl-stage-page tl-stage-page--compare">
       <StageIntro
         kicker="02 / Compare"
         title="把选择放在同一张桌上"

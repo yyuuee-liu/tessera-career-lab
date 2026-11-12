@@ -11,6 +11,7 @@ const screenshots = [];
 const assertions = [];
 const consoleErrors = [];
 const pageErrors = [];
+let agentRequests = 0;
 
 function assert(condition, message, detail = undefined) {
   if (!condition) throw new Error(`Assertion failed: ${message}${detail ? ` — ${JSON.stringify(detail)}` : ''}`);
@@ -48,11 +49,14 @@ try {
     if (message.type() === 'error') consoleErrors.push(message.text());
   });
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('request', (request) => {
+    if (request.url().includes('/api/agent/task')) agentRequests += 1;
+  });
 
   await page.goto(`${appUrl}/`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(700);
   const homeBox = await page.locator('.tl-home').boundingBox();
-  assert(Boolean(homeBox && Math.abs(homeBox.width - 1280) < 1), 'home shell is 1280px wide at 1440', homeBox);
+  assert(Boolean(homeBox && Math.abs(homeBox.width - 1120) < 1), 'home shell is 1120px wide at 1440', homeBox);
   assert((await page.evaluate(() => document.documentElement.scrollWidth)) === 1440, 'home has no horizontal overflow at 1440');
   await shot(page, '01-home-1440.png');
 
@@ -66,8 +70,8 @@ try {
   await page1920.goto(`${appUrl}/`, { waitUntil: 'networkidle' });
   await page1920.waitForTimeout(700);
   const homeBox1920 = await page1920.locator('.tl-home').boundingBox();
-  assert(Boolean(homeBox1920 && Math.abs(homeBox1920.width - 1280) < 1), 'home shell is 1280px wide at 1920', homeBox1920);
-  assert(homeBox1920.x === 320, 'home is centered at 1920');
+  assert(Boolean(homeBox1920 && Math.abs(homeBox1920.width - 1120) < 1), 'home shell is 1120px wide at 1920', homeBox1920);
+  assert(homeBox1920.x === 400, 'home is centered at 1920');
   assert((await page1920.evaluate(() => document.documentElement.scrollWidth)) === 1920, 'home has no horizontal overflow at 1920');
   await shot(page1920, '02-home-1920.png');
 
@@ -75,14 +79,34 @@ try {
   await page.goto(`${appUrl}/workspace?stage=explore`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(1000);
   const workspaceBox = await page.locator('.tl-workspace-main').boundingBox();
-  assert(Boolean(workspaceBox && Math.abs(workspaceBox.width - 1280) < 1), 'workspace shell is 1280px wide');
+  assert(Boolean(workspaceBox && Math.abs(workspaceBox.width - 1120) < 1), 'workspace reading shell is 1120px wide');
   assert((await page.evaluate(() => document.documentElement.scrollWidth)) === 1440, 'workspace has no horizontal overflow at 1440');
+  const shellLeft = await page.locator('.tl-workspace-main').evaluate((node) => node.getBoundingClientRect().x + parseFloat(getComputedStyle(node).paddingLeft));
+  const brandLeft = await page.locator('.tl-brand').evaluate((node) => node.getBoundingClientRect().x);
+  const agentLeft = await page.locator('.tl-agent-composer').evaluate((node) => node.getBoundingClientRect().x);
+  const railLeft = await page.locator('.tl-stage-rail').evaluate((node) => node.getBoundingClientRect().x);
+  assert(Math.abs(brandLeft - shellLeft) < 1.5, 'topbar aligns with the 1120 shell', { brandLeft, shellLeft });
+  assert(Math.abs(agentLeft - shellLeft) < 1.5, 'Agent composer aligns with the 1120 shell', { agentLeft, shellLeft });
+  assert(Math.abs(railLeft - shellLeft) < 1.5, 'stage rail aligns with the 1120 shell', { railLeft, shellLeft });
   await shot(page, '03-explore-1440.png');
 
   const tech = page.locator('.tl-explore-role-row').filter({ hasText: '技术美术' }).first();
   const game = page.locator('.tl-explore-role-row').filter({ hasText: '游戏策划' }).first();
 
+  await tech.locator('.tl-role-item').click();
+  await page.waitForTimeout(900);
+  const tabs = page.locator('.tl-analysis-tabs');
+  if (await tabs.count()) {
+    await tabs.getByRole('tab', { name: 'AI 解读' }).click();
+    await page.waitForTimeout(300);
+    const narrativeWidth = (await page.locator('.tl-narrative-view').boundingBox())?.width ?? 0;
+    assert(narrativeWidth >= 700 && narrativeWidth <= 800, 'AI narrative stays within a 720–800px reading column', { narrativeWidth });
+    await shot(page, '03b-explore-narrative-1440.png');
+    await tabs.getByRole('tab', { name: '可视化分析' }).click();
+  }
+
   // Three operations must be distinct.
+  const focusedBeforeCompare = (await workspaceState(page)).focusedRoleId;
   await tech.getByRole('button', { name: '收藏', exact: true }).click();
   await page.waitForTimeout(150);
   let state = await workspaceState(page);
@@ -94,7 +118,7 @@ try {
   await page.waitForTimeout(150);
   state = await workspaceState(page);
   assert(state.comparisonRoleIds.includes('technical-artist'), 'add-to-compare is independent from favorite');
-  assert(state.focusedRoleId == null, 'adding to compare does not silently focus the role');
+  assert(state.focusedRoleId === focusedBeforeCompare, 'adding to compare does not silently change focus');
   await tech.getByRole('button', { name: '设为目标' }).click();
   await page.waitForTimeout(200);
   state = await workspaceState(page);
@@ -114,6 +138,9 @@ try {
   await page.waitForTimeout(900);
   assert(page.url().includes('stage=compare'), 'explicit start compare enters Compare');
   assert((await page.locator('.tl-stage-rail .tl-stage-step.is-active').innerText()).includes('比较'), 'stage rail follows Compare');
+  const compareBox = await page.locator('.tl-stage-page--compare').boundingBox();
+  assert(Boolean(compareBox && Math.abs(compareBox.width - 1200) < 1), 'Compare locally expands to 1200px', compareBox);
+  assert((await page.evaluate(() => document.documentElement.scrollWidth)) === 1440, 'Compare 1200px does not overflow 1440');
   await shot(page, '05-compare.png');
 
   // Compare inline add
@@ -168,37 +195,96 @@ try {
   assert((await radar.innerText()).includes('非事实'), 'radar shows non-fact boundary');
   assert((await radar.locator('.tl-radar-role').count()) >= 2, 'radar role switching is available');
   assert((await radar.locator('.tl-radar-dimension').count()) >= 3, 'radar dimension toggles are available');
+  const seriesBefore = await radar.locator('.tl-radar-series').count();
+  assert(seriesBefore === 2, 'radar draws only roles with Demo values');
+  const radarCallsBefore = agentRequests;
+  await shot(page, '14-radar-default.png');
+
+  const firstLabel = radar.locator('.tl-radar-label-group').first();
+  await firstLabel.hover();
+  await page.waitForTimeout(250);
+  const hoverText = await radar.locator('.tl-radar-hoverbar').innerText();
+  assert(hoverText.includes('职责广度'), 'hovering a dimension label shows a tooltip');
+  assert(hoverText.includes('/5') || hoverText.includes('数据不足'), 'tooltip includes per-role values');
+  assert(hoverText.includes('Demo fixture'), 'tooltip includes source summary');
+  assert(hoverText.includes('差异'), 'tooltip includes career difference');
+  await shot(page, '09a-radar-hover.png');
+
+  await radar.locator('.tl-radar-node').first().hover();
+  await page.waitForTimeout(200);
+  assert((await radar.locator('.tl-radar-hoverbar').innerText()).includes('技术美术'), 'hovering a data node shows role-specific tooltip');
+
+  await radar.locator('.tl-radar-label-group').nth(1).click();
+  await page.waitForTimeout(250);
+  const selectedDetail = await radar.locator('[data-testid="radar-detail"]').innerText();
+  assert(selectedDetail.includes('技能可迁移'), 'clicking a dimension fixes the detail panel');
+  assert(selectedDetail.includes('Demo'), 'detail includes data status/source');
+  assert(selectedDetail.includes('职业差异') || selectedDetail.includes('数据不足'), 'detail includes difference or insufficient data');
+  await shot(page, '09b-radar-selected.png');
+
+  const keyboardDimension = radar.locator('.tl-radar-dimension').nth(2);
+  await keyboardDimension.focus();
+  await page.waitForTimeout(200);
+  assert((await radar.locator('.tl-radar-hoverbar').innerText()).includes('协作密度'), 'keyboard focus opens the tooltip');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  assert((await radar.locator('[data-testid="radar-detail"]').innerText()).includes('协作密度'), 'keyboard activation fixes detail');
+
+  const firstRole = radar.locator('.tl-radar-role').first();
+  await firstRole.click();
+  await page.waitForTimeout(200);
+  assert((await radar.locator('.tl-radar-series').count()) === seriesBefore - 1, 'role filter updates the chart immediately');
+  await shot(page, '15-radar-role-switched.png');
+  await firstRole.click();
+  await page.waitForTimeout(200);
+
   const firstDimension = radar.locator('.tl-radar-dimension').first();
   await firstDimension.click();
   await page.waitForTimeout(200);
-  assert((await radar.locator('[data-testid="radar-detail"]').innerText()).length > 20, 'radar shows metric definition/source');
-  await radar.locator('.tl-radar-role').first().click();
+  assert((await radar.locator('[data-testid="radar-detail"]').innerText()).includes('职责广度'), 'clicking a dimension fixes the detail');
+  await firstDimension.click();
   await page.waitForTimeout(200);
+
+  const dimensionCountBefore = await radar.locator('.tl-radar-label-group').count();
+  const firstDimensionToggle = radar.locator('.tl-radar-dimension-toggle').first();
+  await firstDimensionToggle.click();
+  await page.waitForTimeout(200);
+  assert((await radar.locator('.tl-radar-label-group').count()) === dimensionCountBefore - 1, 'dimension filter immediately removes an axis');
+  await firstDimensionToggle.click();
+  await page.waitForTimeout(200);
+  assert(agentRequests === radarCallsBefore, 'radar hover/click/filter calls no LLM');
   await shot(page, '09-radar.png');
 
   // 1920 compare shell (same state, resized viewport)
   await page.setViewportSize({ width: 1920, height: 1100 });
   await page.waitForTimeout(350);
-  const compareBox1920 = await page.locator('.tl-workspace-main').boundingBox();
-  assert(Boolean(compareBox1920 && Math.abs(compareBox1920.width - 1280) < 1), 'compare shell is 1280px wide at 1920');
-  assert(compareBox1920.x === 320, 'compare is centered at 1920');
+  const compareBox1920 = await page.locator('.tl-stage-page--compare').boundingBox();
+  assert(Boolean(compareBox1920 && Math.abs(compareBox1920.width - 1200) < 1), 'Compare locally expands to 1200px at 1920');
+  assert(compareBox1920.x === 428, 'Compare keeps the 1120 shell left alignment at 1920');
   assert((await page.evaluate(() => document.documentElement.scrollWidth)) === 1920, 'compare has no horizontal overflow at 1920');
   await shot(page, '11-compare-1920.png');
+
+  // Mobile keeps the existing click/touch detail path and no horizontal overflow.
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.waitForTimeout(350);
+  assert((await page.evaluate(() => document.documentElement.scrollWidth)) === 390, 'mobile compare has no horizontal overflow');
+  assert(await page.locator('[data-testid="radar-prototype"]').isVisible(), 'radar remains available on mobile');
+  await shot(page, '13-radar-mobile-390.png');
 
   // 1920 workspace/compare shell
   await page1920.goto(`${appUrl}/workspace?stage=explore`, { waitUntil: 'networkidle' });
   await page1920.waitForTimeout(800);
   const workspaceBox1920 = await page1920.locator('.tl-workspace-main').boundingBox();
-  assert(Boolean(workspaceBox1920 && Math.abs(workspaceBox1920.width - 1280) < 1), 'workspace shell is 1280px wide at 1920');
-  assert(workspaceBox1920.x === 320, 'workspace is centered at 1920');
+  assert(Boolean(workspaceBox1920 && Math.abs(workspaceBox1920.width - 1120) < 1), 'workspace reading shell is 1120px wide at 1920');
+  assert(workspaceBox1920.x === 400, 'workspace is centered at 1920');
   assert((await page1920.evaluate(() => document.documentElement.scrollWidth)) === 1920, 'workspace has no horizontal overflow at 1920');
   await shot(page1920, '10-workspace-1920.png');
 
   await page1920.goto(`${appUrl}/profile`, { waitUntil: 'networkidle' });
   await page1920.waitForTimeout(500);
   const profileBox1920 = await page1920.locator('.tl-profile-page').boundingBox();
-  assert(Boolean(profileBox1920 && Math.abs(profileBox1920.width - 1280) < 1), 'profile shell is 1280px wide at 1920');
-  assert(profileBox1920.x === 320, 'profile is centered at 1920');
+  assert(Boolean(profileBox1920 && Math.abs(profileBox1920.width - 1120) < 1), 'profile shell is 1120px wide at 1920');
+  assert(profileBox1920.x === 400, 'profile is centered at 1920');
   assert((await page1920.evaluate(() => document.documentElement.scrollWidth)) === 1920, 'profile has no horizontal overflow at 1920');
   await shot(page1920, '12-profile-1920.png');
 

@@ -1,75 +1,72 @@
-# UX Stabilization · 关键交互与桌面布局修复
+# UI Refinement · 版式与雷达图交互
 
-> 状态：完成，等待人工体验验收。**未进入 R3a**。
+> 状态：完成，等待人工视觉验收。**未进入 R3a**。
 
-## 1. 桌面布局
+## 1. 版式
 
-- 全站主内容统一 `max-width: 1280px`、水平居中：Home / Workspace / 四阶段 / A2UI Surface / My Profile。
-- 顶栏内容使用同一 shell 边距；Agent 输入、阶段轨道、分析区沿同一左边界。
-- 主要网格/卡片设置 `min-width: 0`，防止内部内容撑破；A2UI 区域溢出由自身滚动承接。
+- Workspace / Explore / Decide / Prepare 主阅读区：**1120px 居中**。
+- Compare 局部扩展：**1200px**，左边与 1120 shell 对齐，右侧为矩阵留出空间。
+- AI 解读连续文字列宽：**728px**（位于 720–800 范围）。
+- 顶栏、Agent 输入、阶段导航与主内容左边界对齐。
+- 隐藏顶栏低优先级数据集说明，避免 1120px 下换行。
+- 1440 / 1920 实测：
 
-已在 1440 与 1920 宽度验证：
+| 宽度 | 主区 x | 主区宽度 | Compare 宽度 | 横向溢出 |
+|---|---|---|---|---|
+| 1440 | 160 | 1120 | 1200 | 无 |
+| 1920 | 400 | 1120 | 1200 | 无 |
 
-- 1440：主区 x=80，宽 1280；页面无横向滚动。
-- 1920：主区 x=320，宽 1280；页面无横向滚动。
-- My Profile 在 1920 同样 1280 居中。
+截图：`01-home-1440.png`、`02-home-1920.png`、`03-explore-1440.png`、`03b-explore-narrative-1440.png`、`05-compare.png`、`10-workspace-1920.png`、`11-compare-1920.png`、`12-profile-1920.png`。
 
-截图：`evidence/screenshots/ux/01-home-1440.png`、`02-home-1920.png`、`03-explore-1440.png`、`10-workspace-1920.png`、`11-compare-1920.png`、`12-profile-1920.png`。
+前后对比：`00-before-*`（R2 提交）vs `01/03/05`（本轮）。
 
-前后对比：
+## 2. 雷达图
 
-- 修复前 1440：`00-before-home-1440.png`、`00-before-explore-1440.png`、`00-before-compare-1440.png`（来自 R2 提交）。
-- 修复后 1440：`01-home-1440.png`、`03-explore-1440.png`、`05-compare.png`。
+结构从上到下：职业图例 → Hover 读数 → 主雷达图 → 维度筛选 → 指标详情。所有控件不再堆在图表右侧。
 
-## 2. Explore / Compare 流程
+交互：
 
-- Explore 每个职业提供三种独立操作：**收藏 / 加入比较 / 设为目标**；收藏和比较不再互相写入。
-- 查看职业画像不再自动收藏。
-- Explore 顶部有比较候选托盘：显示已选 2–4 个、移除、明确“开始比较”；不足 2 个时禁用，不自动跳转。
-- Compare 的“添加职业”打开页面内搜索抽屉，不跳转 Explore。
-- 每个比较 chip 支持原位移除与替换；替换保留当前比较维度、其余 Workspace 状态和当前阶段。
-- 选择器支持搜索、分类、Esc/背景关闭、打开时锁定背景滚动。
-- 比较集合已满时给出明确提示，不静默失败。
+- **Hover** 维度标签、轴线端点或数据节点：显示维度、各职业值、差异、数据状态与来源摘要；相关维度高亮，其他维度弱化。
+- **Click** 维度标签/胶囊：固定选中，下方显示定义、Demo 来源、各职业值、差异和 Demo 规则解读。
+- **Filter** 顶部职业图例控制显隐；维度胶囊右侧 `−/+` 控制是否绘制；图表即时更新，不调用 LLM。
+- **Keyboard** 维度胶囊可 Tab 聚焦，聚焦显示 Tooltip，Enter 固定详情。
+- **Mobile** 不依赖 Hover；点击维度/节点查看下方详情。
 
-截图：`04-explore-batch-selection.png`、`05-compare.png`、`06-compare-add-picker.png`、`07-compare-after-add.png`、`08-compare-replaced.png`。
+数据边界：
 
-## 3. 交互一致性
+- 顶部固定 `DEMO · 非事实`；工具提示与详情均标注 Demo fixture。
+- 缺失数据返回 null，不补 0；只绘制有 Demo 值的职业。
+- 单职业过滤后差异显示“数据不足，无法比较”。
+- **Live 模式不绘制任何 Demo 评分**，只显示“数据不足，暂不绘制雷达”；真实同口径数据接入前不生成分数。
+- Demo 解读为手工规则摘要，不由 LLM 生成。
 
-- 阶段快捷跳转降为次级按钮；Explore 的主要动作是“开始比较”。
-- 按钮层级：lime 主操作 → dark 关键确认 → quiet 次级 → text 辅助。
-- 弹窗/抽屉关闭、空状态、错误状态、刷新恢复和滚动行为均有自动化验证。
-- Toast 移到底部右侧，避免覆盖顶部主操作。
+截图：
 
-## 4. 交互式雷达图原型
+- 默认：`14-radar-default.png`
+- Hover：`09a-radar-hover.png`
+- 固定维度：`09b-radar-selected.png`
+- 切换职业后：`15-radar-role-switched.png`
+- 1920：`11-compare-1920.png`
+- 390 移动端：`13-radar-mobile-390.png`
 
-- 组件：`apps/web/src/product/RadarPrototype.tsx`，位于 Compare 工具栏下方。
-- 支持职业显示/隐藏、维度显示/隐藏、点击维度查看定义与来源。
-- 顶部固定标注 `DEMO · 非事实`；说明“不参与 Live 分析，不生成职业评分”。
-- 使用手工 Demo 数据，不由 LLM 生成；缺失数据不补 0。
-- 真实同口径数据接入前，雷达只作为交互原型，不进入 Live 结论。
-- Demo 维度：职责广度、技能可迁移、协作密度、自主空间、入行门槛、工作节奏。
-
-截图：`09-radar.png`、`11-compare-1920.png`。
-
-## 5. 验收测试
+## 3. 验收
 
 | 检查 | 结果 |
 |---|---|
-| `pnpm e2e:ux` | **50 assertions passed** |
-| 1440 / 1920 主区宽度 | 1280，居中，无横向滚动 |
-| Explore 批量 2–4 | 通过 |
-| 开始比较显式跳转 | 通过 |
-| Compare 原位添加/移除/替换 | 通过，维度保留 |
-| 收藏 / 比较 / 目标独立性 | 通过 |
-| Picker 不跳转、Esc 关闭 | 通过 |
-| 雷达角色/维度/解释交互 | 通过 |
+| `pnpm e2e:ux` | **72 assertions passed** |
+| 1120 / Compare 1200 | 通过，无横向溢出 |
+| 顶栏 / Agent / 阶段导航对齐 | 通过 |
+| AI 解读列宽 | 728px |
+| 雷达 Hover / Click / Filter | 通过 |
+| 键盘聚焦提示 | 通过 |
+| 切换职业 + 数据不足 | 通过 |
+| 390px 移动端 | 通过，无横向溢出 |
 | Phase 0–R2 回归 | 通过 |
 
-本轮 UX E2E 使用 Mock 与 Demo 雷达，不调用真实 Live；R2 Live 回归另行保留。
+本轮 UX E2E 使用 Mock，不调用 Live；Live 雷达不展示 Demo 分数。
 
-## 6. 已知限制
+## 4. 已知限制
 
-1. 雷达为 Demo 交互原型，尚未接入真实同口径指标。
-2. Compare 的 A2UI 内容仍是基础角色卡；完整差异板属于 R3a。
-3. 1280 shell 在 1440 下左右留白 80px，在 1920 下留白 320px；这是有意的桌面内容约束。
-4. 收藏与目标职业仍共享部分 Workspace 统计展示，但存储与操作已分离。
+1. 雷达数据仍是手工 Demo fixture，真实同口径数据未接入。
+2. Compare 的 A2UI 矩阵仍是基础角色卡；完整差异板属于 R3a。
+3. Compare 1200 为局部扩展，右侧比 1120 主区更宽，这是有意的数据视图留白。
