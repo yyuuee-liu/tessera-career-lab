@@ -77,6 +77,8 @@ export interface WorkspaceContextValue {
   focusRole(roleId: string): void;
   addToCompare(roleId: string): void;
   removeFromCompare(roleId: string): void;
+  replaceComparisonRole(oldRoleId: string, newRoleId: string): void;
+  toggleFavorite(roleId: string): void;
   setTargetRole(roleId: string): void;
   setDimensions(dimensions: string[]): void;
   updatePreference(key: string, value: string): void;
@@ -348,36 +350,89 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const focusRole = useCallback((roleId: string) => {
     const store = storeRef.current;
     if (!store) return;
-    const result = store.getState().applyAction(
-      { name: 'select_role', context: { roleId }, at: now() },
+    const name = getRole(roleId)?.displayName ?? roleId;
+    store.getState().mutate(
+      (current) => ({
+        ...current,
+        // Viewing a role is not the same as favoriting it.
+        focusedRoleId: roleId,
+        activeTask: {
+          ...current.activeTask,
+          intent: 'explore',
+          narrative: `了解${name}，判断是否值得继续。`,
+          updatedAt: now(),
+        },
+        updatedAt: now(),
+      }),
       { origin: 'app-shell', reason: 'focus-role' },
     );
-    if (result.changed) {
-      const name = getRole(roleId)?.displayName ?? roleId;
-      store.getState().mutate(
-        (current) => ({
-          ...current,
-          activeTask: {
-            ...current.activeTask,
-            narrative: `了解${name}，判断是否值得继续。`,
-            updatedAt: now(),
-          },
-          updatedAt: now(),
-        }),
-        { origin: 'app-shell', reason: 'focus-role-narrative' },
-      );
-    }
   }, []);
 
   const addToCompare = useCallback((roleId: string) => {
     const store = storeRef.current;
     if (!store) return;
+    const state = store.getState().workspace;
+    if (state.comparisonRoleIds.includes(roleId)) {
+      showToast('这个职业已经在比较集合中。', 'neutral');
+      return;
+    }
+    if (state.comparisonRoleIds.length >= 4) {
+      showToast('比较集合最多 4 个职业，请先移除一个。', 'warning');
+      return;
+    }
     const result = store.getState().applyAction(
       { name: 'add_to_compare', context: { roleId }, at: now() },
       { origin: 'app-shell', reason: 'add-to-compare' },
     );
-    if (result.changed) showToast('已加入比较。', 'success');
-    else showToast('这个职业已经在比较集合中。', 'neutral');
+    if (result.changed) showToast('已加入比较，尚未进入比较阶段。', 'success');
+  }, [showToast]);
+
+  const replaceComparisonRole = useCallback((oldRoleId: string, newRoleId: string) => {
+    const store = storeRef.current;
+    if (!store || oldRoleId === newRoleId) return;
+    const current = store.getState().workspace;
+    if (!current.comparisonRoleIds.includes(oldRoleId)) return;
+    if (current.comparisonRoleIds.includes(newRoleId)) {
+      showToast('这个职业已经在比较集合中。', 'neutral');
+      return;
+    }
+    store.getState().mutate(
+      (workspace) => ({
+        ...workspace,
+        comparisonRoleIds: workspace.comparisonRoleIds.map((roleId) =>
+          roleId === oldRoleId ? newRoleId : roleId,
+        ),
+        focusedRoleId: workspace.focusedRoleId === oldRoleId ? newRoleId : workspace.focusedRoleId,
+        targetRoleId: workspace.targetRoleId === oldRoleId ? newRoleId : workspace.targetRoleId,
+        activeTask: {
+          ...workspace.activeTask,
+          narrative: workspace.activeTask.narrative,
+          updatedAt: now(),
+        },
+        updatedAt: now(),
+      }),
+      { origin: 'app-shell', reason: `replace-compare:${oldRoleId}->${newRoleId}` },
+    );
+    const name = getRole(newRoleId)?.displayName ?? newRoleId;
+    showToast(`已替换为${name}；比较维度保持不变。`, 'success');
+  }, [showToast]);
+
+  const toggleFavorite = useCallback((roleId: string) => {
+    const store = storeRef.current;
+    if (!store) return;
+    const current = store.getState().workspace;
+    const wasFavorite = current.selectedRoleIds.includes(roleId);
+    store.getState().mutate(
+      (workspace) => ({
+        ...workspace,
+        selectedRoleIds: wasFavorite
+          ? workspace.selectedRoleIds.filter((id) => id !== roleId)
+          : [...workspace.selectedRoleIds, roleId],
+        updatedAt: now(),
+      }),
+      { origin: 'app-shell', reason: `favorite:${roleId}` },
+    );
+    showToast(wasFavorite ? '已取消收藏。' : '已收藏；不会自动加入比较。', 'neutral');
   }, [showToast]);
 
   const removeFromCompare = useCallback((roleId: string) => {
@@ -671,6 +726,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         focusRole,
         addToCompare,
         removeFromCompare,
+        replaceComparisonRole,
+        toggleFavorite,
         setTargetRole,
         setDimensions,
         updatePreference,

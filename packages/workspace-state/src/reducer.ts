@@ -129,10 +129,8 @@ export function applyWorkspaceAction(
       }
       return {
         workspace: touch(workspace, action.at, {
-          focusedRoleId: workspace.focusedRoleId ?? roleId,
-          selectedRoleIds: workspace.selectedRoleIds.includes(roleId)
-            ? workspace.selectedRoleIds
-            : [...workspace.selectedRoleIds, roleId],
+          // Adding to comparison is intentionally independent from
+          // favoriting and from changing the currently focused role.
           comparisonRoleIds: [...workspace.comparisonRoleIds, roleId],
         }),
         changed: true,

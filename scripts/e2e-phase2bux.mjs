@@ -135,7 +135,7 @@ try {
   await shot(page, '07-workspace-surface.png');
 
   // U4: A2UI action and generation appear in task context.
-  const compareButtons = page.getByRole('button', { name: '加入比较' });
+  const compareButtons = page.locator('[data-testid="a2ui-surface"]').getByRole('button', { name: '加入比较' });
   if (await compareButtons.count()) {
     await compareButtons.first().click();
     await page.waitForTimeout(600);

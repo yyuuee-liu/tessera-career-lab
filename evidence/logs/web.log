@@ -732,3 +732,35 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 6:06:49 PM [vite] (client) hmr update /src/product/StageSurface.tsx
 6:06:56 PM [vite] (client) hmr update /src/product/StageSurface.tsx
 6:07:00 PM [vite] (client) hmr update /src/product/StageSurface.tsx
+11:11:51 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+11:11:52 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+11:11:52 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx, /src/product/UnderstandingDrawer.tsx
+11:11:52 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+11:11:52 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+11:12:10 PM [vite] (client) hmr update /src/product/stages.tsx
+11:12:25 PM [vite] (client) hmr update /src/product/stages.tsx
+11:12:43 PM [vite] (client) hmr update /src/product/stages.tsx
+11:12:52 PM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+11:13:06 PM [vite] (client) hmr update /src/product/product.css
+11:13:10 PM [vite] (client) hmr update /src/product/product.css
+11:13:44 PM [vite] (client) hmr update /src/product/stages.tsx
+11:13:44 PM [vite] (client) hmr update /src/product/product.css
+11:13:52 PM [vite] (client) hmr update /src/product/stages.tsx
+11:15:25 PM [vite] (client) hmr update /src/product/stages.tsx
+11:15:25 PM [vite] (client) hmr update /src/product/product.css
+11:15:41 PM [vite] (client) hmr update /src/product/stages.tsx
+11:16:25 PM [vite] (client) hmr update /src/product/product.css
+11:17:22 PM [vite] (client) hmr update /src/product/workspace-context.tsx
+11:17:22 PM [vite] (client) hmr update /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/phase0/Phase0App.tsx
+11:17:22 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+11:17:22 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx, /src/product/UnderstandingDrawer.tsx, /src/product/RolePickerDialog.tsx, /src/product/RadarPrototype.tsx
+11:17:23 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+11:17:23 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+11:17:24 PM [vite] http proxy error: /api/session?sessionId=4ef996cd-96ec-4e9e-acfe-ff38cfe33a17
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+11:17:51 PM [vite] (client) hmr update /src/product/shell.tsx
+11:17:51 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+11:17:51 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+11:17:54 PM [vite] (client) hmr update /src/product/HomePage.tsx
+11:19:32 PM [vite] (client) hmr update /src/product/RolePickerDialog.tsx

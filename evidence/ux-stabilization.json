@@ -1,0 +1,230 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-12T15:19:58.725Z",
+  "assertions": [
+    {
+      "message": "home shell is 1280px wide at 1440",
+      "at": "2026-11-12T15:19:42.382Z"
+    },
+    {
+      "message": "home has no horizontal overflow at 1440",
+      "at": "2026-11-12T15:19:42.416Z"
+    },
+    {
+      "message": "home shell is 1280px wide at 1920",
+      "at": "2026-11-12T15:19:44.598Z"
+    },
+    {
+      "message": "home is centered at 1920",
+      "at": "2026-11-12T15:19:44.598Z"
+    },
+    {
+      "message": "home has no horizontal overflow at 1920",
+      "at": "2026-11-12T15:19:44.618Z"
+    },
+    {
+      "message": "workspace shell is 1280px wide",
+      "at": "2026-11-12T15:19:46.679Z"
+    },
+    {
+      "message": "workspace has no horizontal overflow at 1440",
+      "at": "2026-11-12T15:19:46.680Z"
+    },
+    {
+      "message": "favorite adds a career to saved/favorite set",
+      "at": "2026-11-12T15:19:47.308Z"
+    },
+    {
+      "message": "favorite does not add to comparison",
+      "at": "2026-11-12T15:19:47.308Z"
+    },
+    {
+      "message": "favorite does not set target",
+      "at": "2026-11-12T15:19:47.308Z"
+    },
+    {
+      "message": "add-to-compare is independent from favorite",
+      "at": "2026-11-12T15:19:47.531Z"
+    },
+    {
+      "message": "adding to compare does not silently focus the role",
+      "at": "2026-11-12T15:19:47.531Z"
+    },
+    {
+      "message": "set-target is independent from compare/favorite",
+      "at": "2026-11-12T15:19:47.784Z"
+    },
+    {
+      "message": "candidate tray counts the batch",
+      "at": "2026-11-12T15:19:48.130Z"
+    },
+    {
+      "message": "batch compare does not silently add favorites",
+      "at": "2026-11-12T15:19:48.134Z"
+    },
+    {
+      "message": "start compare is enabled at 2 candidates",
+      "at": "2026-11-12T15:19:48.140Z"
+    },
+    {
+      "message": "batch selection stays in Explore before starting",
+      "at": "2026-11-12T15:19:48.532Z"
+    },
+    {
+      "message": "explicit start compare enters Compare",
+      "at": "2026-11-12T15:19:49.532Z"
+    },
+    {
+      "message": "stage rail follows Compare",
+      "at": "2026-11-12T15:19:49.535Z"
+    },
+    {
+      "message": "add-role opens an inline picker",
+      "at": "2026-11-12T15:19:50.204Z"
+    },
+    {
+      "message": "opening add picker does not navigate",
+      "at": "2026-11-12T15:19:50.204Z"
+    },
+    {
+      "message": "picker closes with Escape",
+      "at": "2026-11-12T15:19:50.807Z"
+    },
+    {
+      "message": "picker adds a role in place",
+      "at": "2026-11-12T15:19:51.804Z"
+    },
+    {
+      "message": "adding a role does not jump stages",
+      "at": "2026-11-12T15:19:51.804Z"
+    },
+    {
+      "message": "adding a role preserves dimensions",
+      "at": "2026-11-12T15:19:51.804Z"
+    },
+    {
+      "message": "three comparison chips visible",
+      "at": "2026-11-12T15:19:51.806Z"
+    },
+    {
+      "message": "remove works in place",
+      "at": "2026-11-12T15:19:52.504Z"
+    },
+    {
+      "message": "remove preserves dimensions",
+      "at": "2026-11-12T15:19:52.504Z"
+    },
+    {
+      "message": "replace opens inline picker",
+      "at": "2026-11-12T15:19:52.785Z"
+    },
+    {
+      "message": "replace inserts the new role",
+      "at": "2026-11-12T15:19:53.521Z"
+    },
+    {
+      "message": "replace removes the old role",
+      "at": "2026-11-12T15:19:53.522Z"
+    },
+    {
+      "message": "replace preserves dimensions",
+      "at": "2026-11-12T15:19:53.522Z"
+    },
+    {
+      "message": "replace does not jump stages",
+      "at": "2026-11-12T15:19:53.522Z"
+    },
+    {
+      "message": "radar prototype is present",
+      "at": "2026-11-12T15:19:53.881Z"
+    },
+    {
+      "message": "radar clearly labels Demo data",
+      "at": "2026-11-12T15:19:53.883Z"
+    },
+    {
+      "message": "radar shows non-fact boundary",
+      "at": "2026-11-12T15:19:53.884Z"
+    },
+    {
+      "message": "radar role switching is available",
+      "at": "2026-11-12T15:19:53.885Z"
+    },
+    {
+      "message": "radar dimension toggles are available",
+      "at": "2026-11-12T15:19:53.887Z"
+    },
+    {
+      "message": "radar shows metric definition/source",
+      "at": "2026-11-12T15:19:54.117Z"
+    },
+    {
+      "message": "compare shell is 1280px wide at 1920",
+      "at": "2026-11-12T15:19:55.084Z"
+    },
+    {
+      "message": "compare is centered at 1920",
+      "at": "2026-11-12T15:19:55.084Z"
+    },
+    {
+      "message": "compare has no horizontal overflow at 1920",
+      "at": "2026-11-12T15:19:55.084Z"
+    },
+    {
+      "message": "workspace shell is 1280px wide at 1920",
+      "at": "2026-11-12T15:19:56.894Z"
+    },
+    {
+      "message": "workspace is centered at 1920",
+      "at": "2026-11-12T15:19:56.895Z"
+    },
+    {
+      "message": "workspace has no horizontal overflow at 1920",
+      "at": "2026-11-12T15:19:56.896Z"
+    },
+    {
+      "message": "profile shell is 1280px wide at 1920",
+      "at": "2026-11-12T15:19:58.388Z"
+    },
+    {
+      "message": "profile is centered at 1920",
+      "at": "2026-11-12T15:19:58.388Z"
+    },
+    {
+      "message": "profile has no horizontal overflow at 1920",
+      "at": "2026-11-12T15:19:58.389Z"
+    },
+    {
+      "message": "no page errors",
+      "at": "2026-11-12T15:19:58.725Z"
+    },
+    {
+      "message": "no console errors",
+      "at": "2026-11-12T15:19:58.725Z"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/ux/01-home-1440.png",
+    "evidence/screenshots/ux/02-home-1920.png",
+    "evidence/screenshots/ux/03-explore-1440.png",
+    "evidence/screenshots/ux/04-explore-batch-selection.png",
+    "evidence/screenshots/ux/05-compare.png",
+    "evidence/screenshots/ux/06-compare-add-picker.png",
+    "evidence/screenshots/ux/07-compare-after-add.png",
+    "evidence/screenshots/ux/08-compare-replaced.png",
+    "evidence/screenshots/ux/09-radar.png",
+    "evidence/screenshots/ux/11-compare-1920.png",
+    "evidence/screenshots/ux/10-workspace-1920.png",
+    "evidence/screenshots/ux/12-profile-1920.png"
+  ],
+  "finalComparison": [
+    "technical-artist",
+    "ai-product-manager"
+  ],
+  "dimensions": [
+    "responsibilities",
+    "skills"
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}

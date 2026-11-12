@@ -1,0 +1,63 @@
+✓ first-time user has no profile
+✓ key uncertainty triggers a clarification card
+✓ clarify card asks goal direction
+✓ clarify card asks decision priority
+✓ each question explains its impact
+✓ screenshot 01-clarify-gate.png
+✓ analysis continues after answering clarification
+✓ task context records clarifications
+✓ task context shows human-readable answer
+✓ screenshot 02-clarify-context.png
+✓ clarification is not repeated after refresh
+✓ clarification answers survive refresh
+✓ new task can clarify once
+✓ skip still produces analysis
+✓ skipped clarification is recorded as an assumption
+✓ screenshot 03-clarify-skipped.png
+✓ clear task goes straight to analysis
+✓ Live is configured for the real DeepSeek run
+✓ Live response exposes new AI hypotheses
+✓ understanding entry shows pending hypotheses
+✓ screenshot 04-live-suggestions.png
+✓ conclusion feedback is recorded
+✓ screenshot 05-why-feedback.png
+✓ AI understanding opens as a light drawer
+✓ hypotheses are labelled
+✓ Live produced a UX/design hypothesis
+✓ user can add an explicit goal
+✓ conflict with Profile is surfaced
+✓ screenshot 06-understanding-conflict.png
+✓ explicit correction updates Profile
+✓ rejected hypothesis stays rejected
+✓ screenshot 07-understanding-corrected.png
+✓ confirmed information is not asked again
+✓ screenshot 08-live-corrected.png
+✓ corrected Live analysis carries the new goal
+✓ corrected Live analysis reassesses the original role
+✓ corrected Live analysis produces a substantively different result
+✓ task context shows the confirmed goal
+✓ task context surfaces the rejected hypothesis
+✓ confirmed goal persists
+✓ rejected hypothesis persists
+✓ profile correction persists after refresh
+✓ conclusion feedback survives refresh
+✓ screenshot 09-understanding-reloaded.png
+✓ no page errors
+✓ no console errors
+
+R1 E2E PASSED
+{
+  "assertions": 37,
+  "liveConfigured": true,
+  "screenshots": [
+    "evidence/screenshots/r1/01-clarify-gate.png",
+    "evidence/screenshots/r1/02-clarify-context.png",
+    "evidence/screenshots/r1/03-clarify-skipped.png",
+    "evidence/screenshots/r1/04-live-suggestions.png",
+    "evidence/screenshots/r1/05-why-feedback.png",
+    "evidence/screenshots/r1/06-understanding-conflict.png",
+    "evidence/screenshots/r1/07-understanding-corrected.png",
+    "evidence/screenshots/r1/08-live-corrected.png",
+    "evidence/screenshots/r1/09-understanding-reloaded.png"
+  ]
+}

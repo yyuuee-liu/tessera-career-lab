@@ -184,7 +184,7 @@ describe('applyWorkspaceAction', () => {
 
     expect(first.changed).toBe(true);
     expect(first.workspace.comparisonRoleIds).toEqual(['role-ta']);
-    expect(first.workspace.selectedRoleIds).toEqual(['role-ta']);
+    expect(first.workspace.selectedRoleIds).toEqual([]);
     expect(second.changed).toBe(false);
   });
 

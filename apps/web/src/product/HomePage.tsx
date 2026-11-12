@@ -200,7 +200,7 @@ export function HomePage() {
       </section>
 
       <footer className="tl-home-footer">
-        <span>Tessera Career Lab · Phase 2B-UX</span>
+        <span>Tessera Career Lab · R2 / UX Stabilization</span>
         <span>My Profile 与 Workspace Task State 独立 · A2UI 生成任务界面</span>
       </footer>
 

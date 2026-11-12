@@ -208,10 +208,10 @@ export function TaskLine({ onRegenerate }: { onRegenerate?: () => void }) {
         ) : (
           <button
             type="button"
-            className="tl-button tl-button--lime"
+            className="tl-button tl-button--quiet"
             onClick={() => navigateStage(suggestion.stage)}
           >
-            {suggestion.label}
+            {suggestion.label} →
           </button>
         )}
       </div>

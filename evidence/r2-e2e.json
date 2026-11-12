@@ -1,74 +1,74 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-12T10:14:31.654Z",
+  "generatedAt": "2026-11-12T15:26:08.098Z",
   "assertions": [
     {
       "message": "Live is configured",
-      "at": "2026-11-12T10:14:00.379Z"
+      "at": "2026-11-12T15:25:35.346Z"
     },
     {
       "message": "visual analysis tab is present",
-      "at": "2026-11-12T10:14:13.073Z"
+      "at": "2026-11-12T15:25:46.026Z"
     },
     {
       "message": "visual analysis rendered",
-      "at": "2026-11-12T10:14:13.077Z"
+      "at": "2026-11-12T15:25:46.029Z"
     },
     {
       "message": "visual analysis exposes component count and budget",
-      "at": "2026-11-12T10:14:13.078Z"
+      "at": "2026-11-12T15:25:46.031Z"
     },
     {
       "message": "AI narrative rendered",
-      "at": "2026-11-12T10:14:13.989Z"
+      "at": "2026-11-12T15:25:46.986Z"
     },
     {
       "message": "switching to AI narrative makes zero additional model calls",
-      "at": "2026-11-12T10:14:13.989Z"
+      "at": "2026-11-12T15:25:46.986Z"
     },
     {
       "message": "narrative keeps the same subject",
-      "at": "2026-11-12T10:14:13.989Z"
+      "at": "2026-11-12T15:25:46.986Z"
     },
     {
       "message": "short follow-up shows a direct answer",
-      "at": "2026-11-12T10:14:19.511Z"
+      "at": "2026-11-12T15:25:54.957Z"
     },
     {
       "message": "direct answer contains a substantive response",
-      "at": "2026-11-12T10:14:19.512Z"
+      "at": "2026-11-12T15:25:54.962Z"
     },
     {
       "message": "short answer keeps the existing visual surface",
-      "at": "2026-11-12T10:14:19.513Z"
+      "at": "2026-11-12T15:25:54.963Z"
     },
     {
       "message": "short answer uses its own model call",
-      "at": "2026-11-12T10:14:19.513Z"
+      "at": "2026-11-12T15:25:54.963Z"
     },
     {
       "message": "compare visual includes both roles",
-      "at": "2026-11-12T10:14:30.545Z"
+      "at": "2026-11-12T15:26:06.764Z"
     },
     {
       "message": "compare visual uses a Live call",
-      "at": "2026-11-12T10:14:30.546Z"
+      "at": "2026-11-12T15:26:06.765Z"
     },
     {
       "message": "compare narrative uses the same two roles",
-      "at": "2026-11-12T10:14:31.297Z"
+      "at": "2026-11-12T15:26:07.599Z"
     },
     {
       "message": "compare view switch makes zero additional model calls",
-      "at": "2026-11-12T10:14:31.297Z"
+      "at": "2026-11-12T15:26:07.599Z"
     },
     {
       "message": "no page errors",
-      "at": "2026-11-12T10:14:31.654Z"
+      "at": "2026-11-12T15:26:08.098Z"
     },
     {
       "message": "no console errors",
-      "at": "2026-11-12T10:14:31.654Z"
+      "at": "2026-11-12T15:26:08.098Z"
     }
   ],
   "screenshots": [
@@ -80,11 +80,11 @@
   ],
   "agentRequests": 3,
   "visual": {
-    "componentCount": 27,
+    "componentCount": 16,
     "budget": 28,
-    "meta": "LIVE\ndeepseek-flash\n10809 ms\n5763 tokens\n27 组件\n预算 28\nview: condition_decision\n可视化"
+    "meta": "LIVE\ndeepseek-flash\n8014 ms\n5164 tokens\n16 组件\n预算 28\nview: condition_decision\n可视化"
   },
-  "compareMeta": "LIVE\ndeepseek-flash\n9987 ms\n6711 tokens\n32 组件\n预算 34\nview: skill_comparison\n可视化",
+  "compareMeta": "LIVE\ndeepseek-flash\n10723 ms\n6981 tokens\n28 组件\n预算 34\nview: skill_comparison\n可视化",
   "consoleErrors": [],
   "pageErrors": []
 }

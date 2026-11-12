@@ -222,7 +222,7 @@ try {
   // Removing the final comparison role leaves an actionable empty stage, not
   // a locked one, and still keeps the decision note.
   await stage(page, '比较');
-  await page.locator('.tl-compare-roles .tl-chip--removable button').first().click();
+  await page.locator('.tl-compare-roles .tl-chip--removable button[aria-label^="移除"]').first().click();
   await page.waitForTimeout(700);
   await stage(page, '决策');
   await page.waitForTimeout(700);

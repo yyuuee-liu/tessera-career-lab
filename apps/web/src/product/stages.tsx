@@ -4,6 +4,8 @@ import { CATEGORY_LABELS, ROLE_CATEGORIES, getRole, searchRoles, type RoleCatego
 import type { StageId } from '@tessera/protocol';
 import { getStageView } from '@tessera/workspace-state';
 import { StageSurface } from './StageSurface';
+import { RolePickerDialog } from './RolePickerDialog';
+import { RadarPrototype } from './RadarPrototype';
 import { useWorkspace } from './workspace-context';
 
 interface StageProps {
@@ -40,7 +42,7 @@ function StageIntro({
 }
 
 export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: StageProps) {
-  const { workspace, focusRole, navigateStage } = useWorkspace();
+  const { workspace, focusRole, navigateStage, addToCompare, removeFromCompare, toggleFavorite, setTargetRole } = useWorkspace();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'all' | RoleCategory>('all');
 
@@ -60,6 +62,39 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
         title="先看清一个职业，再决定要不要继续"
         description="搜索职业名称或别名，打开画像。你可以把感兴趣的职业加入比较，或设为目标职业。"
       />
+
+      <section className="tl-card tl-candidate-tray" data-testid="candidate-tray">
+        <div>
+          <p className="tl-kicker">比较候选</p>
+          <h2>{workspace.comparisonRoleIds.length < 2 ? '选择 2–4 个职业，开始比较' : `已选 ${workspace.comparisonRoleIds.length} 个职业`}</h2>
+          <p>
+            收藏只保留职业；加入比较才会进入这组候选；设为目标职业不会自动改变比较集合。
+          </p>
+        </div>
+        <div className="tl-candidate-tray-actions">
+          <div className="tl-chip-list">
+            {workspace.comparisonRoleIds.map((roleId) => (
+              <span key={roleId} className="tl-chip tl-chip--removable">
+                {getRole(roleId)?.displayName ?? roleId}
+                <button type="button" onClick={() => removeFromCompare(roleId)} aria-label={`移除 ${roleId}`}>×</button>
+              </span>
+            ))}
+            {workspace.comparisonRoleIds.length === 0 ? <span className="tl-muted">尚未选择比较职业</span> : null}
+          </div>
+          <button
+            type="button"
+            className="tl-button tl-button--lime"
+            disabled={workspace.comparisonRoleIds.length < 2}
+            onClick={() => navigateStage('compare')}
+          >
+            开始比较{workspace.comparisonRoleIds.length >= 2 ? `（${workspace.comparisonRoleIds.length}）` : ''}
+            <span aria-hidden="true">→</span>
+          </button>
+          {workspace.comparisonRoleIds.length < 2 ? (
+            <p className="tl-meta-note">再选 {2 - workspace.comparisonRoleIds.length} 个即可开始；不会自动跳转。</p>
+          ) : null}
+        </div>
+      </section>
 
       <div className="tl-explore-layout">
         <aside className="tl-card tl-role-browser">
@@ -94,27 +129,63 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
           </div>
 
           <ul className="tl-role-list">
-            {roles.map((role) => (
-              <li key={role.roleId}>
-                <button
-                  type="button"
-                  className={`tl-role-item ${focused === role.roleId ? 'is-active' : ''}`}
-                  onClick={() => focusRole(role.roleId)}
-                >
-                  <span className="tl-role-item-head">
-                    <strong>{role.displayName}</strong>
-                    <span className={`tl-status-pill ${role.completeness === 'profile' ? 'is-ready' : ''}`}>
-                      {role.completeness === 'profile' ? '有画像' : '仅目录'}
+            {roles.map((role) => {
+              const inCompare = workspace.comparisonRoleIds.includes(role.roleId);
+              const favorite = workspace.selectedRoleIds.includes(role.roleId);
+              const isTarget = workspace.targetRoleId === role.roleId;
+              const compareFull = workspace.comparisonRoleIds.length >= 4;
+              return (
+                <li key={role.roleId} className={`tl-explore-role-row ${focused === role.roleId ? 'is-focused' : ''}`}>
+                  <button
+                    type="button"
+                    className={`tl-role-item ${focused === role.roleId ? 'is-active' : ''}`}
+                    onClick={() => focusRole(role.roleId)}
+                  >
+                    <span className="tl-role-item-head">
+                      <strong>{role.displayName}</strong>
+                      <span className={`tl-status-pill ${role.completeness === 'profile' ? 'is-ready' : ''}`}>
+                        {role.completeness === 'profile' ? '有画像' : '仅目录'}
+                      </span>
                     </span>
-                  </span>
-                  <span className="tl-role-item-desc">{role.shortDescription}</span>
-                  <span className="tl-role-item-meta">
-                    <span className="tl-role-item-mock">Mock</span>
-                    {role.aliases.slice(0, 2).join(' · ') || CATEGORY_LABELS[role.category]}
-                  </span>
-                </button>
-              </li>
-            ))}
+                    <span className="tl-role-item-desc">{role.shortDescription}</span>
+                    <span className="tl-role-item-meta">
+                      <span className="tl-role-item-mock">Mock</span>
+                      {role.aliases.slice(0, 2).join(' · ') || CATEGORY_LABELS[role.category]}
+                    </span>
+                  </button>
+                  <div className="tl-role-actions">
+                    <button
+                      type="button"
+                      className={`tl-role-action ${favorite ? 'is-on' : ''}`}
+                      onClick={() => toggleFavorite(role.roleId)}
+                      aria-pressed={favorite}
+                      title="收藏，不加入比较"
+                    >
+                      {favorite ? '已收藏' : '收藏'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`tl-role-action ${inCompare ? 'is-on' : ''}`}
+                      onClick={() => (inCompare ? removeFromCompare(role.roleId) : addToCompare(role.roleId))}
+                      aria-pressed={inCompare}
+                      disabled={!inCompare && compareFull}
+                      title={compareFull && !inCompare ? '比较集合已满，先移除一个' : '加入比较'}
+                    >
+                      {inCompare ? '已选比较' : compareFull ? '比较已满' : '加入比较'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`tl-role-action ${isTarget ? 'is-on' : ''}`}
+                      onClick={() => setTargetRole(role.roleId)}
+                      aria-pressed={isTarget}
+                      title="设为目标职业；不会自动收藏或加入比较"
+                    >
+                      {isTarget ? '目标职业' : '设为目标'}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
             {roles.length === 0 ? (
               <li className="tl-empty-note">
                 没有找到匹配的职业。试试别名，比如「TA」或「游戏策划」。
@@ -122,13 +193,6 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
             ) : null}
           </ul>
 
-          <button
-            type="button"
-            className="tl-text-button tl-role-browser-link"
-            onClick={() => navigateStage('compare')}
-          >
-            查看已选比较 →
-          </button>
         </aside>
 
         <div className="tl-surface-column">
@@ -155,12 +219,15 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
           ) : null}
         </div>
       </div>
+
+
     </div>
   );
 }
 
 export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: StageProps) {
-  const { workspace, removeFromCompare, setDimensions, navigateStage } = useWorkspace();
+  const { workspace, removeFromCompare, setDimensions } = useWorkspace();
+  const [picker, setPicker] = useState<{ mode: 'add' | 'replace'; targetRoleId?: string } | null>(null);
   if (!workspace) return null;
 
   const surfaceKey = `compare:${workspace.comparisonRoleIds.join(',')}:${workspace.comparisonDimensions.join(',')}`;
@@ -179,8 +246,17 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
           <span className="tl-kicker">比较集合</span>
           <div className="tl-chip-list">
             {workspace.comparisonRoleIds.map((roleId) => (
-              <span key={roleId} className="tl-chip tl-chip--removable">
+              <span key={roleId} className="tl-chip tl-chip--removable tl-chip--compare">
                 {getRole(roleId)?.displayName ?? roleId}
+                <button
+                  type="button"
+                  className="tl-chip-replace"
+                  onClick={() => setPicker({ mode: 'replace', targetRoleId: roleId })}
+                  aria-label={`替换 ${roleId}`}
+                  title="替换这个职业，保留比较维度"
+                >
+                  ↔
+                </button>
                 <button type="button" onClick={() => removeFromCompare(roleId)} aria-label={`移除 ${roleId}`}>
                   ×
                 </button>
@@ -190,7 +266,12 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
               <span className="tl-muted">还没有比较职业</span>
             ) : null}
           </div>
-          <button type="button" className="tl-text-button" onClick={() => navigateStage('explore')}>
+          <button
+            type="button"
+            className="tl-button tl-button--quiet"
+            data-testid="compare-add-role"
+            onClick={() => setPicker({ mode: 'add' })}
+          >
             + 添加职业
           </button>
         </div>
@@ -213,7 +294,12 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
             </button>
           ))}
         </div>
+        {workspace.comparisonRoleIds.length < 2 ? (
+          <p className="tl-compare-empty-note">再添加 {2 - workspace.comparisonRoleIds.length} 个职业即可开始有效比较；不会跳转离开 Compare。</p>
+        ) : null}
       </section>
+
+      <RadarPrototype />
 
       <StageSurface
         stage="compare"
@@ -228,6 +314,13 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
           <button type="button" onClick={onRegenerate}>重新生成比较</button>
         </div>
       ) : null}
+
+      <RolePickerDialog
+        open={Boolean(picker)}
+        mode={picker?.mode ?? 'add'}
+        targetRoleId={picker?.targetRoleId}
+        onClose={() => setPicker(null)}
+      />
     </div>
   );
 }

@@ -1,5 +1,28 @@
 # 运行证据
 
+## UX Stabilization
+
+| 路径 | 内容 |
+|---|---|
+| `screenshots/ux/00-before-home-1440.png` | 修复前首页（R2 提交） |
+| `screenshots/ux/00-before-explore-1440.png` | 修复前 Explore |
+| `screenshots/ux/00-before-compare-1440.png` | 修复前 Compare |
+| `screenshots/ux/01-home-1440.png` | 1440 首页 1280 shell |
+| `screenshots/ux/02-home-1920.png` | 1920 首页居中 |
+| `screenshots/ux/03-explore-1440.png` | 修复后 Workspace |
+| `screenshots/ux/04-explore-batch-selection.png` | 批量候选 + 开始比较 |
+| `screenshots/ux/05-compare.png` | Compare + 雷达 |
+| `screenshots/ux/06-compare-add-picker.png` | 原位添加抽屉 |
+| `screenshots/ux/07-compare-after-add.png` | 原位添加后 |
+| `screenshots/ux/08-compare-replaced.png` | 替换后保留维度 |
+| `screenshots/ux/09-radar.png` | 交互雷达 Demo |
+| `screenshots/ux/10-workspace-1920.png` | 1920 Workspace |
+| `screenshots/ux/11-compare-1920.png` | 1920 Compare |
+| `screenshots/ux/12-profile-1920.png` | 1920 My Profile |
+| `ux-stabilization.json` | UX E2E（50 assertions） |
+| `logs/e2e-ux-stabilization.log` | UX E2E 输出 |
+| `logs/typecheck-ux.log` / `test-ux.log` / `build-ux.log` | 全量检查 |
+
 ## R2（AnalysisResult / 双模式）
 
 | 路径 | 内容 |
