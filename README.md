@@ -1,6 +1,6 @@
 # Tessera Career Lab
 
-> UI Refinement — 1120px 主阅读区、Compare 1200px 局部扩展、雷达 Hover/Click/Filter。  
+> UI Refinement — 1320px 响应式 Shell、确定性 Compare 板/矩阵、雷达 Hover/Click/Filter。  
 > R2 的 AnalysisResult、双模式与 R1 理解/反馈机制保留。  
 > 状态：UX Stabilization 完成，等待人工体验验收；**R3a 未开始**。
 
@@ -16,7 +16,7 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 - Phase 2B-UX U1–U4：独立 UserProfile、5 步可跳过建档、首页首次/历史状态、Workspace 主 Agent 输入、意图预览、TaskConversation 与生成依据。
 - R1：独立 UserUnderstanding（Confirmed / Hypothesis / Open / Rejected）、Clarify Gate、Why 依据面板、结论反馈与纠正再分析。
 - R2：统一 AnalysisResult；短追问直接回答；复杂任务生成 A2UI；可视化/AI 解读零额外模型调用；阶段组件预算。
-- UI Refinement：1120px 阅读 shell、Compare 1200px 局部扩展、728px AI 解读列宽、雷达 Hover/Click/Filter 与 Live 数据边界。
+- UI Refinement：1320px 响应式 shell、职业卡片状态规范、确定性 Compare 共性/差异板与多维矩阵、雷达浮动 Tooltip 与数据不足状态表。
 
 ## 快速启动
 
@@ -54,7 +54,7 @@ pnpm e2e:phase2bux # U1–U4（47 assertions，含真实 Live）
 pnpm e2e:phase2bux:recovery # 首页历史 + 刷新恢复（12 assertions）
 pnpm e2e:r1 # R1 理解/澄清/反馈（37 assertions，含真实 Live）
 pnpm e2e:r2 # R2 双模式/短回答/预算（17 assertions，含 3 次真实 Live）
-pnpm e2e:ux # 版式/Explore/Compare/雷达交互（72 assertions）
+pnpm e2e:ux # Shell/卡片状态/Compare 矩阵/雷达交互（83 assertions）
 pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getRole } from '@tessera/career-data';
 import { useWorkspace } from './workspace-context';
 
@@ -26,6 +26,13 @@ const DEMO_VALUES: Record<string, Values> = {
 const COLORS = ['#171A17', '#A7C31F', '#C8A96A', '#6E7D8D'];
 const CENTER = { x: 360, y: 198 };
 const RADIUS = 138;
+
+interface HoverState {
+  dimensionId: DimensionId;
+  roleId?: string;
+  anchorX: number;
+  anchorY: number;
+}
 
 function valuesFor(roleId: string): Values | null {
   return DEMO_VALUES[roleId] ?? null;
@@ -73,7 +80,7 @@ export function RadarPrototype() {
   const [visibleRoles, setVisibleRoles] = useState<string[]>(roleIds);
   const [visibleDimensions, setVisibleDimensions] = useState<DimensionId[]>(DIMENSIONS.map((item) => item.id));
   const [selectedDimension, setSelectedDimension] = useState<DimensionId>('breadth');
-  const [hover, setHover] = useState<{ dimensionId: DimensionId; roleId?: string } | null>(null);
+  const [hover, setHover] = useState<HoverState | null>(null);
 
   useEffect(() => {
     setVisibleRoles((current) => {
@@ -90,13 +97,8 @@ export function RadarPrototype() {
     .map((roleId) => ({ roleId, values: valuesFor(roleId) }))
     .filter((entry): entry is { roleId: string; values: Values } => entry.values !== null);
   const selected = DIMENSIONS.find((dimension) => dimension.id === selectedDimension)!;
-  const hovered = hover ? DIMENSIONS.find((dimension) => dimension.id === hover.dimensionId) : null;
-  const inspected = hovered ?? selected;
-  const hoverValues = activeRoles.map((roleId) => ({
-    roleId,
-    value: valuesFor(roleId)?.[inspected.id] ?? null,
-  }));
-  const hoverDifference = difference(hoverValues.map((entry) => entry.value));
+  const selectedValues = activeRoles.map((roleId) => ({ roleId, value: valuesFor(roleId)?.[selected.id] ?? null }));
+  const canRadar = series.length >= 2 && activeDimensions.length >= 3;
 
   if (mode === 'live') {
     return (
@@ -110,9 +112,7 @@ export function RadarPrototype() {
         </div>
         <div className="tl-radar-live-empty">
           <strong>数据不足，暂不绘制雷达</strong>
-          <p>
-            当前为 Live 模式。真实、可靠且同口径的职业指标尚未接入，因此不展示任何 Demo 评分，也不补 0 或生成推断分数。
-          </p>
+          <p>当前为 Live 模式。真实、可靠且同口径的职业指标尚未接入，因此不展示任何 Demo 评分，也不补 0 或生成推断分数。</p>
           <p>可以切换到 Mock 模式查看交互原型；Demo 分数不会参与 Live 分析。</p>
         </div>
       </section>
@@ -143,6 +143,7 @@ export function RadarPrototype() {
       }
       return [...current, roleId];
     });
+    setHover(null);
   }
 
   function toggleDimension(dimension: DimensionId) {
@@ -155,6 +156,7 @@ export function RadarPrototype() {
       }
       return [...current, dimension];
     });
+    setHover(null);
   }
 
   function selectDimension(dimension: DimensionId) {
@@ -164,11 +166,21 @@ export function RadarPrototype() {
     setSelectedDimension(dimension);
   }
 
-  function hoverPoint(dimensionId: DimensionId, roleId?: string) {
-    setHover({ dimensionId, roleId });
+  function showTooltip(dimensionId: DimensionId, roleId?: string, anchorX = 360, anchorY = 46) {
+    setHover({ dimensionId, roleId, anchorX, anchorY });
   }
 
-  const selectedValues = activeRoles.map((roleId) => ({ roleId, value: valuesFor(roleId)?.[selected.id] ?? null }));
+  function tooltipStyle(): React.CSSProperties {
+    const y = Math.min(48, Math.max(6, (hover?.anchorY ?? 46) / 396 * 100));
+    // Keep the tooltip in the empty gutter to the right of the chart on wide
+    // desktops. It never covers the polygon or its labels.
+    return { left: 'calc(100% + 14px)', top: `${y}%` };
+  }
+
+  const hovered = hover ? DIMENSIONS.find((dimension) => dimension.id === hover.dimensionId) : null;
+  const hoverValues = hovered
+    ? activeRoles.map((roleId) => ({ roleId, value: valuesFor(roleId)?.[hovered.id] ?? null }))
+    : [];
 
   return (
     <section className="tl-card tl-radar-card" data-testid="radar-prototype">
@@ -176,9 +188,7 @@ export function RadarPrototype() {
         <div>
           <p className="tl-kicker">Radar · 交互原型</p>
           <h2>指标雷达图</h2>
-          <p>
-            Demo 数据，仅用于验证 Hover / Click / Filter 交互；真实数据接入前不参与 Live 分析，不生成职业评分。
-          </p>
+          <p>Demo 数据，仅用于验证 Hover / Click / Filter；真实同口径数据接入前不参与 Live 分析，不生成职业评分。</p>
         </div>
         <span className="tl-demo-badge">DEMO · 非事实</span>
       </div>
@@ -194,8 +204,8 @@ export function RadarPrototype() {
               className={`tl-radar-role ${visibleRoles.includes(roleId) ? 'is-on' : ''} ${hasData ? '' : 'is-missing'}`}
               onClick={() => toggleRole(roleId)}
               aria-pressed={visibleRoles.includes(roleId)}
-              disabled={!hasData}
-              title={hasData ? '显示/隐藏该职业' : 'Demo 数据不足'}
+              disabled={!hasData || (visibleRoles.length === 1 && visibleRoles.includes(roleId))}
+              title={!hasData ? 'Demo 数据不足' : visibleRoles.length === 1 && visibleRoles.includes(roleId) ? '至少保留一个职业图例' : '显示/隐藏该职业'}
             >
               <span style={{ background: COLORS[index % COLORS.length] }} />
               {roleName(roleId)}
@@ -207,133 +217,181 @@ export function RadarPrototype() {
       </div>
 
       <div className="tl-radar-chart-shell">
-        <div className="tl-radar-hoverbar" role="tooltip" aria-live="polite">
-          <>
-            <strong>{inspected.label}</strong>
-            <span>差异 {hoverDifference}</span>
-            <span className="tl-radar-tooltip-values">
-              {hoverValues.map((entry) => `${roleName(entry.roleId)} ${entry.value === null ? '数据不足' : `${entry.value}/5`}`).join(' · ')}
-            </span>
-            <span className="tl-demo-badge">DEMO</span>
-            <span>{inspected.source}</span>
-          </>
-        </div>
+        <p className="tl-radar-hint">悬停维度标签、轴线端点或数据节点查看提示；点击维度固定详情。移动端点击即可。</p>
 
-        <svg className="tl-radar-chart" viewBox="0 0 720 396" role="img" aria-label="Demo 职业指标雷达图">
-          {[1, 2, 3, 4, 5].map((level) => (
-            <polygon
-              key={level}
-              points={DIMENSIONS.map((_, index) => {
-                const p = point(index, level, DIMENSIONS.length);
-                return `${p.x},${p.y}`;
-              }).join(' ')}
-              className="tl-radar-grid"
-            />
-          ))}
-          {activeDimensions.map((dimension) => {
-            const index = activeDimensions.findIndex((item) => item.id === dimension.id);
-            const p = point(index, 5, activeDimensions.length);
-            return (
-              <line
-                key={dimension.id}
-                x1={CENTER.x}
-                y1={CENTER.y}
-                x2={p.x}
-                y2={p.y}
-                className={`tl-radar-axis ${hovered && hovered.id !== dimension.id ? 'is-dimmed' : ''}`}
-              />
-            );
-          })}
-          {series.map((entry) => {
-            const colorIndex = roleIds.indexOf(entry.roleId);
-            const dimmed = hover?.roleId ? hover.roleId !== entry.roleId : false;
-            return (
-              <polygon
-                key={entry.roleId}
-                points={polygon(entry.values, activeDimensions)}
-                fill={COLORS[colorIndex % COLORS.length]}
-                fillOpacity={0.1}
-                stroke={COLORS[colorIndex % COLORS.length]}
-                strokeWidth={2}
-                className={`tl-radar-series ${dimmed ? 'is-dimmed' : ''}`}
-              >
-                <title>{roleName(entry.roleId)}</title>
-              </polygon>
-            );
-          })}
-          {series.flatMap((entry) => {
-            const colorIndex = roleIds.indexOf(entry.roleId);
-            return activeDimensions.map((dimension) => {
-              const index = activeDimensions.findIndex((item) => item.id === dimension.id);
-              const p = point(index, entry.values[dimension.id], activeDimensions.length);
-              const dimmed = hover?.roleId ? hover.roleId !== entry.roleId : hover?.dimensionId ? hover.dimensionId !== dimension.id : false;
-              return (
-                <circle
-                  key={`${entry.roleId}-${dimension.id}`}
-                  cx={p.x}
-                  cy={p.y}
-                  r={4}
-                  fill={COLORS[colorIndex % COLORS.length]}
-                  className={`tl-radar-node ${dimmed ? 'is-dimmed' : ''}`}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${roleName(entry.roleId)} ${dimension.label} ${entry.values[dimension.id]} / 5`}
-                  onMouseEnter={() => hoverPoint(dimension.id, entry.roleId)}
-                  onMouseLeave={() => setHover(null)}
-                  onFocus={() => {
-                    setSelectedDimension(dimension.id);
-                    hoverPoint(dimension.id, entry.roleId);
-                  }}
-                  onBlur={() => setHover(null)}
-                  onClick={() => selectDimension(dimension.id)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      selectDimension(dimension.id);
-                    }
-                  }}
+        {canRadar ? (
+          <>
+            <svg className="tl-radar-chart" viewBox="0 0 720 396" role="img" aria-label="Demo 职业指标雷达图">
+              {[1, 2, 3, 4, 5].map((level) => (
+                <polygon
+                  key={level}
+                  points={activeDimensions.map((_, index) => {
+                    const p = point(index, level, activeDimensions.length);
+                    return `${p.x},${p.y}`;
+                  }).join(' ')}
+                  className="tl-radar-grid"
                 />
-              );
-            });
-          })}
-          {activeDimensions.map((dimension) => {
-            const index = activeDimensions.findIndex((item) => item.id === dimension.id);
-            const p = point(index, 5.9, activeDimensions.length);
-            const dimmed = hover?.dimensionId ? hover.dimensionId !== dimension.id : false;
-            return (
-              <g
-                key={dimension.id}
-                tabIndex={0}
-                role="button"
-                aria-label={`查看 ${dimension.label} 指标`}
-                className={`tl-radar-label-group ${dimmed ? 'is-dimmed' : ''} ${hovered?.id === dimension.id ? 'is-active' : ''}`}
-                onMouseEnter={() => hoverPoint(dimension.id)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => {
-                  setSelectedDimension(dimension.id);
-                  hoverPoint(dimension.id);
-                }}
-                onBlur={() => setHover(null)}
-                onClick={() => selectDimension(dimension.id)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    selectDimension(dimension.id);
-                  }
-                }}
-              >
-                <text
-                  x={p.x}
-                  y={p.y}
-                  textAnchor={p.x < CENTER.x - 8 ? 'end' : p.x > CENTER.x + 8 ? 'start' : 'middle'}
-                  className="tl-radar-label"
-                >
-                  {dimension.label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+              ))}
+              {activeDimensions.map((dimension, index) => {
+                const p = point(index, 5, activeDimensions.length);
+                return (
+                  <line
+                    key={dimension.id}
+                    x1={CENTER.x}
+                    y1={CENTER.y}
+                    x2={p.x}
+                    y2={p.y}
+                    className={`tl-radar-axis ${hovered && hovered.id !== dimension.id ? 'is-dimmed' : ''}`}
+                  />
+                );
+              })}
+              {series.map((entry) => {
+                const colorIndex = roleIds.indexOf(entry.roleId);
+                const dimmed = hover?.roleId ? hover.roleId !== entry.roleId : false;
+                return (
+                  <polygon
+                    key={entry.roleId}
+                    points={polygon(entry.values, activeDimensions)}
+                    fill={COLORS[colorIndex % COLORS.length]}
+                    fillOpacity={0.09}
+                    stroke={COLORS[colorIndex % COLORS.length]}
+                    strokeWidth={1.8}
+                    className={`tl-radar-series ${dimmed ? 'is-dimmed' : ''}`}
+                  >
+                    <title>{roleName(entry.roleId)}</title>
+                  </polygon>
+                );
+              })}
+              {series.flatMap((entry) => {
+                const colorIndex = roleIds.indexOf(entry.roleId);
+                return activeDimensions.map((dimension, index) => {
+                  const p = point(index, entry.values[dimension.id], activeDimensions.length);
+                  const dimmed = hover?.roleId ? hover.roleId !== entry.roleId : hover?.dimensionId ? hover.dimensionId !== dimension.id : false;
+                  return (
+                    <circle
+                      key={`${entry.roleId}-${dimension.id}`}
+                      cx={p.x}
+                      cy={p.y}
+                      r={3.6}
+                      fill={COLORS[colorIndex % COLORS.length]}
+                      className={`tl-radar-node ${dimmed ? 'is-dimmed' : ''}`}
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`${roleName(entry.roleId)} ${dimension.label} ${entry.values[dimension.id]} / 5`}
+                      onMouseEnter={() => showTooltip(dimension.id, entry.roleId, p.x, p.y)}
+                      onMouseLeave={() => setHover(null)}
+                      onFocus={() => {
+                        setSelectedDimension(dimension.id);
+                        showTooltip(dimension.id, entry.roleId, p.x, p.y);
+                      }}
+                      onBlur={() => setHover(null)}
+                      onClick={() => selectDimension(dimension.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          selectDimension(dimension.id);
+                        }
+                      }}
+                    />
+                  );
+                });
+              })}
+              {activeDimensions.map((dimension, index) => {
+                const p = point(index, 6.15, activeDimensions.length);
+                const dimmed = hover?.dimensionId ? hover.dimensionId !== dimension.id : false;
+                return (
+                  <g
+                    key={dimension.id}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`查看 ${dimension.label} 指标`}
+                    className={`tl-radar-label-group ${dimmed ? 'is-dimmed' : ''} ${hovered?.id === dimension.id ? 'is-active' : ''}`}
+                    onMouseEnter={() => showTooltip(dimension.id, undefined, p.x, p.y)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => {
+                      setSelectedDimension(dimension.id);
+                      showTooltip(dimension.id, undefined, p.x, p.y);
+                    }}
+                    onBlur={() => setHover(null)}
+                    onClick={() => selectDimension(dimension.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        selectDimension(dimension.id);
+                      }
+                    }}
+                  >
+                    <text
+                      x={p.x}
+                      y={p.y}
+                      textAnchor={p.x < CENTER.x - 8 ? 'end' : p.x > CENTER.x + 8 ? 'start' : 'middle'}
+                      className="tl-radar-label"
+                    >
+                      {dimension.label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+
+            {hover && hovered ? (
+              <div className="tl-radar-tooltip" role="tooltip" style={tooltipStyle()}>
+                <div className="tl-radar-tooltip-head">
+                  <strong>{hovered.label}</strong>
+                  <span className="tl-demo-badge">DEMO</span>
+                </div>
+                <p>{hovered.definition}</p>
+                <div className="tl-radar-tooltip-values">
+                  {hoverValues.map((entry) => (
+                    <span key={entry.roleId} className={entry.roleId === hover.roleId ? 'is-highlighted' : ''}>
+                      {roleName(entry.roleId)} <strong>{entry.value === null ? '数据不足' : `${entry.value}/5`}</strong>
+                    </span>
+                  ))}
+                </div>
+                <div className="tl-radar-tooltip-meta">
+                  <span>差异 {difference(hoverValues.map((entry) => entry.value))}</span>
+                  <span>Demo fixture v1 · 非真实职业评分</span>
+                  {hoverValues.some((entry) => entry.value === null) ? <span>缺失数据未补 0</span> : null}
+                </div>
+              </div>
+            ) : null}
+          </>
+        ) : (
+          <div className="tl-radar-status-panel" data-testid="radar-status-table">
+            <div className="tl-insight-section-head">
+              <h3>数据不足，改为状态表</h3>
+              <span className="tl-data-status tl-data-status--insufficient">不绘制雷达</span>
+            </div>
+            <p>当前有效职业少于 2 个或有效维度少于 3 个。缺失值不会被当作 0，也不会生成替代评分。</p>
+            <div className="tl-matrix-scroll">
+              <table className="tl-radar-status-table">
+                <thead>
+                  <tr>
+                    <th>维度</th>
+                    {activeRoles.map((roleId) => <th key={roleId}>{roleName(roleId)}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {activeDimensions.map((dimension) => (
+                    <tr key={dimension.id}>
+                      <th>{dimension.label}</th>
+                      {activeRoles.map((roleId) => {
+                        const value = valuesFor(roleId)?.[dimension.id] ?? null;
+                        return (
+                          <td key={roleId}>
+                            <span className={value === null ? 'tl-data-status tl-data-status--insufficient' : 'tl-data-status tl-data-status--derived'}>
+                              {value === null ? '数据不足' : `Demo ${value}/5`}
+                            </span>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </div>
 
       <div
@@ -342,12 +400,12 @@ export function RadarPrototype() {
           const dimensionId = (event.target as HTMLElement).getAttribute('data-dimension') as DimensionId | null;
           if (dimensionId && DIMENSIONS.some((dimension) => dimension.id === dimensionId)) {
             setSelectedDimension(dimensionId);
-            hoverPoint(dimensionId);
+            showTooltip(dimensionId);
           }
         }}
       >
         <div>
-          <p className="tl-kicker">显示维度 · 点击筛选</p>
+          <p className="tl-kicker">显示维度 · 点击标签查看，−/+ 筛选</p>
           <div className="tl-radar-dimensions">
             {DIMENSIONS.map((dimension) => (
               <span
@@ -359,11 +417,11 @@ export function RadarPrototype() {
                   data-dimension={dimension.id}
                   className={`tl-radar-dimension ${visibleDimensions.includes(dimension.id) ? 'is-on' : ''} ${selectedDimension === dimension.id ? 'is-selected' : ''}`}
                   onClick={() => selectDimension(dimension.id)}
-                  onMouseEnter={() => hoverPoint(dimension.id)}
+                  onMouseEnter={() => showTooltip(dimension.id)}
                   onMouseLeave={() => setHover(null)}
                   onFocus={() => {
                     setSelectedDimension(dimension.id);
-                    hoverPoint(dimension.id);
+                    showTooltip(dimension.id);
                   }}
                   onBlur={() => setHover(null)}
                   aria-pressed={visibleDimensions.includes(dimension.id)}

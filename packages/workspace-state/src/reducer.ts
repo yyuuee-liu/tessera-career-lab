@@ -261,9 +261,8 @@ export function applyWorkspaceAction(
         workspace: touch(workspace, action.at, {
           targetRoleId: roleId,
           focusedRoleId: roleId,
-          selectedRoleIds: workspace.selectedRoleIds.includes(roleId)
-            ? workspace.selectedRoleIds
-            : [...workspace.selectedRoleIds, roleId],
+          // Target is a separate business state from favorite/compare.
+          selectedRoleIds: workspace.selectedRoleIds,
         }),
         changed: true,
         reason: `set_target_role:${roleId}`,

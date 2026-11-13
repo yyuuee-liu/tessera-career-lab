@@ -1,155 +1,155 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-12T16:44:56.305Z",
+  "generatedAt": "2026-11-13T06:00:33.851Z",
   "liveConfigured": true,
   "assertions": [
     {
       "message": "first-time user has no profile",
-      "at": "2026-11-12T16:43:36.585Z"
+      "at": "2026-11-13T05:59:13.654Z"
     },
     {
       "message": "key uncertainty triggers a clarification card",
-      "at": "2026-11-12T16:43:38.125Z"
+      "at": "2026-11-13T05:59:15.198Z"
     },
     {
       "message": "clarify card asks goal direction",
-      "at": "2026-11-12T16:43:38.128Z"
+      "at": "2026-11-13T05:59:15.200Z"
     },
     {
       "message": "clarify card asks decision priority",
-      "at": "2026-11-12T16:43:38.128Z"
+      "at": "2026-11-13T05:59:15.200Z"
     },
     {
       "message": "each question explains its impact",
-      "at": "2026-11-12T16:43:38.128Z"
+      "at": "2026-11-13T05:59:15.200Z"
     },
     {
       "message": "analysis continues after answering clarification",
-      "at": "2026-11-12T16:43:39.826Z"
+      "at": "2026-11-13T05:59:16.864Z"
     },
     {
       "message": "task context records clarifications",
-      "at": "2026-11-12T16:43:40.226Z"
+      "at": "2026-11-13T05:59:17.272Z"
     },
     {
       "message": "task context shows human-readable answer",
-      "at": "2026-11-12T16:43:40.226Z"
+      "at": "2026-11-13T05:59:17.272Z"
     },
     {
       "message": "clarification is not repeated after refresh",
-      "at": "2026-11-12T16:43:42.139Z"
+      "at": "2026-11-13T05:59:19.279Z"
     },
     {
       "message": "clarification answers survive refresh",
-      "at": "2026-11-12T16:43:42.483Z"
+      "at": "2026-11-13T05:59:19.628Z"
     },
     {
       "message": "new task can clarify once",
-      "at": "2026-11-12T16:43:44.624Z"
+      "at": "2026-11-13T05:59:21.812Z"
     },
     {
       "message": "skip still produces analysis",
-      "at": "2026-11-12T16:43:45.659Z"
+      "at": "2026-11-13T05:59:22.844Z"
     },
     {
       "message": "skipped clarification is recorded as an assumption",
-      "at": "2026-11-12T16:43:46.007Z"
+      "at": "2026-11-13T05:59:23.181Z"
     },
     {
       "message": "clear task goes straight to analysis",
-      "at": "2026-11-12T16:43:48.616Z"
+      "at": "2026-11-13T05:59:25.814Z"
     },
     {
       "message": "Live is configured for the real DeepSeek run",
-      "at": "2026-11-12T16:43:50.405Z"
+      "at": "2026-11-13T05:59:27.832Z"
     },
     {
       "message": "Live response exposes new AI hypotheses",
-      "at": "2026-11-12T16:44:01.331Z"
+      "at": "2026-11-13T05:59:36.345Z"
     },
     {
       "message": "understanding entry shows pending hypotheses",
-      "at": "2026-11-12T16:44:01.339Z"
+      "at": "2026-11-13T05:59:36.359Z"
     },
     {
       "message": "conclusion feedback is recorded",
-      "at": "2026-11-12T16:44:02.355Z"
+      "at": "2026-11-13T05:59:37.349Z"
     },
     {
       "message": "AI understanding opens as a light drawer",
-      "at": "2026-11-12T16:44:03.134Z"
+      "at": "2026-11-13T05:59:38.095Z"
     },
     {
       "message": "hypotheses are labelled",
-      "at": "2026-11-12T16:44:03.136Z"
+      "at": "2026-11-13T05:59:38.096Z"
     },
     {
       "message": "Live produced a UX/design hypothesis",
-      "at": "2026-11-12T16:44:03.138Z"
+      "at": "2026-11-13T05:59:38.100Z"
     },
     {
       "message": "user can add an explicit goal",
-      "at": "2026-11-12T16:44:03.764Z"
+      "at": "2026-11-13T05:59:38.727Z"
     },
     {
       "message": "conflict with Profile is surfaced",
-      "at": "2026-11-12T16:44:03.765Z"
+      "at": "2026-11-13T05:59:38.730Z"
     },
     {
       "message": "explicit correction updates Profile",
-      "at": "2026-11-12T16:44:04.646Z"
+      "at": "2026-11-13T05:59:39.642Z"
     },
     {
       "message": "rejected hypothesis stays rejected",
-      "at": "2026-11-12T16:44:04.647Z"
+      "at": "2026-11-13T05:59:39.644Z"
     },
     {
       "message": "confirmed information is not asked again",
-      "at": "2026-11-12T16:44:07.240Z"
+      "at": "2026-11-13T05:59:42.514Z"
     },
     {
       "message": "corrected Live analysis carries the new goal",
-      "at": "2026-11-12T16:44:44.241Z"
+      "at": "2026-11-13T06:00:21.829Z"
     },
     {
       "message": "corrected Live analysis reassesses the original role",
-      "at": "2026-11-12T16:44:44.241Z"
+      "at": "2026-11-13T06:00:21.829Z"
     },
     {
       "message": "corrected Live analysis produces a substantively different result",
-      "at": "2026-11-12T16:44:44.241Z"
+      "at": "2026-11-13T06:00:21.829Z"
     },
     {
       "message": "task context shows the confirmed goal",
-      "at": "2026-11-12T16:44:44.615Z"
+      "at": "2026-11-13T06:00:22.225Z"
     },
     {
       "message": "task context surfaces the rejected hypothesis",
-      "at": "2026-11-12T16:44:44.615Z"
+      "at": "2026-11-13T06:00:22.225Z"
     },
     {
       "message": "confirmed goal persists",
-      "at": "2026-11-12T16:44:54.981Z"
+      "at": "2026-11-13T06:00:32.482Z"
     },
     {
       "message": "rejected hypothesis persists",
-      "at": "2026-11-12T16:44:54.981Z"
+      "at": "2026-11-13T06:00:32.483Z"
     },
     {
       "message": "profile correction persists after refresh",
-      "at": "2026-11-12T16:44:54.981Z"
+      "at": "2026-11-13T06:00:32.483Z"
     },
     {
       "message": "conclusion feedback survives refresh",
-      "at": "2026-11-12T16:44:55.343Z"
+      "at": "2026-11-13T06:00:32.858Z"
     },
     {
       "message": "no page errors",
-      "at": "2026-11-12T16:44:56.305Z"
+      "at": "2026-11-13T06:00:33.851Z"
     },
     {
       "message": "no console errors",
-      "at": "2026-11-12T16:44:56.305Z"
+      "at": "2026-11-13T06:00:33.851Z"
     }
   ],
   "screenshots": [
@@ -167,74 +167,74 @@
     "schemaVersion": 1,
     "items": [
       {
-        "id": "understanding-1eb8c8fe-b499-4ea0-87ed-a2cc8243acb3",
+        "id": "understanding-5c46148b-1ebf-43b1-949f-c18230f67feb",
         "dimension": "values",
-        "statement": "创意表达与 UX 设计的兴趣可能高于工程实现本身",
+        "statement": "可能更看重创意与 UX 设计带来的直接创作感",
         "status": "rejected",
         "source": "user",
         "sourceRefs": [
-          "ee9150af-aa39-47ca-b669-59265e64dfd9",
-          "fa94250f-eb5f-4917-a5dd-6d34c7a73431"
+          "f353dab8-766b-4b7a-add9-8816361f710d",
+          "085e7ebb-a35b-4a77-bdf0-c6be0d16cfbe"
         ],
         "impact": "high",
-        "createdAt": "2026-11-12T16:44:00.609Z",
-        "updatedAt": "2026-11-12T16:44:03.156Z"
+        "createdAt": "2026-11-13T05:59:35.618Z",
+        "updatedAt": "2026-11-13T05:59:38.116Z"
       },
       {
-        "id": "understanding-6cb65e95-4de4-435a-9cb4-fdcd85bf0c47",
+        "id": "understanding-8b2d8e74-e59b-4a72-9f77-90885a68405c",
         "dimension": "decisionCriteria",
-        "statement": "收入是中等权重因素，不是首要决定条件",
+        "statement": "收入是重要但非唯一的决策因素",
         "status": "hypothesis",
         "source": "ai_inference",
         "sourceRefs": [
-          "ee9150af-aa39-47ca-b669-59265e64dfd9",
-          "fa94250f-eb5f-4917-a5dd-6d34c7a73431"
+          "f353dab8-766b-4b7a-add9-8816361f710d",
+          "085e7ebb-a35b-4a77-bdf0-c6be0d16cfbe"
         ],
         "impact": "medium",
-        "createdAt": "2026-11-12T16:44:00.609Z",
-        "updatedAt": "2026-11-12T16:44:00.609Z"
+        "createdAt": "2026-11-13T05:59:35.618Z",
+        "updatedAt": "2026-11-13T05:59:35.618Z"
       },
       {
-        "id": "understanding-de45c98c-2dac-4849-ba8f-400081bf62bf",
+        "id": "understanding-41cd511e-b319-4332-bf89-9f370dd75a54",
         "dimension": "goals",
         "statement": "希望转 AI 产品经理",
         "status": "confirmed",
         "source": "user",
         "sourceRefs": [],
         "impact": "high",
-        "createdAt": "2026-11-12T16:44:03.455Z",
-        "updatedAt": "2026-11-12T16:44:04.288Z"
+        "createdAt": "2026-11-13T05:59:38.416Z",
+        "updatedAt": "2026-11-13T05:59:39.285Z"
       },
       {
-        "id": "understanding-797254bb-d56d-4002-b395-f56e29e6023b",
+        "id": "understanding-a79541af-cc80-4b9e-b210-dc3974818474",
         "dimension": "goals",
-        "statement": "可能希望把技术美术作为备选或能力补充，而非主目标",
+        "statement": "倾向于集中精力走单一主路径，而非并行多条转型路线",
         "status": "hypothesis",
         "source": "ai_inference",
         "sourceRefs": [
-          "ee9150af-aa39-47ca-b669-59265e64dfd9",
-          "68308bbb-ccfc-4d8b-9037-27cded454253"
+          "f353dab8-766b-4b7a-add9-8816361f710d",
+          "9abc2c89-84f9-459e-9d9a-73d6dc937daf"
         ],
         "impact": "medium",
-        "createdAt": "2026-11-12T16:44:13.345Z",
-        "updatedAt": "2026-11-12T16:44:13.345Z"
+        "createdAt": "2026-11-13T05:59:50.888Z",
+        "updatedAt": "2026-11-13T05:59:50.888Z"
       },
       {
-        "id": "understanding-c5111edc-6723-4ca7-901c-f10310b11cbe",
+        "id": "understanding-5460906e-1e3e-46ed-b7eb-8e0f585c1c39",
         "dimension": "goals",
-        "statement": "倾向把技术美术降为能力补充而非主目标",
+        "statement": "可能希望把技术美术降级为相邻能力而非目标角色",
         "status": "hypothesis",
         "source": "ai_inference",
         "sourceRefs": [
-          "ee9150af-aa39-47ca-b669-59265e64dfd9",
-          "8dd02d44-928e-46cc-ab02-b7a895227fca"
+          "f353dab8-766b-4b7a-add9-8816361f710d",
+          "fff17618-a04e-467f-90b1-c79915a386b0"
         ],
         "impact": "high",
-        "createdAt": "2026-11-12T16:44:53.471Z",
-        "updatedAt": "2026-11-12T16:44:53.471Z"
+        "createdAt": "2026-11-13T06:00:30.975Z",
+        "updatedAt": "2026-11-13T06:00:30.975Z"
       }
     ],
-    "updatedAt": "2026-11-12T16:44:53.471Z"
+    "updatedAt": "2026-11-13T06:00:30.975Z"
   },
   "profile": {
     "schemaVersion": 1,
@@ -272,7 +272,7 @@
       "incomeImportance": "中等"
     },
     "completeness": "complete",
-    "updatedAt": "2026-11-12T16:44:04.288Z"
+    "updatedAt": "2026-11-13T05:59:39.284Z"
   },
   "consoleErrors": [],
   "pageErrors": []

@@ -6,13 +6,22 @@
 |---|---|
 | `screenshots/ux/00-before-home-1440.png` | 修复前首页（R2 提交） |
 | `screenshots/ux/00-before-explore-1440.png` | 修复前 Explore |
-| `screenshots/ux/00-before-compare-1440.png` | 修复前 Compare |
-| `screenshots/ux/01-home-1440.png` | 1440 首页 1120 shell |
-| `screenshots/ux/02-home-1920.png` | 1920 首页 1120 居中 |
-| `screenshots/ux/03-explore-1440.png` | 修复后 Workspace（1120） |
-| `screenshots/ux/03b-explore-narrative-1440.png` | AI 解读 728px 列宽 |
+| `screenshots/ux/00-before-compare-1440.png` | 修复前 Compare（R2） |
+| `screenshots/ux/00-before-compare-board.png` | Compare 板改造前 |
+| `screenshots/ux/01-home-1440.png` | 1440 首页 1296 shell |
+| `screenshots/ux/02-home-1920.png` | 1920 首页 1320 居中 |
+| `screenshots/ux/03-explore-1440.png` | 修复后 Workspace（1296） |
+| `screenshots/ux/03b-explore-narrative-1440.png` | AI 解读 760px 上限 |
+| `screenshots/ux/card-01-default.png` | 卡片默认 |
+| `screenshots/ux/card-02-hover.png` | 卡片 Hover |
+| `screenshots/ux/card-03-favorite.png` | 已收藏 |
+| `screenshots/ux/card-04-compare.png` | 已比较 |
+| `screenshots/ux/card-05-target.png` | 已设为目标 |
+| `screenshots/ux/card-06-combined.png` | 收藏+比较+目标组合 |
 | `screenshots/ux/04-explore-batch-selection.png` | 批量候选 + 开始比较 |
-| `screenshots/ux/05-compare.png` | Compare 局部 1200 + 雷达 |
+| `screenshots/ux/05-compare.png` | Compare 1296 + 对比板/矩阵/雷达 |
+| `screenshots/ux/05a-compare-common-diff.png` | 共性与差异板 |
+| `screenshots/ux/05b-compare-matrix.png` | 多维比较矩阵 |
 | `screenshots/ux/06-compare-add-picker.png` | 原位添加抽屉 |
 | `screenshots/ux/07-compare-after-add.png` | 原位添加后 |
 | `screenshots/ux/08-compare-replaced.png` | 替换后保留维度 |
@@ -25,7 +34,7 @@
 | `screenshots/ux/10-workspace-1920.png` | 1920 Workspace |
 | `screenshots/ux/11-compare-1920.png` | 1920 Compare |
 | `screenshots/ux/12-profile-1920.png` | 1920 My Profile |
-| `ux-stabilization.json` | UX E2E（72 assertions） |
+| `ux-stabilization.json` | UX E2E（83 assertions） |
 | `logs/e2e-ux-stabilization.log` | UX E2E 输出 |
 | `logs/typecheck-ui-refinement.log` / `test-ui-refinement.log` / `build-ui-refinement.log` | 全量检查 |
 | `logs/e2e-phase1-ui-refinement.log` / `e2e-phase0-ui-refinement.log` | Phase 1 / Phase 0 回归 |

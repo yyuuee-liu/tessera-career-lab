@@ -6,6 +6,7 @@ import { getStageView } from '@tessera/workspace-state';
 import { StageSurface } from './StageSurface';
 import { RolePickerDialog } from './RolePickerDialog';
 import { RadarPrototype } from './RadarPrototype';
+import { CompareInsight } from './CompareInsight';
 import { useWorkspace } from './workspace-context';
 
 interface StageProps {
@@ -135,12 +136,14 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
               const isTarget = workspace.targetRoleId === role.roleId;
               const compareFull = workspace.comparisonRoleIds.length >= 4;
               return (
-                <li key={role.roleId} className={`tl-explore-role-row ${focused === role.roleId ? 'is-focused' : ''}`}>
-                  <button
-                    type="button"
-                    className={`tl-role-item ${focused === role.roleId ? 'is-active' : ''}`}
-                    onClick={() => focusRole(role.roleId)}
-                  >
+                <li
+                  key={role.roleId}
+                  data-compared={inCompare ? 'true' : 'false'}
+                  data-favorite={favorite ? 'true' : 'false'}
+                  data-target={isTarget ? 'true' : 'false'}
+                  className={`tl-explore-role-row ${inCompare ? 'is-compared' : ''} ${focused === role.roleId ? 'is-viewed' : ''}`}
+                >
+                  <button type="button" className="tl-role-item" onClick={() => focusRole(role.roleId)}>
                     <span className="tl-role-item-head">
                       <strong>{role.displayName}</strong>
                       <span className={`tl-status-pill ${role.completeness === 'profile' ? 'is-ready' : ''}`}>
@@ -156,31 +159,36 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
                   <div className="tl-role-actions">
                     <button
                       type="button"
-                      className={`tl-role-action ${favorite ? 'is-on' : ''}`}
+                      className={`tl-role-action tl-role-action--compare ${inCompare ? 'is-on' : ''}`}
+                      onClick={() => (inCompare ? removeFromCompare(role.roleId) : addToCompare(role.roleId))}
+                      aria-pressed={inCompare}
+                      disabled={!inCompare && compareFull}
+                      title={compareFull && !inCompare ? '比较集合已满（4/4），先移除一个再添加' : '加入或移出比较集合'}
+                    >
+                      <span aria-hidden="true">{inCompare ? '✓' : '+'}</span>
+                      {inCompare ? '已比较' : compareFull ? '比较已满' : '比较'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`tl-role-icon-action ${favorite ? 'is-on' : ''}`}
                       onClick={() => toggleFavorite(role.roleId)}
                       aria-pressed={favorite}
-                      title="收藏，不加入比较"
+                      aria-label={favorite ? `取消收藏 ${role.displayName}` : `收藏 ${role.displayName}`}
+                      title={favorite ? '取消收藏' : '收藏，不加入比较'}
                     >
+                      <span aria-hidden="true">{favorite ? '★' : '☆'}</span>
                       {favorite ? '已收藏' : '收藏'}
                     </button>
                     <button
                       type="button"
-                      className={`tl-role-action ${inCompare ? 'is-on' : ''}`}
-                      onClick={() => (inCompare ? removeFromCompare(role.roleId) : addToCompare(role.roleId))}
-                      aria-pressed={inCompare}
-                      disabled={!inCompare && compareFull}
-                      title={compareFull && !inCompare ? '比较集合已满，先移除一个' : '加入比较'}
-                    >
-                      {inCompare ? '已选比较' : compareFull ? '比较已满' : '加入比较'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`tl-role-action ${isTarget ? 'is-on' : ''}`}
+                      className={`tl-role-icon-action ${isTarget ? 'is-on' : ''}`}
                       onClick={() => setTargetRole(role.roleId)}
                       aria-pressed={isTarget}
-                      title="设为目标职业；不会自动收藏或加入比较"
+                      aria-label={isTarget ? `${role.displayName} 是目标职业` : `设 ${role.displayName} 为目标职业`}
+                      title="目标职业；不自动收藏或加入比较"
                     >
-                      {isTarget ? '目标职业' : '设为目标'}
+                      <span aria-hidden="true">{isTarget ? '⚑' : '⚐'}</span>
+                      {isTarget ? '目标' : '设为目标'}
                     </button>
                   </div>
                 </li>
@@ -299,7 +307,15 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
         ) : null}
       </section>
 
+      <CompareInsight roleIds={workspace.comparisonRoleIds} />
+
       <RadarPrototype />
+
+      <div className="tl-compare-ai-head">
+        <p className="tl-kicker">Generative analysis</p>
+        <h2>AI 逐项解读</h2>
+        <p>事实、同名项和数据缺口以确定性对比板为准；以下内容由 Agent 生成，用于解释取舍和未知项。</p>
+      </div>
 
       <StageSurface
         stage="compare"

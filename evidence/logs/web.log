@@ -782,3 +782,24 @@ Error: connect ECONNREFUSED 127.0.0.1:8787
 12:39:24 AM [vite] (client) hmr update /src/product/product.css
 12:39:37 AM [vite] (client) hmr update /src/product/RadarPrototype.tsx
 12:39:37 AM [vite] (client) hmr update /src/product/product.css
+1:50:35 PM [vite] (client) hmr update /src/product/product.css
+1:50:44 PM [vite] (client) hmr update /src/product/stages.tsx
+1:50:50 PM [vite] (client) hmr update /src/product/product.css
+1:51:50 PM [vite] (client) hmr update /src/product/stages.tsx
+1:52:14 PM [vite] (client) hmr update /src/product/product.css
+1:52:55 PM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+1:53:06 PM [vite] (client) hmr update /src/product/product.css
+1:53:39 PM [vite] (client) hmr update /src/product/CompareInsight.tsx
+1:54:41 PM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+1:54:41 PM [vite] (client) hmr update /src/product/product.css
+1:55:22 PM [vite] (client) hmr update /src/product/workspace-context.tsx, /src/product/HomePage.tsx, /src/product/StageSurface.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/phase0/Phase0App.tsx
+1:55:22 PM [vite] (client) hmr invalidate /src/product/workspace-context.tsx Could not Fast Refresh ("useWorkspace" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+1:55:22 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/HomePage.tsx, /src/product/TaskInput.tsx, /src/product/StageSurface.tsx, /src/product/WorkspacePage.tsx, /src/product/shell.tsx, /src/product/stages.tsx, /src/product/WorkbenchDrawer.tsx, /src/product/AgentComposer.tsx, /src/product/TaskContextDrawer.tsx, /src/product/UnderstandingDrawer.tsx, /src/product/RolePickerDialog.tsx, /src/product/RadarPrototype.tsx
+1:55:22 PM [vite] (client) hmr invalidate /src/product/shell.tsx Could not Fast Refresh ("nextSuggestion" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+1:55:22 PM [vite] (client) hmr update /src/product/ProductApp.tsx, /src/product/WorkspacePage.tsx
+1:55:23 PM [vite] http proxy error: /api/session?sessionId=4af115fd-0f72-4546-b838-9fe6a716c01e
+Error: connect ECONNREFUSED 127.0.0.1:8787
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+1:57:03 PM [vite] (client) hmr update /src/product/RadarPrototype.tsx
+2:02:47 PM [vite] (client) hmr update /src/product/HomePage.tsx
+2:03:37 PM [vite] (client) hmr update /src/product/CompareInsight.tsx

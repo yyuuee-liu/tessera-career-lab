@@ -1,24 +1,30 @@
-✓ home shell is 1120px wide at 1440
+✓ home shell is 1296px wide at 1440
 ✓ home has no horizontal overflow at 1440
 ✓ screenshot 01-home-1440.png
-✓ home shell is 1120px wide at 1920
+✓ home shell is 1320px wide at 1920
 ✓ home is centered at 1920
 ✓ home has no horizontal overflow at 1920
 ✓ screenshot 02-home-1920.png
-✓ workspace reading shell is 1120px wide
+✓ workspace reading shell is 1296px wide at 1440
 ✓ workspace has no horizontal overflow at 1440
-✓ topbar aligns with the 1120 shell
-✓ Agent composer aligns with the 1120 shell
-✓ stage rail aligns with the 1120 shell
+✓ topbar aligns with the responsive shell
+✓ Agent composer aligns with the responsive shell
+✓ stage rail aligns with the responsive shell
 ✓ screenshot 03-explore-1440.png
+✓ screenshot card-01-default.png
+✓ screenshot card-02-hover.png
 ✓ AI narrative stays within a 720–800px reading column
 ✓ screenshot 03b-explore-narrative-1440.png
+✓ screenshot card-03-favorite.png
 ✓ favorite adds a career to saved/favorite set
 ✓ favorite does not add to comparison
 ✓ favorite does not set target
+✓ screenshot card-04-compare.png
 ✓ add-to-compare is independent from favorite
 ✓ adding to compare does not silently change focus
 ✓ set-target is independent from compare/favorite
+✓ screenshot card-05-target.png
+✓ screenshot card-06-combined.png
 ✓ candidate tray counts the batch
 ✓ batch compare does not silently add favorites
 ✓ start compare is enabled at 2 candidates
@@ -26,9 +32,21 @@
 ✓ batch selection stays in Explore before starting
 ✓ explicit start compare enters Compare
 ✓ stage rail follows Compare
-✓ Compare locally expands to 1200px
-✓ Compare 1200px does not overflow 1440
+✓ Compare uses the full responsive shell
+✓ Compare shares the responsive shell left edge
+✓ Compare does not overflow 1440
 ✓ screenshot 05-compare.png
+✓ deterministic common/difference board is visible
+✓ multi-dimensional matrix is visible
+✓ evidence coverage is visible
+✓ common/difference board explains exact matching
+✓ common/difference board distinguishes no same-name from missing data
+✓ no-same-name is not described as no shared ability
+✓ salary row shows insufficient data instead of a fabricated score
+✓ matrix does not invent salary amounts
+✓ evidence coverage explains source gaps
+✓ screenshot 05a-compare-common-diff.png
+✓ screenshot 05b-compare-matrix.png
 ✓ add-role opens an inline picker
 ✓ opening add picker does not navigate
 ✓ screenshot 06-compare-add-picker.png
@@ -65,24 +83,25 @@
 ✓ screenshot 09b-radar-selected.png
 ✓ keyboard focus opens the tooltip
 ✓ keyboard activation fixes detail
-✓ role filter updates the chart immediately
+✓ one visible role switches the radar to a data-insufficient status table
+✓ status table labels insufficient data instead of plotting 0
 ✓ screenshot 15-radar-role-switched.png
 ✓ clicking a dimension fixes the detail
 ✓ dimension filter immediately removes an axis
 ✓ radar hover/click/filter calls no LLM
 ✓ screenshot 09-radar.png
-✓ Compare locally expands to 1200px at 1920
-✓ Compare keeps the 1120 shell left alignment at 1920
+✓ Compare uses the full 1320px responsive shell at 1920
+✓ Compare keeps the responsive shell left alignment at 1920
 ✓ compare has no horizontal overflow at 1920
 ✓ screenshot 11-compare-1920.png
 ✓ mobile compare has no horizontal overflow
 ✓ radar remains available on mobile
 ✓ screenshot 13-radar-mobile-390.png
-✓ workspace reading shell is 1120px wide at 1920
+✓ workspace reading shell is 1320px wide at 1920
 ✓ workspace is centered at 1920
 ✓ workspace has no horizontal overflow at 1920
 ✓ screenshot 10-workspace-1920.png
-✓ profile shell is 1120px wide at 1920
+✓ profile shell is 1320px wide at 1920
 ✓ profile is centered at 1920
 ✓ profile has no horizontal overflow at 1920
 ✓ screenshot 12-profile-1920.png
@@ -91,14 +110,22 @@
 
 UX STABILIZATION E2E PASSED
 {
-  "assertions": 72,
+  "assertions": 83,
   "screenshots": [
     "evidence/screenshots/ux/01-home-1440.png",
     "evidence/screenshots/ux/02-home-1920.png",
     "evidence/screenshots/ux/03-explore-1440.png",
+    "evidence/screenshots/ux/card-01-default.png",
+    "evidence/screenshots/ux/card-02-hover.png",
     "evidence/screenshots/ux/03b-explore-narrative-1440.png",
+    "evidence/screenshots/ux/card-03-favorite.png",
+    "evidence/screenshots/ux/card-04-compare.png",
+    "evidence/screenshots/ux/card-05-target.png",
+    "evidence/screenshots/ux/card-06-combined.png",
     "evidence/screenshots/ux/04-explore-batch-selection.png",
     "evidence/screenshots/ux/05-compare.png",
+    "evidence/screenshots/ux/05a-compare-common-diff.png",
+    "evidence/screenshots/ux/05b-compare-matrix.png",
     "evidence/screenshots/ux/06-compare-add-picker.png",
     "evidence/screenshots/ux/07-compare-after-add.png",
     "evidence/screenshots/ux/08-compare-replaced.png",
