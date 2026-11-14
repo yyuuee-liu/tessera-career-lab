@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "generatedAt": "2026-11-14T06:39:58.274Z",
+  "assertions": [
+    {
+      "message": "source registry shows Shenzhen report",
+      "at": "2026-11-14T06:39:53.825Z"
+    },
+    {
+      "message": "source registry shows national classification",
+      "at": "2026-11-14T06:39:53.825Z"
+    },
+    {
+      "message": "source registry keeps Beijing deferred",
+      "at": "2026-11-14T06:39:53.825Z"
+    },
+    {
+      "message": "source registry labels target-role salary as proxy",
+      "at": "2026-11-14T06:39:53.825Z"
+    },
+    {
+      "message": "JD extraction fills title",
+      "at": "2026-11-14T06:39:55.242Z"
+    },
+    {
+      "message": "JD extraction fills city",
+      "at": "2026-11-14T06:39:55.244Z"
+    },
+    {
+      "message": "JD extraction keeps raw salary text",
+      "at": "2026-11-14T06:39:55.246Z"
+    },
+    {
+      "message": "JD extraction fills education",
+      "at": "2026-11-14T06:39:55.247Z"
+    },
+    {
+      "message": "JD import states no score/salary generation boundary",
+      "at": "2026-11-14T06:39:55.249Z"
+    },
+    {
+      "message": "saved JD is counted in Compare",
+      "at": "2026-11-14T06:39:56.133Z"
+    },
+    {
+      "message": "one JD persisted",
+      "at": "2026-11-14T06:39:56.135Z"
+    },
+    {
+      "message": "user correction is persisted",
+      "at": "2026-11-14T06:39:56.135Z"
+    },
+    {
+      "message": "raw salary text persisted",
+      "at": "2026-11-14T06:39:56.135Z"
+    },
+    {
+      "message": "user mapping persisted",
+      "at": "2026-11-14T06:39:56.135Z"
+    },
+    {
+      "message": "JD record has no generated scores",
+      "at": "2026-11-14T06:39:56.135Z"
+    },
+    {
+      "message": "JD count survives reload",
+      "at": "2026-11-14T06:39:57.609Z"
+    },
+    {
+      "message": "saved JD appears after reload",
+      "at": "2026-11-14T06:39:57.954Z"
+    },
+    {
+      "message": "one extraction call, no hidden Agent call",
+      "at": "2026-11-14T06:39:58.274Z"
+    },
+    {
+      "message": "no page errors",
+      "at": "2026-11-14T06:39:58.274Z"
+    },
+    {
+      "message": "no console errors",
+      "at": "2026-11-14T06:39:58.274Z"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/china/01-source-registry.png",
+    "evidence/screenshots/china/02-jd-review.png",
+    "evidence/screenshots/china/03-jd-saved.png"
+  ],
+  "extractCalls": 1,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "stored": [
+    {
+      "id": "jd-mwg1d4g6-fd7140",
+      "sourceLabel": "测试公司官网",
+      "sourceUrl": "https://example.com/jobs/ai-pm",
+      "rawText": "AI 产品经理\n公司：深圳示例科技\n工作地点：深圳\n薪资：25k-40k·14薪\n岗位职责：\n- 负责 AI 产品规划与落地\n- 与算法、设计和工程团队协作\n任职要求：本科，3-5年经验，熟悉 Figma、SQL、大模型",
+      "fields": {
+        "title": "AI 产品经理（已确认）",
+        "company": "深圳示例科技",
+        "city": "深圳",
+        "salaryText": "25k-40k·14薪",
+        "education": "本科",
+        "experience": "3-5年经验",
+        "workMode": null,
+        "responsibilities": [
+          "负责 AI 产品规划与落地",
+          "与算法、设计和工程团队协作"
+        ],
+        "skills": [
+          "SQL",
+          "Figma",
+          "AI",
+          "大模型"
+        ]
+      },
+      "extractionMode": "mock",
+      "extractionModel": "mock-jd-extractor",
+      "mappedRoleId": "ai-product-manager",
+      "confirmedAt": "2026-11-14T06:39:55.590Z",
+      "createdAt": "2026-11-14T06:39:55.590Z",
+      "updatedAt": "2026-11-14T06:39:55.590Z"
+    }
+  ]
+}

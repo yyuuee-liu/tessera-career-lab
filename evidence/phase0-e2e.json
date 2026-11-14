@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-13T06:01:15.171Z",
+  "generatedAt": "2026-11-14T06:43:33.762Z",
   "baseUrl": "http://127.0.0.1:5173/phase0",
   "browser": "157.0.8103.78",
   "toolchain": {
@@ -44,7 +44,7 @@
       "intent": "explore_role",
       "surfaceId": "explore-main",
       "narrative": "探索一个职业，看看它是否值得继续了解。",
-      "updatedAt": "2026-11-13T06:01:11.132Z"
+      "updatedAt": "2026-11-14T06:43:29.649Z"
     },
     "activeStage": "explore",
     "focusedRoleId": null,
@@ -67,7 +67,7 @@
         "lastVisitedAt": null
       }
     },
-    "updatedAt": "2026-11-13T06:01:11.132Z"
+    "updatedAt": "2026-11-14T06:43:29.649Z"
   },
   "probe": {
     "status": "rendered",
@@ -108,7 +108,7 @@
   "steps": [
     {
       "name": "A2UI surface rendered",
-      "at": "2026-11-13T06:01:10.903Z",
+      "at": "2026-11-14T06:43:29.396Z",
       "components": [
         "Column",
         "Row",
@@ -121,11 +121,11 @@
     },
     {
       "name": "screenshot 01-initial-render.png",
-      "at": "2026-11-13T06:01:10.992Z"
+      "at": "2026-11-14T06:43:29.504Z"
     },
     {
       "name": "Data model two-way binding",
-      "at": "2026-11-13T06:01:11.009Z",
+      "at": "2026-11-14T06:43:29.522Z",
       "path": "/preferences/region",
       "surfaceValue": "上海",
       "workspaceValue": "上海",
@@ -133,19 +133,19 @@
     },
     {
       "name": "screenshot 02-data-binding.png",
-      "at": "2026-11-13T06:01:11.100Z"
+      "at": "2026-11-14T06:43:29.622Z"
     },
     {
       "name": "Action server log observed",
-      "at": "2026-11-13T06:01:12.705Z",
-      "sessionId": "33f39fb2-5709-44f0-8fae-15d822215850",
+      "at": "2026-11-14T06:43:31.229Z",
+      "sessionId": "3e2fa98a-a7f8-4f38-acfa-aafd0b3e9206",
       "lines": 0
     },
     {
       "name": "Action round-trip",
-      "at": "2026-11-13T06:01:12.705Z",
+      "at": "2026-11-14T06:43:31.229Z",
       "action": "add_to_compare",
-      "sessionId": "33f39fb2-5709-44f0-8fae-15d822215850",
+      "sessionId": "3e2fa98a-a7f8-4f38-acfa-aafd0b3e9206",
       "serverLogged": 0,
       "comparisonRoleIds": [
         "role-technical-artist-demo"
@@ -153,11 +153,11 @@
     },
     {
       "name": "screenshot 03-action-roundtrip.png",
-      "at": "2026-11-13T06:01:12.819Z"
+      "at": "2026-11-14T06:43:31.345Z"
     },
     {
       "name": "Reload restore",
-      "at": "2026-11-13T06:01:13.403Z",
+      "at": "2026-11-14T06:43:31.942Z",
       "region": "上海",
       "comparisonRoleIds": [
         "role-technical-artist-demo"
@@ -165,11 +165,11 @@
     },
     {
       "name": "screenshot 04-after-reload.png",
-      "at": "2026-11-13T06:01:13.501Z"
+      "at": "2026-11-14T06:43:32.066Z"
     },
     {
       "name": "v1.0 compatibility probe",
-      "at": "2026-11-13T06:01:15.114Z",
+      "at": "2026-11-14T06:43:33.715Z",
       "status": "rendered",
       "compat": [
         {
@@ -186,7 +186,7 @@
     },
     {
       "name": "screenshot 05-v1-probe.png",
-      "at": "2026-11-13T06:01:15.171Z"
+      "at": "2026-11-14T06:43:33.762Z"
     }
   ]
 }

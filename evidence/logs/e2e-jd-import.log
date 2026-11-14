@@ -1,0 +1,34 @@
+✓ source registry shows Shenzhen report
+✓ source registry shows national classification
+✓ source registry keeps Beijing deferred
+✓ source registry labels target-role salary as proxy
+✓ screenshot 01-source-registry.png
+✓ JD extraction fills title
+✓ JD extraction fills city
+✓ JD extraction keeps raw salary text
+✓ JD extraction fills education
+✓ JD import states no score/salary generation boundary
+✓ screenshot 02-jd-review.png
+✓ saved JD is counted in Compare
+✓ one JD persisted
+✓ user correction is persisted
+✓ raw salary text persisted
+✓ user mapping persisted
+✓ JD record has no generated scores
+✓ JD count survives reload
+✓ saved JD appears after reload
+✓ screenshot 03-jd-saved.png
+✓ one extraction call, no hidden Agent call
+✓ no page errors
+✓ no console errors
+
+JD IMPORT E2E PASSED
+{
+  "assertions": 20,
+  "screenshots": [
+    "evidence/screenshots/china/01-source-registry.png",
+    "evidence/screenshots/china/02-jd-review.png",
+    "evidence/screenshots/china/03-jd-saved.png"
+  ],
+  "extractCalls": 1
+}

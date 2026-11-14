@@ -64,38 +64,18 @@
 ✓ replace preserves dimensions
 ✓ replace does not jump stages
 ✓ screenshot 08-compare-replaced.png
-✓ radar prototype is present
-✓ radar clearly labels Demo data
-✓ radar shows non-fact boundary
-✓ radar role switching is available
-✓ radar dimension toggles are available
-✓ radar draws only roles with Demo values
-✓ screenshot 14-radar-default.png
-✓ hovering a dimension label shows a tooltip
-✓ tooltip includes per-role values
-✓ tooltip includes source summary
-✓ tooltip includes career difference
-✓ screenshot 09a-radar-hover.png
-✓ hovering a data node shows role-specific tooltip
-✓ clicking a dimension fixes the detail panel
-✓ detail includes data status/source
-✓ detail includes difference or insufficient data
-✓ screenshot 09b-radar-selected.png
-✓ keyboard focus opens the tooltip
-✓ keyboard activation fixes detail
-✓ one visible role switches the radar to a data-insufficient status table
-✓ status table labels insufficient data instead of plotting 0
-✓ screenshot 15-radar-role-switched.png
-✓ clicking a dimension fixes the detail
-✓ dimension filter immediately removes an axis
-✓ radar hover/click/filter calls no LLM
-✓ screenshot 09-radar.png
+✓ career radar is explicitly disabled without real metrics
+✓ disabled radar explains the data boundary
+✓ disabled radar does not present Demo scores
+✓ Demo radar is not mounted in Compare
+✓ screenshot 09-radar-disabled.png
+✓ disabled radar links to the source registry
 ✓ Compare uses the full 1320px responsive shell at 1920
 ✓ Compare keeps the responsive shell left alignment at 1920
 ✓ compare has no horizontal overflow at 1920
 ✓ screenshot 11-compare-1920.png
 ✓ mobile compare has no horizontal overflow
-✓ radar remains available on mobile
+✓ disabled radar remains visible on mobile
 ✓ screenshot 13-radar-mobile-390.png
 ✓ workspace reading shell is 1320px wide at 1920
 ✓ workspace is centered at 1920
@@ -110,7 +90,7 @@
 
 UX STABILIZATION E2E PASSED
 {
-  "assertions": 83,
+  "assertions": 67,
   "screenshots": [
     "evidence/screenshots/ux/01-home-1440.png",
     "evidence/screenshots/ux/02-home-1920.png",
@@ -129,11 +109,7 @@ UX STABILIZATION E2E PASSED
     "evidence/screenshots/ux/06-compare-add-picker.png",
     "evidence/screenshots/ux/07-compare-after-add.png",
     "evidence/screenshots/ux/08-compare-replaced.png",
-    "evidence/screenshots/ux/14-radar-default.png",
-    "evidence/screenshots/ux/09a-radar-hover.png",
-    "evidence/screenshots/ux/09b-radar-selected.png",
-    "evidence/screenshots/ux/15-radar-role-switched.png",
-    "evidence/screenshots/ux/09-radar.png",
+    "evidence/screenshots/ux/09-radar-disabled.png",
     "evidence/screenshots/ux/11-compare-1920.png",
     "evidence/screenshots/ux/13-radar-mobile-390.png",
     "evidence/screenshots/ux/10-workspace-1920.png",

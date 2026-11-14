@@ -8,6 +8,8 @@ import { HomePage } from './HomePage';
 import { WorkspacePage } from './WorkspacePage';
 import { TopBar } from './shell';
 import { WorkspaceProvider, useWorkspace } from './workspace-context';
+import { JdProvider } from './JdProvider';
+import { JdImportDrawer } from './JdImportDrawer';
 
 function RouteView() {
   const { pathname } = useWorkspace();
@@ -31,13 +33,16 @@ function RouteView() {
 export default function ProductApp() {
   return (
     <WorkspaceProvider>
-      <ProfileProvider>
-        <UnderstandingProvider>
-          <RouteView />
-          <OnboardingSheet />
-          <UnderstandingDrawer />
-        </UnderstandingProvider>
-      </ProfileProvider>
+      <JdProvider>
+        <ProfileProvider>
+          <UnderstandingProvider>
+            <RouteView />
+            <OnboardingSheet />
+            <UnderstandingDrawer />
+            <JdImportDrawer />
+          </UnderstandingProvider>
+        </ProfileProvider>
+      </JdProvider>
     </WorkspaceProvider>
   );
 }

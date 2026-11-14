@@ -74,7 +74,15 @@ function demoInterpretation(dimension: (typeof DIMENSIONS)[number], activeRoles:
   return `Demo 规则解读：${roleName(sorted[0].roleId)} 在该维度最高（${sorted[0].value}/5），与最低项相差 ${spread} 分。这仅是演示数据上的规则摘要，不代表真实职业结论。`;
 }
 
-export function RadarPrototype() {
+export function RadarPrototype({
+  enabled = false,
+  onOpenSources,
+  onOpenImport,
+}: {
+  enabled?: boolean;
+  onOpenSources?: () => void;
+  onOpenImport?: () => void;
+} = {}) {
   const { workspace, mode } = useWorkspace();
   const roleIds = (workspace?.comparisonRoleIds ?? []).slice(0, 4);
   const [visibleRoles, setVisibleRoles] = useState<string[]>(roleIds);
@@ -99,6 +107,29 @@ export function RadarPrototype() {
   const selected = DIMENSIONS.find((dimension) => dimension.id === selectedDimension)!;
   const selectedValues = activeRoles.map((roleId) => ({ roleId, value: valuesFor(roleId)?.[selected.id] ?? null }));
   const canRadar = series.length >= 2 && activeDimensions.length >= 3;
+
+  if (!enabled) {
+    return (
+      <section className="tl-card tl-radar-card tl-radar-disabled" data-testid="radar-disabled">
+        <div className="tl-radar-head">
+          <div>
+            <p className="tl-kicker">Radar · 未启用</p>
+            <h2>职业特征雷达</h2>
+            <p>真实、同口径的职业特征指标尚未接入。按数据边界，本阶段不展示 Demo 分数，也不绘制雷达。</p>
+          </div>
+          <span className="tl-demo-badge">NO REAL METRICS</span>
+        </div>
+        <div className="tl-radar-live-empty">
+          <strong>职业特征雷达暂未启用</strong>
+          <p>职业比较继续使用 JD 对照、技能矩阵和深圳代理薪资参考。个人偏好雷达将在数据层完成后单独实现，不能替代职业特征雷达。</p>
+          <div className="tl-radar-actions">
+            {onOpenSources ? <button type="button" className="tl-button tl-button--quiet" onClick={onOpenSources}>查看数据来源</button> : null}
+            {onOpenImport ? <button type="button" className="tl-button tl-button--dark" onClick={onOpenImport}>导入 JD</button> : null}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   if (mode === 'live') {
     return (

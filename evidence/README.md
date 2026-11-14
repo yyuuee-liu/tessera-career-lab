@@ -1,6 +1,18 @@
 # 运行证据
 
-## UI Refinement（UX Stabilization）
+## China Data Step 1–2
+
+| 路径 | 内容 |
+|---|---|
+| `screenshots/china/01-source-registry.png` | 深圳/国家来源与代理映射 |
+| `screenshots/china/02-jd-review.png` | JD 抽取后确认/纠错 |
+| `screenshots/china/03-jd-saved.png` | 保存并刷新恢复 |
+| `china/live-jd-extraction.json` | 一次真实 Live 结构化抽取 |
+| `jd-import-e2e.json` | JD E2E（20 assertions） |
+| `logs/e2e-jd-import.log` | JD E2E 输出 |
+| `logs/typecheck-china-data.log` / `test-china-data.log` / `build-china-data.log` | 全量检查 |
+
+## UI Refinement（历史）
 
 | 路径 | 内容 |
 |---|---|
@@ -25,16 +37,11 @@
 | `screenshots/ux/06-compare-add-picker.png` | 原位添加抽屉 |
 | `screenshots/ux/07-compare-after-add.png` | 原位添加后 |
 | `screenshots/ux/08-compare-replaced.png` | 替换后保留维度 |
-| `screenshots/ux/09a-radar-hover.png` | 雷达 Hover 读数 |
-| `screenshots/ux/09b-radar-selected.png` | 雷达固定维度 |
-| `screenshots/ux/09-radar.png` | 雷达最终状态 |
-| `screenshots/ux/14-radar-default.png` | 雷达默认状态 |
-| `screenshots/ux/15-radar-role-switched.png` | 切换职业后 |
 | `screenshots/ux/13-radar-mobile-390.png` | 雷达 390 移动端 |
 | `screenshots/ux/10-workspace-1920.png` | 1920 Workspace |
 | `screenshots/ux/11-compare-1920.png` | 1920 Compare |
 | `screenshots/ux/12-profile-1920.png` | 1920 My Profile |
-| `ux-stabilization.json` | UX E2E（83 assertions） |
+| `ux-stabilization.json` | UX E2E（67 assertions，雷达已禁用的当前状态） |
 | `logs/e2e-ux-stabilization.log` | UX E2E 输出 |
 | `logs/typecheck-ui-refinement.log` / `test-ui-refinement.log` / `build-ui-refinement.log` | 全量检查 |
 | `logs/e2e-phase1-ui-refinement.log` / `e2e-phase0-ui-refinement.log` | Phase 1 / Phase 0 回归 |

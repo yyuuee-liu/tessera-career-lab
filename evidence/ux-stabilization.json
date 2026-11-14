@@ -1,338 +1,274 @@
 {
   "ok": true,
-  "generatedAt": "2026-11-13T06:04:26.323Z",
+  "generatedAt": "2026-11-14T06:39:29.775Z",
   "assertions": [
     {
       "message": "home shell is 1296px wide at 1440",
-      "at": "2026-11-13T06:04:00.596Z"
+      "at": "2026-11-14T06:39:08.799Z"
     },
     {
       "message": "home has no horizontal overflow at 1440",
-      "at": "2026-11-13T06:04:00.598Z"
+      "at": "2026-11-14T06:39:08.801Z"
     },
     {
       "message": "home shell is 1320px wide at 1920",
-      "at": "2026-11-13T06:04:02.489Z"
+      "at": "2026-11-14T06:39:10.655Z"
     },
     {
       "message": "home is centered at 1920",
-      "at": "2026-11-13T06:04:02.489Z"
+      "at": "2026-11-14T06:39:10.655Z"
     },
     {
       "message": "home has no horizontal overflow at 1920",
-      "at": "2026-11-13T06:04:02.490Z"
+      "at": "2026-11-14T06:39:10.656Z"
     },
     {
       "message": "workspace reading shell is 1296px wide at 1440",
-      "at": "2026-11-13T06:04:04.431Z"
+      "at": "2026-11-14T06:39:12.600Z"
     },
     {
       "message": "workspace has no horizontal overflow at 1440",
-      "at": "2026-11-13T06:04:04.432Z"
+      "at": "2026-11-14T06:39:12.600Z"
     },
     {
       "message": "topbar aligns with the responsive shell",
-      "at": "2026-11-13T06:04:04.505Z"
+      "at": "2026-11-14T06:39:12.614Z"
     },
     {
       "message": "Agent composer aligns with the responsive shell",
-      "at": "2026-11-13T06:04:04.505Z"
+      "at": "2026-11-14T06:39:12.615Z"
     },
     {
       "message": "stage rail aligns with the responsive shell",
-      "at": "2026-11-13T06:04:04.506Z"
+      "at": "2026-11-14T06:39:12.615Z"
     },
     {
       "message": "AI narrative stays within a 720–800px reading column",
-      "at": "2026-11-13T06:04:07.464Z"
+      "at": "2026-11-14T06:39:15.058Z"
     },
     {
       "message": "favorite adds a career to saved/favorite set",
-      "at": "2026-11-13T06:04:08.409Z"
+      "at": "2026-11-14T06:39:15.957Z"
     },
     {
       "message": "favorite does not add to comparison",
-      "at": "2026-11-13T06:04:08.409Z"
+      "at": "2026-11-14T06:39:15.957Z"
     },
     {
       "message": "favorite does not set target",
-      "at": "2026-11-13T06:04:08.409Z"
+      "at": "2026-11-14T06:39:15.957Z"
     },
     {
       "message": "add-to-compare is independent from favorite",
-      "at": "2026-11-13T06:04:08.924Z"
+      "at": "2026-11-14T06:39:16.473Z"
     },
     {
       "message": "adding to compare does not silently change focus",
-      "at": "2026-11-13T06:04:08.924Z"
+      "at": "2026-11-14T06:39:16.473Z"
     },
     {
       "message": "set-target is independent from compare/favorite",
-      "at": "2026-11-13T06:04:09.155Z"
+      "at": "2026-11-14T06:39:16.709Z"
     },
     {
       "message": "candidate tray counts the batch",
-      "at": "2026-11-13T06:04:10.553Z"
+      "at": "2026-11-14T06:39:17.896Z"
     },
     {
       "message": "batch compare does not silently add favorites",
-      "at": "2026-11-13T06:04:10.559Z"
+      "at": "2026-11-14T06:39:17.898Z"
     },
     {
       "message": "start compare is enabled at 2 candidates",
-      "at": "2026-11-13T06:04:10.562Z"
+      "at": "2026-11-14T06:39:17.900Z"
     },
     {
       "message": "batch selection stays in Explore before starting",
-      "at": "2026-11-13T06:04:10.989Z"
+      "at": "2026-11-14T06:39:18.263Z"
     },
     {
       "message": "explicit start compare enters Compare",
-      "at": "2026-11-13T06:04:11.988Z"
+      "at": "2026-11-14T06:39:19.244Z"
     },
     {
       "message": "stage rail follows Compare",
-      "at": "2026-11-13T06:04:11.991Z"
+      "at": "2026-11-14T06:39:19.246Z"
     },
     {
       "message": "Compare uses the full responsive shell",
-      "at": "2026-11-13T06:04:11.997Z"
+      "at": "2026-11-14T06:39:19.249Z"
     },
     {
       "message": "Compare shares the responsive shell left edge",
-      "at": "2026-11-13T06:04:11.998Z"
+      "at": "2026-11-14T06:39:19.249Z"
     },
     {
       "message": "Compare does not overflow 1440",
-      "at": "2026-11-13T06:04:11.998Z"
+      "at": "2026-11-14T06:39:19.250Z"
     },
     {
       "message": "deterministic common/difference board is visible",
-      "at": "2026-11-13T06:04:12.482Z"
+      "at": "2026-11-14T06:39:19.674Z"
     },
     {
       "message": "multi-dimensional matrix is visible",
-      "at": "2026-11-13T06:04:12.484Z"
+      "at": "2026-11-14T06:39:19.676Z"
     },
     {
       "message": "evidence coverage is visible",
-      "at": "2026-11-13T06:04:12.488Z"
+      "at": "2026-11-14T06:39:19.677Z"
     },
     {
       "message": "common/difference board explains exact matching",
-      "at": "2026-11-13T06:04:12.490Z"
+      "at": "2026-11-14T06:39:19.679Z"
     },
     {
       "message": "common/difference board distinguishes no same-name from missing data",
-      "at": "2026-11-13T06:04:12.490Z"
+      "at": "2026-11-14T06:39:19.679Z"
     },
     {
       "message": "no-same-name is not described as no shared ability",
-      "at": "2026-11-13T06:04:12.490Z"
+      "at": "2026-11-14T06:39:19.679Z"
     },
     {
       "message": "salary row shows insufficient data instead of a fabricated score",
-      "at": "2026-11-13T06:04:12.492Z"
+      "at": "2026-11-14T06:39:19.682Z"
     },
     {
       "message": "matrix does not invent salary amounts",
-      "at": "2026-11-13T06:04:12.492Z"
+      "at": "2026-11-14T06:39:19.682Z"
     },
     {
       "message": "evidence coverage explains source gaps",
-      "at": "2026-11-13T06:04:12.495Z"
+      "at": "2026-11-14T06:39:19.684Z"
     },
     {
       "message": "add-role opens an inline picker",
-      "at": "2026-11-13T06:04:13.431Z"
+      "at": "2026-11-14T06:39:20.622Z"
     },
     {
       "message": "opening add picker does not navigate",
-      "at": "2026-11-13T06:04:13.431Z"
+      "at": "2026-11-14T06:39:20.622Z"
     },
     {
       "message": "picker closes with Escape",
-      "at": "2026-11-13T06:04:14.158Z"
+      "at": "2026-11-14T06:39:21.354Z"
     },
     {
       "message": "picker adds a role in place",
-      "at": "2026-11-13T06:04:15.151Z"
+      "at": "2026-11-14T06:39:22.310Z"
     },
     {
       "message": "adding a role does not jump stages",
-      "at": "2026-11-13T06:04:15.151Z"
+      "at": "2026-11-14T06:39:22.310Z"
     },
     {
       "message": "adding a role preserves dimensions",
-      "at": "2026-11-13T06:04:15.151Z"
+      "at": "2026-11-14T06:39:22.310Z"
     },
     {
       "message": "three comparison chips visible",
-      "at": "2026-11-13T06:04:15.154Z"
+      "at": "2026-11-14T06:39:22.311Z"
     },
     {
       "message": "remove works in place",
-      "at": "2026-11-13T06:04:16.036Z"
+      "at": "2026-11-14T06:39:23.093Z"
     },
     {
       "message": "remove preserves dimensions",
-      "at": "2026-11-13T06:04:16.036Z"
+      "at": "2026-11-14T06:39:23.093Z"
     },
     {
       "message": "replace opens inline picker",
-      "at": "2026-11-13T06:04:16.351Z"
+      "at": "2026-11-14T06:39:23.385Z"
     },
     {
       "message": "replace inserts the new role",
-      "at": "2026-11-13T06:04:17.128Z"
+      "at": "2026-11-14T06:39:24.125Z"
     },
     {
       "message": "replace removes the old role",
-      "at": "2026-11-13T06:04:17.129Z"
+      "at": "2026-11-14T06:39:24.125Z"
     },
     {
       "message": "replace preserves dimensions",
-      "at": "2026-11-13T06:04:17.129Z"
+      "at": "2026-11-14T06:39:24.125Z"
     },
     {
       "message": "replace does not jump stages",
-      "at": "2026-11-13T06:04:17.129Z"
+      "at": "2026-11-14T06:39:24.125Z"
     },
     {
-      "message": "radar prototype is present",
-      "at": "2026-11-13T06:04:17.643Z"
+      "message": "career radar is explicitly disabled without real metrics",
+      "at": "2026-11-14T06:39:24.528Z"
     },
     {
-      "message": "radar clearly labels Demo data",
-      "at": "2026-11-13T06:04:17.646Z"
+      "message": "disabled radar explains the data boundary",
+      "at": "2026-11-14T06:39:24.530Z"
     },
     {
-      "message": "radar shows non-fact boundary",
-      "at": "2026-11-13T06:04:17.648Z"
+      "message": "disabled radar does not present Demo scores",
+      "at": "2026-11-14T06:39:24.531Z"
     },
     {
-      "message": "radar role switching is available",
-      "at": "2026-11-13T06:04:17.650Z"
+      "message": "Demo radar is not mounted in Compare",
+      "at": "2026-11-14T06:39:24.531Z"
     },
     {
-      "message": "radar dimension toggles are available",
-      "at": "2026-11-13T06:04:17.651Z"
-    },
-    {
-      "message": "radar draws only roles with Demo values",
-      "at": "2026-11-13T06:04:17.653Z"
-    },
-    {
-      "message": "hovering a dimension label shows a tooltip",
-      "at": "2026-11-13T06:04:18.447Z"
-    },
-    {
-      "message": "tooltip includes per-role values",
-      "at": "2026-11-13T06:04:18.447Z"
-    },
-    {
-      "message": "tooltip includes source summary",
-      "at": "2026-11-13T06:04:18.447Z"
-    },
-    {
-      "message": "tooltip includes career difference",
-      "at": "2026-11-13T06:04:18.447Z"
-    },
-    {
-      "message": "hovering a data node shows role-specific tooltip",
-      "at": "2026-11-13T06:04:18.904Z"
-    },
-    {
-      "message": "clicking a dimension fixes the detail panel",
-      "at": "2026-11-13T06:04:19.187Z"
-    },
-    {
-      "message": "detail includes data status/source",
-      "at": "2026-11-13T06:04:19.188Z"
-    },
-    {
-      "message": "detail includes difference or insufficient data",
-      "at": "2026-11-13T06:04:19.188Z"
-    },
-    {
-      "message": "keyboard focus opens the tooltip",
-      "at": "2026-11-13T06:04:19.513Z"
-    },
-    {
-      "message": "keyboard activation fixes detail",
-      "at": "2026-11-13T06:04:19.721Z"
-    },
-    {
-      "message": "one visible role switches the radar to a data-insufficient status table",
-      "at": "2026-11-13T06:04:20.003Z"
-    },
-    {
-      "message": "status table labels insufficient data instead of plotting 0",
-      "at": "2026-11-13T06:04:20.004Z"
-    },
-    {
-      "message": "clicking a dimension fixes the detail",
-      "at": "2026-11-13T06:04:20.620Z"
-    },
-    {
-      "message": "dimension filter immediately removes an axis",
-      "at": "2026-11-13T06:04:21.139Z"
-    },
-    {
-      "message": "radar hover/click/filter calls no LLM",
-      "at": "2026-11-13T06:04:21.370Z"
+      "message": "disabled radar links to the source registry",
+      "at": "2026-11-14T06:39:24.850Z"
     },
     {
       "message": "Compare uses the full 1320px responsive shell at 1920",
-      "at": "2026-11-13T06:04:21.837Z"
+      "at": "2026-11-14T06:39:25.448Z"
     },
     {
       "message": "Compare keeps the responsive shell left alignment at 1920",
-      "at": "2026-11-13T06:04:21.838Z"
+      "at": "2026-11-14T06:39:25.448Z"
     },
     {
       "message": "compare has no horizontal overflow at 1920",
-      "at": "2026-11-13T06:04:21.838Z"
+      "at": "2026-11-14T06:39:25.448Z"
     },
     {
       "message": "mobile compare has no horizontal overflow",
-      "at": "2026-11-13T06:04:22.679Z"
+      "at": "2026-11-14T06:39:26.240Z"
     },
     {
-      "message": "radar remains available on mobile",
-      "at": "2026-11-13T06:04:22.680Z"
+      "message": "disabled radar remains visible on mobile",
+      "at": "2026-11-14T06:39:26.241Z"
     },
     {
       "message": "workspace reading shell is 1320px wide at 1920",
-      "at": "2026-11-13T06:04:24.561Z"
+      "at": "2026-11-14T06:39:27.997Z"
     },
     {
       "message": "workspace is centered at 1920",
-      "at": "2026-11-13T06:04:24.561Z"
+      "at": "2026-11-14T06:39:27.997Z"
     },
     {
       "message": "workspace has no horizontal overflow at 1920",
-      "at": "2026-11-13T06:04:24.562Z"
+      "at": "2026-11-14T06:39:27.998Z"
     },
     {
       "message": "profile shell is 1320px wide at 1920",
-      "at": "2026-11-13T06:04:26.021Z"
+      "at": "2026-11-14T06:39:29.457Z"
     },
     {
       "message": "profile is centered at 1920",
-      "at": "2026-11-13T06:04:26.021Z"
+      "at": "2026-11-14T06:39:29.457Z"
     },
     {
       "message": "profile has no horizontal overflow at 1920",
-      "at": "2026-11-13T06:04:26.021Z"
+      "at": "2026-11-14T06:39:29.457Z"
     },
     {
       "message": "no page errors",
-      "at": "2026-11-13T06:04:26.323Z"
+      "at": "2026-11-14T06:39:29.775Z"
     },
     {
       "message": "no console errors",
-      "at": "2026-11-13T06:04:26.323Z"
+      "at": "2026-11-14T06:39:29.775Z"
     }
   ],
   "screenshots": [
@@ -353,11 +289,7 @@
     "evidence/screenshots/ux/06-compare-add-picker.png",
     "evidence/screenshots/ux/07-compare-after-add.png",
     "evidence/screenshots/ux/08-compare-replaced.png",
-    "evidence/screenshots/ux/14-radar-default.png",
-    "evidence/screenshots/ux/09a-radar-hover.png",
-    "evidence/screenshots/ux/09b-radar-selected.png",
-    "evidence/screenshots/ux/15-radar-role-switched.png",
-    "evidence/screenshots/ux/09-radar.png",
+    "evidence/screenshots/ux/09-radar-disabled.png",
     "evidence/screenshots/ux/11-compare-1920.png",
     "evidence/screenshots/ux/13-radar-mobile-390.png",
     "evidence/screenshots/ux/10-workspace-1920.png",

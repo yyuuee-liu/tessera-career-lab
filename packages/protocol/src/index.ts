@@ -790,3 +790,37 @@ export interface AgentTaskResponse {
   draft?: SurfaceDraft;
   error?: AgentTaskError;
 }
+
+/** JD extraction is extraction only; it never produces or fills a score. */
+export interface JdExtractionFields {
+  title: string | null;
+  company: string | null;
+  city: string | null;
+  salaryText: string | null;
+  education: string | null;
+  experience: string | null;
+  workMode: string | null;
+  responsibilities: string[];
+  skills: string[];
+}
+
+export interface JdExtractRequest {
+  text: string;
+  mode: AgentMode;
+  sourceLabel?: string;
+  sourceUrl?: string;
+}
+
+export interface JdExtractResponse {
+  ok: boolean;
+  mode: AgentMode;
+  extraction: JdExtractionFields;
+  meta: {
+    model: string;
+    latencyMs: number;
+    usage: { promptTokens: number; completionTokens: number; totalTokens: number };
+    extractionOnly: true;
+    validationWarnings: string[];
+  };
+  error?: { code: string; message: string; retryable: boolean };
+}

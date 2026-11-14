@@ -2,6 +2,8 @@ import type {
   AgentTaskError,
   AgentTaskRequest,
   AgentTaskResponse,
+  JdExtractRequest,
+  JdExtractResponse,
   A2uiActionRequest,
   A2uiActionResponse,
   A2uiMessage,
@@ -140,4 +142,18 @@ export async function requestIntent(request: IntentRequest): Promise<IntentRespo
     body: JSON.stringify(request),
   });
   return json<IntentResponse>(response);
+}
+
+
+export async function extractJd(request: JdExtractRequest): Promise<JdExtractResponse> {
+  const response = await fetch('/api/jd/extract', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(request),
+  });
+  const body = (await response.json()) as JdExtractResponse;
+  if (!response.ok || !body.ok) {
+    throw new Error(body.error?.message ?? `JD 抽取失败（HTTP ${response.status}）`);
+  }
+  return body;
 }

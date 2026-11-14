@@ -240,76 +240,17 @@ try {
   await shot(page, '08-compare-replaced.png');
 
   // Radar interactions
-  const radar = page.locator('[data-testid="radar-prototype"]');
-  assert(await radar.isVisible(), 'radar prototype is present');
-  assert((await radar.innerText()).includes('DEMO'), 'radar clearly labels Demo data');
-  assert((await radar.innerText()).includes('非事实'), 'radar shows non-fact boundary');
-  assert((await radar.locator('.tl-radar-role').count()) >= 2, 'radar role switching is available');
-  assert((await radar.locator('.tl-radar-dimension').count()) >= 3, 'radar dimension toggles are available');
-  const seriesBefore = await radar.locator('.tl-radar-series').count();
-  assert(seriesBefore === 2, 'radar draws only roles with Demo values');
-  const radarCallsBefore = agentRequests;
-  await page.evaluate(() => document.querySelector('.tl-toast button')?.click());
-  await radar.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(250);
-  await shotLocator(radar, '14-radar-default.png');
-
-  const firstLabel = radar.locator('.tl-radar-label-group').first();
-  await firstLabel.hover();
-  await page.waitForTimeout(250);
-  const hoverText = await radar.locator('.tl-radar-tooltip').innerText();
-  assert(hoverText.includes('职责广度'), 'hovering a dimension label shows a tooltip');
-  assert(hoverText.includes('/5') || hoverText.includes('数据不足'), 'tooltip includes per-role values');
-  assert(hoverText.includes('Demo fixture'), 'tooltip includes source summary');
-  assert(hoverText.includes('差异'), 'tooltip includes career difference');
-  await shotLocator(radar, '09a-radar-hover.png');
-
-  await radar.locator('.tl-radar-node').first().hover();
+  const radar = page.locator('[data-testid="radar-disabled"]');
+  assert(await radar.isVisible(), 'career radar is explicitly disabled without real metrics');
+  assert((await radar.innerText()).includes('职业特征雷达暂未启用'), 'disabled radar explains the data boundary');
+  assert((await radar.innerText()).includes('不展示 Demo 分数'), 'disabled radar does not present Demo scores');
+  assert((await page.locator('[data-testid="radar-prototype"]').count()) === 0, 'Demo radar is not mounted in Compare');
+  await shotLocator(radar, '09-radar-disabled.png');
+  await radar.getByRole('button', { name: '查看数据来源' }).click();
   await page.waitForTimeout(200);
-  assert((await radar.locator('.tl-radar-tooltip').innerText()).includes('技术美术'), 'hovering a data node shows role-specific tooltip');
-
-  await radar.locator('.tl-radar-label-group').nth(1).click();
-  await page.waitForTimeout(250);
-  const selectedDetail = await radar.locator('[data-testid="radar-detail"]').innerText();
-  assert(selectedDetail.includes('技能可迁移'), 'clicking a dimension fixes the detail panel');
-  assert(selectedDetail.includes('Demo'), 'detail includes data status/source');
-  assert(selectedDetail.includes('职业差异') || selectedDetail.includes('数据不足'), 'detail includes difference or insufficient data');
-  await shotLocator(radar, '09b-radar-selected.png');
-
-  const keyboardDimension = radar.locator('.tl-radar-dimension').nth(2);
-  await keyboardDimension.focus();
+  assert(await page.locator('.tl-source-card').isVisible(), 'disabled radar links to the source registry');
+  await page.getByRole('button', { name: '关闭数据来源' }).click();
   await page.waitForTimeout(200);
-  assert((await radar.locator('.tl-radar-tooltip').innerText()).includes('协作密度'), 'keyboard focus opens the tooltip');
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(200);
-  assert((await radar.locator('[data-testid="radar-detail"]').innerText()).includes('协作密度'), 'keyboard activation fixes detail');
-
-  const firstRole = radar.locator('.tl-radar-role').first();
-  await firstRole.click();
-  await page.waitForTimeout(250);
-  assert(await radar.locator('[data-testid="radar-status-table"]').isVisible(), 'one visible role switches the radar to a data-insufficient status table');
-  assert((await radar.innerText()).includes('数据不足'), 'status table labels insufficient data instead of plotting 0');
-  await shotLocator(radar, '15-radar-role-switched.png');
-  await firstRole.click();
-  await page.waitForTimeout(250);
-
-  const firstDimension = radar.locator('.tl-radar-dimension').first();
-  await firstDimension.click();
-  await page.waitForTimeout(200);
-  assert((await radar.locator('[data-testid="radar-detail"]').innerText()).includes('职责广度'), 'clicking a dimension fixes the detail');
-  await firstDimension.click();
-  await page.waitForTimeout(200);
-
-  const dimensionCountBefore = await radar.locator('.tl-radar-label-group').count();
-  const firstDimensionToggle = radar.locator('.tl-radar-dimension-toggle').first();
-  await firstDimensionToggle.click();
-  await page.waitForTimeout(200);
-  assert((await radar.locator('.tl-radar-label-group').count()) === dimensionCountBefore - 1, 'dimension filter immediately removes an axis');
-  await firstDimensionToggle.click();
-  await page.waitForTimeout(200);
-  assert(agentRequests === radarCallsBefore, 'radar hover/click/filter calls no LLM');
-  await page.evaluate(() => document.querySelector('.tl-toast button')?.click());
-  await shotLocator(radar, '09-radar.png');
 
   // 1920 compare shell (same state, resized viewport)
   await page.setViewportSize({ width: 1920, height: 1100 });
@@ -324,7 +265,7 @@ try {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.waitForTimeout(350);
   assert((await page.evaluate(() => document.documentElement.scrollWidth)) === 390, 'mobile compare has no horizontal overflow');
-  assert(await page.locator('[data-testid="radar-prototype"]').isVisible(), 'radar remains available on mobile');
+  assert(await page.locator('[data-testid="radar-disabled"]').isVisible(), 'disabled radar remains visible on mobile');
   await shot(page, '13-radar-mobile-390.png');
 
   // 1920 workspace/compare shell

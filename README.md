@@ -1,8 +1,8 @@
 # Tessera Career Lab
 
-> UI Refinement — 1320px 响应式 Shell、确定性 Compare 板/矩阵、雷达 Hover/Click/Filter。  
-> R2 的 AnalysisResult、双模式与 R1 理解/反馈机制保留。  
-> 状态：UX Stabilization 完成，等待人工体验验收；**R3a 未开始**。
+> China Data Step 1–2 — 深圳工资价位 Source Registry、代理映射、真实 JD 导入。  
+> 现有 A2UI/AnalysisResult/Workspace/UserUnderstanding 保留。  
+> 状态：中国职业数据 Step 1–2 完成，等待验收；**偏好雷达与完整 R3a 未开始**。
 
 Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare → Decide → Prepare**。  
 四个阶段不是四个平级页面，而是同一个 Workspace 里的任务视图；用户可以跳步、回溯、修改，不会因为前一步没“完成”而被锁住。
@@ -16,7 +16,7 @@ Tessera 把职业探索做成一条可回溯的工作流：**Explore → Compare
 - Phase 2B-UX U1–U4：独立 UserProfile、5 步可跳过建档、首页首次/历史状态、Workspace 主 Agent 输入、意图预览、TaskConversation 与生成依据。
 - R1：独立 UserUnderstanding（Confirmed / Hypothesis / Open / Rejected）、Clarify Gate、Why 依据面板、结论反馈与纠正再分析。
 - R2：统一 AnalysisResult；短追问直接回答；复杂任务生成 A2UI；可视化/AI 解读零额外模型调用；阶段组件预算。
-- UI Refinement：1320px 响应式 shell、职业卡片状态规范、确定性 Compare 共性/差异板与多维矩阵、雷达浮动 Tooltip 与数据不足状态表。
+- China Data Step 1–2：深圳官方工资价位（代理参考）、国家职业分类、Source Registry、真实 JD 导入/抽取/确认/保存；职业特征雷达暂不启用。
 
 ## 快速启动
 
@@ -54,7 +54,8 @@ pnpm e2e:phase2bux # U1–U4（47 assertions，含真实 Live）
 pnpm e2e:phase2bux:recovery # 首页历史 + 刷新恢复（12 assertions）
 pnpm e2e:r1 # R1 理解/澄清/反馈（37 assertions，含真实 Live）
 pnpm e2e:r2 # R2 双模式/短回答/预算（17 assertions，含 3 次真实 Live）
-pnpm e2e:ux # Shell/卡片状态/Compare 矩阵/雷达交互（83 assertions）
+pnpm e2e:ux # 版式/卡片/Compare 矩阵/禁用雷达（67 assertions）
+pnpm e2e:jd # 中国来源 + JD 导入（20 assertions）
 pnpm phase2a:live # 配置 Key 后执行真实 Live 冒烟
 ```
 
@@ -109,7 +110,11 @@ Phase 2B-UX：
 
 ![UX 1920](evidence/screenshots/ux/10-workspace-1920.png)
 
-![Radar demo](evidence/screenshots/ux/09-radar.png)
+![Career radar disabled](evidence/screenshots/ux/09-radar-disabled.png)
+
+![China data source registry](evidence/screenshots/china/01-source-registry.png)
+
+![JD import review](evidence/screenshots/china/02-jd-review.png)
 
 ![R2 dual mode](evidence/screenshots/r2/01-explore-visual.png)
 
@@ -123,7 +128,8 @@ Phase 2B-UX：
 
 ## 文档
 
-- [UX Stabilization 交付说明](docs/ux-stabilization/README.md)
+- [China Data Step 1–2 方案与验收](docs/china-data/README.md)
+- [UI Refinement 历史说明](docs/ux-stabilization/README.md)
 - [R2 交付说明](docs/r2/README.md)
 - [R1 交付说明](docs/r1/README.md)
 - [Phase 2B-UX U1–U4 交付说明](docs/phase2bux/README.md)
@@ -160,8 +166,10 @@ scripts/             Phase 0 / 1 / 2A / 2B-UX E2E + Live smoke
 
 - 职业内容是显式标注的 **Mock 示例**，不是真实职业研究结论；没有薪资数字。
 - 真实 DeepSeek Live 已完成调用；Key 只在本地 Git 忽略的 `.env`，不进入仓库/构建/日志。
-- UX Stabilization 已完成；R3a 的 Compare 职业差异/JD 导入尚未开始。
-- 雷达图在 Mock 中为 Demo 原型；Live 模式不绘制 Demo 评分。
+- China Data Step 1–2 已完成：深圳 Source Registry/代理映射、真实 JD 导入与保存。
+- JD 对照、深圳代理薪资图表、我的职业偏好雷达尚未开始；完整 R3a 未开始。
+- 职业特征雷达暂不启用；无真实同口径指标时不展示 Demo。
+- 深圳薪资为目标岗位的**代理职业参考**，不是目标岗位真实薪资。
 - Intent Router 仍是确定性 Mock；Phase 2B 才做 Compare 动态布局深度。
 - 没有账号、云同步、招聘爬虫、语音面试。
 - 单轮模拟面试、真实来源、深度比较留到 Phase 2/3。

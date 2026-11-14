@@ -7,6 +7,8 @@ import { StageSurface } from './StageSurface';
 import { RolePickerDialog } from './RolePickerDialog';
 import { RadarPrototype } from './RadarPrototype';
 import { CompareInsight } from './CompareInsight';
+import { DataSourceDrawer } from './DataSourceDrawer';
+import { useJds } from './JdProvider';
 import { useWorkspace } from './workspace-context';
 
 interface StageProps {
@@ -235,7 +237,9 @@ export function ExploreStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
 
 export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: StageProps) {
   const { workspace, removeFromCompare, setDimensions } = useWorkspace();
+  const { records, openImport } = useJds();
   const [picker, setPicker] = useState<{ mode: 'add' | 'replace'; targetRoleId?: string } | null>(null);
+  const [sourceOpen, setSourceOpen] = useState(false);
   if (!workspace) return null;
 
   const surfaceKey = `compare:${workspace.comparisonRoleIds.join(',')}:${workspace.comparisonDimensions.join(',')}`;
@@ -274,14 +278,22 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
               <span className="tl-muted">还没有比较职业</span>
             ) : null}
           </div>
-          <button
-            type="button"
-            className="tl-button tl-button--quiet"
-            data-testid="compare-add-role"
-            onClick={() => setPicker({ mode: 'add' })}
-          >
-            + 添加职业
-          </button>
+          <div className="tl-compare-actions">
+            <button type="button" className="tl-button tl-button--quiet" onClick={() => setSourceOpen(true)}>
+              数据来源
+            </button>
+            <button type="button" className="tl-button tl-button--dark" onClick={openImport}>
+              导入 JD{records.length > 0 ? `（${records.length}）` : ''}
+            </button>
+            <button
+              type="button"
+              className="tl-button tl-button--quiet"
+              data-testid="compare-add-role"
+              onClick={() => setPicker({ mode: 'add' })}
+            >
+              + 添加职业
+            </button>
+          </div>
         </div>
 
         <div className="tl-dimension-row">
@@ -309,7 +321,7 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
 
       <CompareInsight roleIds={workspace.comparisonRoleIds} />
 
-      <RadarPrototype />
+      <RadarPrototype enabled={false} onOpenSources={() => setSourceOpen(true)} onOpenImport={openImport} />
 
       <div className="tl-compare-ai-head">
         <p className="tl-kicker">Generative analysis</p>
@@ -330,6 +342,8 @@ export function CompareStage({ surfaceEpoch, onAction, onBuilt, onRegenerate }: 
           <button type="button" onClick={onRegenerate}>重新生成比较</button>
         </div>
       ) : null}
+
+      <DataSourceDrawer open={sourceOpen} onClose={() => setSourceOpen(false)} />
 
       <RolePickerDialog
         open={Boolean(picker)}

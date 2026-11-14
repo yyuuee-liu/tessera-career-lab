@@ -28,6 +28,8 @@ import { runAgentTask } from './phase2/agent';
 import { buildStubDraft } from './phase2/preview';
 import { compileDraft } from './phase2/compiler';
 import { getRecentAgentRuns } from './phase2/logger';
+import { extractJd } from './jd/extract';
+import { LLMError } from './phase2/deepseek';
 
 const PORT = Number(process.env.PORT ?? 8787);
 const HOST = process.env.HOST ?? '127.0.0.1';
@@ -82,6 +84,13 @@ const agentTaskSchema = z.object({
       }),
     )
     .optional(),
+});
+
+const jdExtractSchema = z.object({
+  text: z.string().min(30).max(20000),
+  mode: z.enum(['mock', 'live']),
+  sourceLabel: z.string().max(120).optional(),
+  sourceUrl: z.string().max(500).optional(),
 });
 
 const app = express();
@@ -285,6 +294,43 @@ app.post('/api/agent/task', async (req, res) => {
     `[agent] task result status=${response.ok ? 'ok' : 'error'} mode=${response.mode} surface=${response.surfaceId} error=${response.error?.code ?? 'none'} latency=${response.meta.latencyMs}ms`,
   );
   res.status(status).json(response);
+});
+
+app.post('/api/jd/extract', async (req, res) => {
+  const parsed = jdExtractSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({
+      ok: false,
+      mode: 'mock',
+      extraction: null,
+      meta: null,
+      error: { code: 'INVALID_JD_ENVELOPE', message: 'JD 文本或模式不符合要求。', retryable: false },
+    });
+    return;
+  }
+  const started = Date.now();
+  console.log(`[jd] extract inbound mode=${parsed.data.mode} chars=${parsed.data.text.length}`);
+  try {
+    const result = await extractJd(parsed.data);
+    console.log(`[jd] extract result ok mode=${result.mode} model=${result.meta.model} latency=${result.meta.latencyMs}ms`);
+    res.status(200).json(result);
+  } catch (error) {
+    const known = error instanceof LLMError;
+    const code = known ? error.code : 'INTERNAL_ERROR';
+    const status = code === 'LIVE_NOT_CONFIGURED' ? 503 : code === 'LLM_TIMEOUT' ? 504 : 422;
+    console.log(`[jd] extract result error=${code} latency=${Date.now() - started}ms`);
+    res.status(status).json({
+      ok: false,
+      mode: parsed.data.mode,
+      extraction: null,
+      meta: null,
+      error: {
+        code,
+        message: error instanceof Error ? error.message : 'JD 抽取失败。',
+        retryable: known ? error.retryable : false,
+      },
+    });
+  }
 });
 
 app.get('/api/agent/preview', (_req, res) => {

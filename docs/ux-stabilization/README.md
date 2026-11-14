@@ -1,6 +1,6 @@
-# UI Refinement · 响应式 Shell / 卡片状态 / Compare 可视化 / 雷达
+# UI Refinement · 响应式 Shell / 卡片状态 / Compare 可视化
 
-> 状态：完成，等待人工体验验收。**未进入完整 R3a**。
+> 历史记录：本轮之后进入中国数据阶段；Compare 中的 Demo 雷达已停用。当前状态见 [China Data Step 1–2](../china-data/README.md)。
 
 ## 1. 统一响应式 Shell
 
@@ -62,39 +62,31 @@
 
 截图：`05a-compare-common-diff.png`、`05b-compare-matrix.png`；改造前：`00-before-compare-board.png`。
 
-## 4. 雷达图
+## 4. 雷达图（当前阶段停用）
 
-- 顶部职业图例，中央图表，下方维度筛选和详情。
-- Hover 使用跟随维度的浮动 Tooltip：定义、各职业值、差异、来源、Demo 状态、缺失提示。
-- 宽桌面 Tooltip 放在图表右侧空白区，不遮挡雷达；1250px 以下隐藏浮动 Tooltip，使用点击详情。
-- Hover 高亮当前维度/节点，其他维度弱化。
-- Click 固定维度，详情展示证据、差异和 Demo 规则解读。
-- 职业显隐、维度 `−/+` 筛选即时更新，不调用 LLM。
-- 少于 2 个有效职业或 3 个维度时切换为“数据不足”状态表，不绘制。
-- Live 模式不展示任何 Demo 评分。
-- Demo 数据持续标注；缺失不补 0。
+中国数据阶段确认：没有真实、同口径职业指标时，不启用职业特征雷达。现有 `RadarPrototype` 保留为组件资产，但 Compare 只显示“职业特征雷达暂未启用”和来源/JD 入口。
 
-截图：`14-radar-default.png`、`09a-radar-hover.png`、`09b-radar-selected.png`、`15-radar-role-switched.png`、`13-radar-mobile-390.png`。
+截图：`09-radar-disabled.png`（如已生成）。
 
 ## 5. 验收
 
 | 检查 | 结果 |
 |---|---|
-| `pnpm e2e:ux` | **83 assertions passed** |
+| `pnpm e2e:ux` | **67 assertions passed**（雷达禁用后的当前状态） |
 | 1320 shell / gutter | 通过 |
 | 1440 / 1920 / 390 | 无横向溢出 |
 | 卡片六种状态 | 通过 |
 | 共性/差异精确匹配 | 通过 |
 | 多维矩阵数据状态 | 通过 |
 | 薪资不伪造 / 缺失不补 0 | 通过 |
-| 雷达 Hover / Click / Filter | 通过 |
-| 单职业切换状态表 | 通过 |
+| 雷达禁用边界 | 通过 |
+| 来源/JD 入口 | 通过 |
 | `pnpm test` | 51 passed |
 | R1 / R2 / U1–U4 / Phase 0/1 / recovery | 通过 |
 
 ## 6. 已知问题
 
-1. Compare 的 A2UI 生成分析仍保留完整角色卡；确定性板只做摘要，不重复完整描述。两者语义已分开，但页面仍较长。
-2. Radar Demo 数据仍为手工 fixture；真实同口径指标未接入。
-3. 薪资区间图、技能条形图、Prepare 时间线未接入真实数据，本轮不生成空图表。
+1. Compare 的 A2UI 生成分析仍保留完整角色卡；确定性板只做摘要，语义已分开但页面仍较长。
+2. 职业特征雷达已停用；偏好雷达尚未实现。
+3. 深圳薪资为代理参考，目标岗位精确映射仍待 Step 3/人工核对。
 4. 完整 Decide/Prepare 可视化与 A2UI 组件编排留到 R3a。

@@ -24,7 +24,8 @@
     "e2e:phase2bux:recovery": "node scripts/e2e-phase2bux-recovery.mjs",
     "e2e:r1": "node scripts/e2e-r1.mjs",
     "e2e:r2": "node scripts/e2e-r2.mjs",
-    "e2e:ux": "node scripts/e2e-ux-stabilization.mjs"
+    "e2e:ux": "node scripts/e2e-ux-stabilization.mjs",
+    "e2e:jd": "node scripts/e2e-jd-import.mjs"
   },
   "devDependencies": {
     "concurrently": "9.2.1",

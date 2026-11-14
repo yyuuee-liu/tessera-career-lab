@@ -42,3 +42,19 @@ export type {
   RoleDecisionAnalysis,
 } from './repository';
 export { MOCK_DATASET_ID, MOCK_SOURCE, MOCK_SOURCES } from './seed';
+
+export {
+  CHINA_DATA_SOURCES,
+  CHINA_OCCUPATION_MAPPINGS,
+  CHINA_SALARY_BENCHMARKS,
+  getChinaMapping,
+  getChinaSalaryBenchmark,
+  getChinaSource,
+} from './china';
+export type {
+  ChinaDataSource,
+  ChinaOccupationMapping,
+  ChinaSalaryBenchmark,
+  ChinaSourceKind,
+  MappingConfidence,
+} from './china';
